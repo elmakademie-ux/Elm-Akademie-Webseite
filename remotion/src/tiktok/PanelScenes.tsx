@@ -1,21 +1,38 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Head } from "./DeutscheScenes";
+import panels from "./panels.json";
 import { SceneProps, Svg, Txt, clamp, usePop } from "./Scenes";
 
 type Cut = { p: number; at: number };
-const file = (p: number) => `assets/tiktok-deutsche-bilder/c${String(p).padStart(2, "0")}.png`;
+const file = (p: number) => `assets/tiktok-deutsche-bilder/${p === 1 ? "c" : "p"}${String(p).padStart(2, "0")}.png`;
+const META = panels as { id: number; w: number; h: number; top: string; bot: string }[];
 
-/** Ein Bild aus dem Storyboard als Vollbild (c??.png: Bild plus weich fortgesetzte Ränder), langsamer Zoom, Einblendung beim Schnitt. */
+/** Ein Bild aus dem Storyboard als Karte mit Rand (nichts wird angeschnitten) auf ruhigem Farbverlauf; kaum Zoom, Einblendung beim Schnitt. */
 const Panel: React.FC<{ p: number; local: number; len: number; index: number }> = ({ p, local, len, index }) => {
+  const m = META[p - 1];
+  const full = m.h >= 1900;
+  const s = p === 12 ? 0.8 : 0.926;                     // Breite der Karte (Anteil), Rand rechts/links
+  const w = Math.round(1080 * s), h = Math.round(m.h * s), left = Math.round((1080 - w) / 2);
+  const top = p >= 10 && p <= 12 ? 250 : 170;           // Szene 5: Platz für die eigene Überschrift
   const t = interpolate(local, [0, Math.max(30, len)], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
   const enter = interpolate(local, [0, 7], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const kind = index % 3;
   const tx = kind === 1 ? (1 - enter) * 160 : 0;
-  const zin = kind === 0 ? (1 - enter) * 0.12 : 0;
+  const zin = kind === 0 ? (1 - enter) * 0.1 : 0;
   return (
     <AbsoluteFill style={{ opacity: index === 0 ? 1 : enter, transform: `translateX(${tx}px) scale(${1 + zin})` }}>
-      <Img src={staticFile(file(p))} style={{ width: 1080, height: 1920, display: "block", transformOrigin: "50% 28%", transform: `scale(${1 + 0.07 * t})` }} />
+      {full ? (
+        <Img src={staticFile(file(p))} style={{ width: 1080, height: 1920, objectFit: "cover", display: "block", transform: `scale(${1 + 0.02 * t})` }} />
+      ) : (
+        <>
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${m.top} 0%, ${m.top} 22%, ${m.bot} 100%)` }} />
+          <div style={{ position: "absolute", left, top, width: w, height: h, borderRadius: 36, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.4)",
+            transform: `scale(${1 + 0.03 * t})`, transformOrigin: "50% 30%" }}>
+            <Img src={staticFile(file(p))} style={{ width: w, height: h, display: "block" }} />
+          </div>
+        </>
+      )}
     </AbsoluteFill>
   );
 };
