@@ -7,18 +7,25 @@ export const C = {
   jeans: "#2c3e6b", red: "#ff3b30", green: "#2ee66b",
 };
 
-export type Expr = "neutral" | "wow" | "confused" | "wait" | "happy" | "smirk";
+export type Expr = "neutral" | "wow" | "confused" | "wait" | "happy" | "smirk" | "angry";
+
+/** Farbvarianten: "a" = Sprecher, "b" = Deutscher (heller Hauttyp, braune Haare, blaues Poloshirt, Brille). */
+const TONES = {
+  a: { skin: C.skin, skinDark: C.skinDark, hair: C.hair, shirt: C.hoodie, shirtDark: C.hoodieDark, stubble: true, glasses: false },
+  b: { skin: "#f1c7a3", skinDark: "#d9a47f", hair: "#6b4a2b", shirt: "#2f6fb5", shirtDark: "#245a96", stubble: false, glasses: true },
+};
 
 /** Illustrierter Sprecher (Büste, optional ganzer Körper). Neutraler Flat-Look, bewusst ohne Klischees. */
 export const Person: React.FC<{
-  x: number; y: number; s?: number; expr?: Expr; look?: [number, number]; tilt?: number; bob?: number; full?: boolean; crossed?: boolean;
-}> = ({ x, y, s = 1, expr = "neutral", look = [0, 0], tilt = 0, bob = 0, full = false, crossed = false }) => {
+  x: number; y: number; s?: number; expr?: Expr; look?: [number, number]; tilt?: number; bob?: number; full?: boolean; crossed?: boolean; tone?: "a" | "b";
+}> = ({ x, y, s = 1, expr = "neutral", look = [0, 0], tilt = 0, bob = 0, full = false, crossed = false, tone = "a" }) => {
+  const P = TONES[tone];
   const f = useCurrentFrame();
   const blink = f % 100 < 4;
   const ey = expr === "wow" ? 34 : blink ? 3 : 28;
   const brows: Record<Expr, [number, number, number, number]> = {   // [yLinks, yRechts, winkelLinks, winkelRechts]
     neutral: [-78, -78, 0, 0], wow: [-104, -104, -6, 6], confused: [-100, -72, -10, 14], wait: [-78, -78, 10, -10],
-    happy: [-86, -86, -6, 6], smirk: [-94, -78, -6, 0],
+    happy: [-86, -86, -6, 6], smirk: [-94, -78, -6, 0], angry: [-70, -70, 16, -16],
   };
   const [bl, br, al, ar] = brows[expr];
   const mouth = {
@@ -28,6 +35,7 @@ export const Person: React.FC<{
     wait: <path d="M-26,86 L34,80" stroke="#5a2d1c" strokeWidth={9} strokeLinecap="round" />,
     happy: <g><path d="M-52,66 Q0,134 52,66 Z" fill="#4a1a14" /><path d="M-40,70 Q0,92 40,70 L36,78 Q0,94 -36,78 Z" fill="#fff" /></g>,
     smirk: <path d="M-36,84 Q10,96 44,64" stroke="#5a2d1c" strokeWidth={9} fill="none" strokeLinecap="round" />,
+    angry: <path d="M-34,92 Q0,70 34,92" stroke="#5a2d1c" strokeWidth={10} fill="none" strokeLinecap="round" />,
   }[expr];
   const [lx, ly] = look;
   return (
@@ -38,29 +46,30 @@ export const Person: React.FC<{
           <rect x={20} y={640} width={130} height={470} rx={46} fill={C.jeans} />
           <ellipse cx={-98} cy={1128} rx={92} ry={36} fill="#fff" stroke="#0b1020" strokeWidth={8} />
           <ellipse cx={98} cy={1128} rx={92} ry={36} fill="#fff" stroke="#0b1020" strokeWidth={8} />
-          <path d="M-232,330 C-222,215 -120,185 0,185 C120,185 222,215 232,330 L222,700 L-222,700 Z" fill={C.hoodie} />
+          <path d="M-232,330 C-222,215 -120,185 0,185 C120,185 222,215 232,330 L222,700 L-222,700 Z" fill={P.shirt} />
         </g>
       )}
-      <path d="M-232,330 C-222,215 -120,185 0,185 C120,185 222,215 232,330 L252,520 L-252,520 Z" fill={C.hoodie} />
-      <path d="M-98,190 C-60,270 60,270 98,190 C70,170 -70,170 -98,190 Z" fill={C.hoodieDark} />
-      <rect x={-46} y={96} width={92} height={110} rx={32} fill={C.skinDark} />
+      <path d="M-232,330 C-222,215 -120,185 0,185 C120,185 222,215 232,330 L252,520 L-252,520 Z" fill={P.shirt} />
+      <path d="M-98,190 C-60,270 60,270 98,190 C70,170 -70,170 -98,190 Z" fill={P.shirtDark} />
+      <rect x={-46} y={96} width={92} height={110} rx={32} fill={P.skinDark} />
       {crossed && (
         <g>
-          <rect x={-210} y={400} width={420} height={96} rx={48} fill="#ff8a6e" stroke={C.hoodieDark} strokeWidth={6} />
-          <circle cx={-170} cy={448} r={40} fill={C.skin} /><circle cx={170} cy={448} r={40} fill={C.skin} />
+          <rect x={-210} y={400} width={420} height={96} rx={48} fill="#ff8a6e" stroke={P.shirtDark} strokeWidth={6} />
+          <circle cx={-170} cy={448} r={40} fill={P.skin} /><circle cx={170} cy={448} r={40} fill={P.skin} />
         </g>
       )}
-      <ellipse cx={-122} cy={10} rx={22} ry={34} fill={C.skinDark} /><ellipse cx={122} cy={10} rx={22} ry={34} fill={C.skinDark} />
-      <ellipse cx={0} cy={0} rx={122} ry={140} fill={C.skin} />
-      <path d="M-104,40 C-88,150 88,150 104,40 C70,98 -70,98 -104,40 Z" fill={C.hair} opacity={0.22} />
-      <path d="M-128,-6 C-140,-152 -60,-172 0,-172 C70,-172 140,-152 128,-6 C102,-80 62,-106 0,-102 C-62,-106 -102,-80 -128,-6 Z" fill={C.hair} />
+      <ellipse cx={-122} cy={10} rx={22} ry={34} fill={P.skinDark} /><ellipse cx={122} cy={10} rx={22} ry={34} fill={P.skinDark} />
+      <ellipse cx={0} cy={0} rx={122} ry={140} fill={P.skin} />
+      {P.stubble && <path d="M-104,40 C-88,150 88,150 104,40 C70,98 -70,98 -104,40 Z" fill={P.hair} opacity={0.22} />}
+      <path d="M-128,-6 C-140,-152 -60,-172 0,-172 C70,-172 140,-152 128,-6 C102,-80 62,-106 0,-102 C-62,-106 -102,-80 -128,-6 Z" fill={P.hair} />
       <ellipse cx={-48} cy={-6} rx={25} ry={ey} fill="#fff" /><ellipse cx={48} cy={-6} rx={25} ry={ey} fill="#fff" />
       {!blink && <><circle cx={-48 + lx * 12} cy={-6 + ly * 12} r={12} fill="#1b1411" /><circle cx={48 + lx * 12} cy={-6 + ly * 12} r={12} fill="#1b1411" /></>}
-      <g stroke={C.hair} strokeWidth={13} strokeLinecap="round">
+      <g stroke={P.hair} strokeWidth={13} strokeLinecap="round">
         <line x1={-82} y1={bl + al * -1.5} x2={-22} y2={bl + al * 1.5} />
         <line x1={22} y1={br + ar * 1.5} x2={82} y2={br + ar * -1.5} />
       </g>
-      <path d="M-8,8 Q-20,50 0,56 Q20,50 8,8" stroke={C.skinDark} strokeWidth={8} fill="none" strokeLinecap="round" />
+      {P.glasses && <g fill="none" stroke="#1b1411" strokeWidth={9}><circle cx={-48} cy={-6} r={40} /><circle cx={48} cy={-6} r={40} /><path d="M-8,-6 L8,-6" /></g>}
+      <path d="M-8,8 Q-20,50 0,56 Q20,50 8,8" stroke={P.skinDark} strokeWidth={8} fill="none" strokeLinecap="round" />
       {mouth}
     </g>
   );

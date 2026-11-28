@@ -5,16 +5,16 @@ import { AmpelLight, Bike, Building, C, Cup, Person, Silhouette } from "./art";
 
 export type SceneProps = { lines: { relStart: number; relEnd: number }[]; duration: number };
 
-const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const usePop = (delay: number, damping = 10, stiffness = 220) => {
+export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const usePop = (delay: number, damping = 10, stiffness = 220) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: f - delay, fps, config: { damping, stiffness, mass: 0.6 } });
 };
-const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>{children}</svg>
 );
-const Txt: React.FC<{ x: number; y: number; size: number; color?: string; children: React.ReactNode; anchor?: "middle" | "start" | "end"; weight?: "black" | "bold"; rot?: number; stroke?: string; sw?: number; opacity?: number; scale?: number }> =
+export const Txt: React.FC<{ x: number; y: number; size: number; color?: string; children: React.ReactNode; anchor?: "middle" | "start" | "end"; weight?: "black" | "bold"; rot?: number; stroke?: string; sw?: number; opacity?: number; scale?: number }> =
   ({ x, y, size, color = "#fff", children, anchor = "middle", weight = "black", rot = 0, stroke, sw = 0, opacity = 1, scale = 1 }) => (
     <text x={x} y={y} fontSize={size} fill={color} textAnchor={anchor} fontFamily={weight === "black" ? FONT_BLACK : FONT_BOLD}
       transform={`rotate(${rot} ${x} ${y}) translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`} stroke={stroke} strokeWidth={sw} paintOrder="stroke" opacity={opacity} strokeLinejoin="round">
@@ -23,7 +23,7 @@ const Txt: React.FC<{ x: number; y: number; size: number; color?: string; childr
   );
 
 /** Große Nummer (1, 2, 3) links oben. */
-const Badge: React.FC<{ n: string; at: number }> = ({ n, at }) => {
+export const Badge: React.FC<{ n: string; at: number }> = ({ n, at }) => {
   const p = usePop(at, 8, 200);
   return (
     <g transform={`translate(150 300) scale(${Math.max(0.01, p)}) rotate(${(1 - p) * -40})`}>
@@ -147,7 +147,7 @@ export const Scene1: React.FC<SceneProps> = ({ duration }) => {
     </AbsoluteFill>
   );
 };
-const usePopStatic = (lf: number, delay: number) => clamp((lf - delay) / 8);
+export const usePopStatic = (lf: number, delay: number) => clamp((lf - delay) / 8);
 
 // ================================================================ Szene 2: Kaffee-Termin
 const WEEKS = [

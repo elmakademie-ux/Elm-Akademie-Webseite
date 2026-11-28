@@ -14,9 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT.parent / "videos"))
 from common.audio import SR, ensure_voice, speak, tone  # noqa: E402
 
-EP = json.load(open(ROOT / "src" / "tiktok" / "episode.json", encoding="utf-8"))
+EID = next((a for a in sys.argv[1:] if not a.startswith("-")), "tiktok-3-dinge")
+SRC = "episode.json" if EID == "tiktok-3-dinge" else {"tiktok-deutsche": "deutsche.json"}.get(EID, f"{EID}.json")
+EP = json.load(open(ROOT / "src" / "tiktok" / SRC, encoding="utf-8"))
 FPS = EP["fps"]
-OUT = ROOT / "public" / "assets" / "tiktok"
+SFX_DIR = ROOT / "public" / "assets" / "tiktok"
+SUB = "" if EID == "tiktok-3-dinge" else f"{EID}/"
+OUT = SFX_DIR / SUB.rstrip("/") if SUB else SFX_DIR
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(5)
 
@@ -90,10 +94,69 @@ def sfx_whoosh():
     return lowpass(noise, 6) * np.sin(np.pi * t / 0.45) ** 2 + 0.3 * lowpass(noise, 60) * np.sin(np.pi * t / 0.45)
 
 
-SFX = {"pop": (sfx_pop, 0.7), "tick": (sfx_tick, 0.5), "scratch": (sfx_scratch, 0.6), "buzzer": (sfx_buzzer, 0.45),
+def sfx_knock():
+    out = np.zeros(int(0.9 * SR))
+    for at in (0.0, 0.22, 0.44):
+        m = int(0.12 * SR)
+        t = np.arange(m) / SR
+        add(out, (np.sin(2 * np.pi * 160 * t) + 0.5 * lowpass(rng.standard_normal(m), 4)) * np.exp(-t * 38), at)
+    return out
+
+
+def sfx_rain():
+    n = int(2.8 * SR)
+    t = np.arange(n) / SR
+    return lowpass(np.diff(rng.standard_normal(n), prepend=0), 3) * np.minimum(1, t / 0.4) * np.minimum(1, (2.8 - t) / 0.4)
+
+
+def sfx_thunder():
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    return lowpass(rng.standard_normal(n), 80) * np.exp(-t * 2.2) * (1 + 0.6 * np.sin(2 * np.pi * 9 * t))
+
+
+def sfx_gasp():
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    return np.diff(rng.standard_normal(n), prepend=0) * lowpass(rng.standard_normal(n), 4) * np.sin(np.pi * np.clip(t / 0.5, 0, 1)) ** 1.5
+
+
+def sfx_plop():
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * np.cumsum(600 * np.exp(-t * 14) + 120) / SR) * np.exp(-t * 14)
+
+
+def sfx_slam():
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * np.cumsum(90 * (1 + 2.0 * np.exp(-t * 30))) / SR) * np.exp(-t * 7) + 0.8 * lowpass(rng.standard_normal(n), 3) * np.exp(-t * 40)
+
+
+def sfx_sizzle():
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    return np.diff(rng.standard_normal(n), prepend=0) * np.minimum(1, t / 0.3) * np.minimum(1, (1.6 - t) / 0.3) * 0.5
+
+
+def sfx_rimshot():
+    out = np.zeros(int(1.4 * SR))
+    for dt, f in ((0, 125), (0.17, 98)):
+        n = int(0.3 * SR)
+        t = np.arange(n) / SR
+        out[int(dt * SR):int(dt * SR) + n] += 0.9 * np.sin(2 * np.pi * np.cumsum(f * (1 + 1.4 * np.exp(-t * 22))) / SR) * np.exp(-t * 10)
+    for dt, dec, amp in ((0.36, 3.0, 0.45), (0.19, 14.0, 0.25)):
+        n = int(0.9 * SR)
+        noise = np.diff(rng.standard_normal(n), prepend=0) * np.exp(-np.arange(n) / SR * dec)
+        out[int(dt * SR):int(dt * SR) + n] += amp * noise[:len(out) - int(dt * SR)]
+    return out
+
+
+SFX = {"knock": (sfx_knock, 0.7), "rain": (sfx_rain, 0.4), "thunder": (sfx_thunder, 0.7), "gasp": (sfx_gasp, 0.4), "plop": (sfx_plop, 0.6),
+       "slam": (sfx_slam, 0.8), "sizzle": (sfx_sizzle, 0.4), "rimshot": (sfx_rimshot, 0.7), "pop": (sfx_pop, 0.7), "tick": (sfx_tick, 0.5), "scratch": (sfx_scratch, 0.6), "buzzer": (sfx_buzzer, 0.45),
        "ampel": (sfx_ampel, 0.4), "ding": (sfx_ding, 0.55), "whoosh": (sfx_whoosh, 0.6)}
 for name, (fn, g) in SFX.items():
-    save(OUT / f"sfx-{name}.wav", fn(), g)
+    save(SFX_DIR / f"sfx-{name}.wav", fn(), g)
 
 
 # ------------------------------------------------------------ Beat-Musik
@@ -144,6 +207,7 @@ def beat_music(total, bpm=118):
 model = ensure_voice()
 tmp = ROOT.parent / "videos" / ".cache" / "line_tiktok.wav"
 v = EP["voice"]
+VOICES = EP.get("voices", {"narrator": dict(length=v["length"], pitch=v.get("pitch", 1.0))})
 
 
 def chunks(text):
@@ -164,7 +228,11 @@ for sc in EP["scenes"]:
     prev_end = None
     sc_lines = []
     for ln in sc["lines"]:
-        seg = speak(ln.get("say", ln["text"]), tmp, model, v["length"])
+        vv = VOICES[ln.get("voice", "narrator")]
+        seg = speak(ln.get("say", ln["text"]), tmp, model, vv["length"])
+        if vv.get("pitch", 1.0) != 1.0:                     # Zitate: tiefere Stimme
+            f = vv["pitch"]
+            seg = np.interp(np.arange(int(len(seg) / f)) * f, np.arange(len(seg)), seg).astype(np.float32)
         nz = np.nonzero(np.abs(seg) > 0.02)[0]
         s0, s1 = (nz[0] / SR, nz[-1] / SR) if len(nz) else (0, len(seg) / SR)
         seg = seg[max(0, int((s0 - 0.03) * SR)):int((s1 + 0.08) * SR)]
@@ -182,7 +250,7 @@ for sc in EP["scenes"]:
                               hot=any(h.lower() in c.lower() for h in ln.get("hot", []))))
             acc += w
         rec = dict(id=idx + 1, scene=sc["id"], text=ln["text"], startFrame=round(a_abs * FPS), endFrame=round((a_abs + dur) * FPS),
-                   relStart=round(start * FPS), relEnd=round((start + dur) * FPS), audio=f"assets/tiktok/{name}", words=words)
+                   relStart=round(start * FPS), relEnd=round((start + dur) * FPS), audio=f"assets/tiktok/{SUB}{name}", words=words)
         lines.append(rec)
         sc_lines.append(rec)
     end_voice = prev_end
@@ -200,7 +268,7 @@ for sc in EP["scenes"]:
 
 total = round(t_scene * FPS)
 save(OUT / "music.wav", beat_music(total / FPS), 0.9)
-json.dump(dict(fps=FPS, totalFrames=total, scenes=scenes, lines=lines, sfx=sfx_events, music="assets/tiktok/music.wav"),
-          open(ROOT / "src" / "timelines" / "tiktok-3-dinge.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(dict(fps=FPS, totalFrames=total, scenes=scenes, lines=lines, sfx=sfx_events, music=f"assets/tiktok/{SUB}music.wav"),
+          open(ROOT / "src" / "timelines" / f"{EID}.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(f"Dauer {total / FPS:.1f} s ({total} Frames); Szenen:", [(s['id'], round(s['startFrame'] / FPS, 1), round(s['endFrame'] / FPS, 1)) for s in scenes])
 print("Zeilen:", [(l['id'], round(l['startFrame'] / FPS, 1), round(l['endFrame'] / FPS, 1)) for l in lines])
