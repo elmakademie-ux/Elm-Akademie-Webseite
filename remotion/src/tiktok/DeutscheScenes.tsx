@@ -224,7 +224,7 @@ export const D6: React.FC<SceneProps> = ({ lines }) => {
             <line x1={0} y1={0} x2={0} y2={-120} stroke="#0b0b10" strokeWidth={18} strokeLinecap="round" transform={`rotate(${mins * 6 + 0})`} />
             <line x1={0} y1={0} x2={0} y2={-190} stroke={C.red} strokeWidth={12} strokeLinecap="round" transform={`rotate(${mins * 360 * 2})`} />
             <circle r={16} fill="#0b0b10" />
-            <g transform="translate(0 330)"><rect x={-250} y={-60} width={500} height={110} rx={26} fill={C.yellow} stroke="#0b0b10" strokeWidth={8} /><Txt x={0} y={20} size={66} color="#0b0b10">5 MINUTEN SPÄTER</Txt></g>
+            <g transform="translate(0 340)"><rect x={-300} y={-56} width={600} height={104} rx={26} fill={C.yellow} stroke="#0b0b10" strokeWidth={8} /><Txt x={0} y={18} size={56} color="#0b0b10">5 MINUTEN SPÄTER</Txt></g>
           </g>
         )}
         {gone && <Txt x={540} y={620} size={150} color="#fff" stroke="#0b0b10" sw={14} rot={-6} scale={Math.max(0.01, usePopStatic(f, L3.relEnd - 20))}>WEG!</Txt>}
