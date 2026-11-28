@@ -14,7 +14,7 @@ export type TikTokTimeline = {
 };
 
 /** Baut ein TikTok-Video aus Zeitplan und Szenen (Untertitel, Übergänge, Ton sind für alle Videos gleich). */
-export const createTikTok = (T: TikTokTimeline, SCENES: Record<number, React.FC<SceneProps>>): React.FC => {
+export const createTikTok = (T: TikTokTimeline, SCENES: Record<number, React.FC<SceneProps>>, subtitleTop = 1130): React.FC => {
   /** Große TikTok-Untertitel: Wort für Wort, wichtige Wörter gelb. Liegen über der unteren TikTok-Leiste (y 1130-1330). */
   const Subtitles: React.FC = () => {
     const frame = useCurrentFrame();
@@ -27,7 +27,7 @@ export const createTikTok = (T: TikTokTimeline, SCENES: Record<number, React.FC<
     const fade = interpolate(frame, [line.endFrame, line.endFrame + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const size = Math.max(64, Math.min(150, 880 / (w.text.length * 0.6)));
     return (
-      <div style={{ position: "absolute", left: 0, top: 1130, width: 940, height: 200, display: "flex", justifyContent: "center", alignItems: "center", opacity: fade }}>
+      <div style={{ position: "absolute", left: 0, top: subtitleTop, width: 940, height: 200, display: "flex", justifyContent: "center", alignItems: "center", opacity: fade }}>
         <div style={{ fontFamily: FONT_BLACK, fontSize: size, lineHeight: 1, whiteSpace: "nowrap", color: w.hot ? "#ffd23f" : "#fff",
           WebkitTextStroke: `${Math.round(size * 0.11)}px #0b0b10`, paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.4)",
           transform: `scale(${(w.hot ? 0.75 : 0.82) + (w.hot ? 0.35 : 0.2) * pop}) rotate(${w.hot ? (idx % 2 ? 2 : -2) : 0}deg)` }}>
