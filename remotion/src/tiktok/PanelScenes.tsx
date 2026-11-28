@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Head } from "./DeutscheScenes";
-import { SceneProps, Svg } from "./Scenes";
+import { SceneProps, Svg, Txt, clamp, usePop } from "./Scenes";
 
 type Cut = { p: number; at: number };
 const file = (p: number) => `assets/tiktok-deutsche-bilder/c${String(p).padStart(2, "0")}.png`;
@@ -43,7 +43,19 @@ export const P1 = makeScene(() => [{ p: 1, at: 0 }]);
 export const P2 = makeScene((L) => [{ p: 2, at: 0 }, { p: 3, at: L[1].relStart }]);
 export const P3 = makeScene((L) => [{ p: 4, at: 0 }, { p: 5, at: L[2].relStart }, { p: 6, at: L[3].relStart }]);
 export const P4 = makeScene((L) => [{ p: 7, at: 0 }, { p: 8, at: MID(L[1].relStart, L[1].relEnd) }, { p: 9, at: L[2].relStart }]);
-const Head5: React.FC<{ at: number }> = ({ at }) => <Svg><Head n="4" title="MÜLLTRENNUNG" at={at} /></Svg>;
+/** Kompakte Überschrift für Szene 5 (die Original-Überschrift war im Storyboard über zwei Bilder gezogen und abgeschnitten). */
+const Head5: React.FC<{ at: number }> = ({ at }) => {
+  const p = usePop(at, 8, 200);
+  return (
+    <Svg>
+      <g transform={`translate(120 225) scale(${Math.max(0.01, p)})`}>
+        <circle r={72} fill="#ffd23f" stroke="#0b0b10" strokeWidth={8} />
+        <Txt x={0} y={34} size={96} color="#0b0b10">4</Txt>
+      </g>
+      <Txt x={215} y={248} size={52} color="#fff" anchor="start" stroke="#0b0b10" sw={9} opacity={clamp(p)}>MÜLLTRENNUNG</Txt>
+    </Svg>
+  );
+};
 export const P5 = makeScene((L) => [{ p: 10, at: 0 }, { p: 11, at: L[2].relStart }, { p: 12, at: L[3].relEnd + 8 }], (_f, L) => <Head5 at={L[0].relStart} />);
 export const P6 = makeScene((L) => [{ p: 13, at: 0 }, { p: 14, at: L[2].relEnd + 6 }, { p: 15, at: L[3].relStart }, { p: 16, at: L[3].relEnd - 30 }]);
 
