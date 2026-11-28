@@ -4,7 +4,7 @@ import { AmpelLight, Building, C, Person } from "./art";
 import { Badge, SceneProps, Svg, Txt, clamp, usePop, usePopStatic } from "./Scenes";
 
 /** Kopfzeile ab Szene 2: Nummer links, Titel daneben. */
-const Head: React.FC<{ n: string; title: string; at: number }> = ({ n, title, at }) => {
+export const Head: React.FC<{ n: string; title: string; at: number }> = ({ n, title, at }) => {
   const p = usePop(at + 6, 10, 200);
   return (
     <g>
