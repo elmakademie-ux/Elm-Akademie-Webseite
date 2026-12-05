@@ -15,8 +15,7 @@ const VIDS=[
  {k:'A1 · Deutsch Anfänger',c:'#16a34a',v:[['Meine Wohnung','wohnung/meine_wohnung.mp4'],['Mein Tagesablauf','tagesablauf/tagesablauf.mp4']]},
  {k:'B1 · DTZ Schreiben',c:'#2563eb',v:[['E-Mail schreiben','dtz_email/dtz_email.mp4'],['Alle 15 Muster-E-Mails (mit Kapiteln)','dtz_muster/dtz_15_muster_emails_16x9.mp4']]},
  {k:'B1 · DTZ Muster-E-Mails einzeln',c:'#1d4ed8',v:D.emails.map(e=>[`Aufgabe ${e.aufgabe} · Beispiel ${e.beispiel}: ${D.aufgaben[e.aufgabe].thema}`,`dtz_muster/ausgabe/dtz_aufgabe${e.aufgabe}_beispiel${e.beispiel}.mp4`])},
- {k:'Lerntipps & Lernpause',c:'#f97316',v:[['5 Lerntipps','lerntipps/lerntipps.mp4'],['6 Übungen für deine Lernpause','lernpause/lernpause.mp4']]},
- {k:'Fitness',c:'#9333ea',v:[['Muskelaufbau – Vom Anfänger zum starken Körper','muskelaufbau/muskelaufbau.mp4']]}];
+ {k:'Lerntipps & Lernpause',c:'#f97316',v:[['5 Lerntipps','lerntipps/lerntipps.mp4'],['6 Übungen für deine Lernpause','lernpause/lernpause.mp4']]}];
 const V={
 home(){const s=stats();const L=(h,t,sub,c)=>`<a class="card tile lvl" style="border-left-color:${c}" href="${h}"><b>${t}</b><span>${sub}</span></a>`;
  return `<div class=card><div class=m>Dein Fortschritt</div><div class=big>${s.xp} XP</div>
