@@ -11,12 +11,19 @@ const stats=()=>store.get('stats',{xp:0,mails:[],quiz:{r:0,n:0}});
 const addXp=n=>{const s=stats();s.xp+=n;store.set('stats',s)};
 
 const vid=(t,p)=>`<div class=card><b>🎬 ${t}</b><video controls preload=none playsinline style="width:100%;border-radius:12px;margin-top:8px" src="../videos/${p}"></video></div>`;
+const VIDS=[
+ {k:'A1 · Deutsch Anfänger',c:'#16a34a',v:[['Meine Wohnung','wohnung/meine_wohnung.mp4'],['Mein Tagesablauf','tagesablauf/tagesablauf.mp4']]},
+ {k:'B1 · DTZ Schreiben',c:'#2563eb',v:[['E-Mail schreiben','dtz_email/dtz_email.mp4'],['Alle 15 Muster-E-Mails (mit Kapiteln)','dtz_muster/dtz_15_muster_emails_16x9.mp4']]},
+ {k:'B1 · DTZ Muster-E-Mails einzeln',c:'#1d4ed8',v:D.emails.map(e=>[`Aufgabe ${e.aufgabe} · Beispiel ${e.beispiel}: ${D.aufgaben[e.aufgabe].thema}`,`dtz_muster/ausgabe/dtz_aufgabe${e.aufgabe}_beispiel${e.beispiel}.mp4`])},
+ {k:'Lerntipps & Lernpause',c:'#f97316',v:[['5 Lerntipps','lerntipps/lerntipps.mp4'],['6 Übungen für deine Lernpause','lernpause/lernpause.mp4']]},
+ {k:'Fitness',c:'#9333ea',v:[['Muskelaufbau – Vom Anfänger zum starken Körper','muskelaufbau/muskelaufbau.mp4']]}];
 const V={
 home(){const s=stats();const L=(h,t,sub,c)=>`<a class="card tile lvl" style="border-left-color:${c}" href="${h}"><b>${t}</b><span>${sub}</span></a>`;
  return `<div class=card><div class=m>Dein Fortschritt</div><div class=big>${s.xp} XP</div>
  <div class=m>${s.mails.length}/15 Muster-E-Mails gelesen · Quiz: ${s.quiz.r}/${s.quiz.n} richtig</div>
  <div class=bar><i style="width:${s.mails.length/15*100}%"></i></div></div>
  <p class=m>Wähle dein Niveau:</p>
+ ${L('#/videos','🎬 Alle Videos',VIDS.length+' Kategorien · '+VIDS.reduce((x,c)=>x+c.v.length,0)+' Videos','#f97316')}
  ${L('#/a1','A1 · Anfänger','Meine Wohnung · Mein Tagesablauf','#16a34a')}
  ${L('#/a2','A2 · Grundlagen','Inhalte folgen','#0d9488')}
  ${L('#/b1','B1 · DTZ-Vorbereitung','E-Mail schreiben · 15 Muster-E-Mails','#2563eb')}
@@ -28,6 +35,10 @@ a1(){return `<h2 class=lv>A1 · Anfänger</h2>
  ${vid('Meine Wohnung','wohnung/meine_wohnung.mp4')}
  <a class="card tile" href="#/tag"><b>⏰ Mein Tagesablauf</b><span>Uhrzeiten &amp; trennbare Verben</span></a>
  ${vid('Mein Tagesablauf','tagesablauf/tagesablauf.mp4')}`},
+videos(a){const n=VIDS.reduce((x,c)=>x+c.v.length,0),sel=a?VIDS[+a]:null,list=sel?[sel]:VIDS;
+ return `<h2 class=lv>🎬 Alle Videos <span class=m>(${n})</span></h2>
+ <div class=chips><span class="chip ${sel?'':'on'}" onclick="location.hash='#/videos'">Alle</span>${VIDS.map((c,i)=>`<span class="chip ${sel==c?'on':''}" onclick="location.hash='#/videos/${i}'">${c.k} (${c.v.length})</span>`).join('')}</div>`+
+ list.map(c=>`<h3 style="border-left:6px solid ${c.c};padding-left:8px">${c.k}</h3>`+c.v.map(([t,p])=>vid(t,p)).join('')).join('')},
 a2(){return `<h2 class=lv>A2 · Grundlagen</h2><div class=card>Hier ist noch nichts. Neue Lektionen kommen bald. 🌱</div>`},
 b1(){return `<h2 class=lv>B1 · DTZ-Vorbereitung</h2>
  <a class="card tile" href="#/mail"><b>✉️ DTZ – Muster-E-Mails</b><span>5 Aufgaben · 15 Beispiele · Konnektoren &amp; Modalverben</span></a>
