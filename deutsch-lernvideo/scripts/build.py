@@ -23,7 +23,7 @@ def render_markdown(script, chars, timeline, cues, prompts):
     L = []
     a = L.append
     a(f"# {script['title']}")
-    a(f"\n**Niveau {script['level']} – {script['level_name']}** · Anrede: {script['form_of_address']} · "
+    a(f"\n**Niveau {script['level'][:2]} – {script['level_name']}** · Anrede: {script['form_of_address']} · "
       f"Zieldauer ca. {script['target_duration_sec'] // 60}:{script['target_duration_sec'] % 60:02d} min "
       f"(geschätzte Sprechzeit laut Zeitleiste: {fmt_ts(timeline[-1]['end'], True)[:8]})")
     a(f"\n*{script['subtitle']}*\n")
@@ -145,7 +145,7 @@ def build(level):
 
     # Audio-Manifest (keine API-Aufrufe!)
     voices = load_voices()
-    rate = {"A1": "-20%", "A2": "-10%", "B1": "0%", "B2": "0%"}[level]
+    rate = {"A1": "-20%", "A2": "-10%", "B1": "0%", "B2": "0%"}[level[:2]]
     items = []
     for s in script["scenes"]:
         for i, ln in enumerate(s["lines"]):

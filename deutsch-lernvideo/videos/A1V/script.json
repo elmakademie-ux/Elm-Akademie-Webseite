@@ -1,0 +1,719 @@
+{
+  "id": "A1V",
+  "level": "A1V",
+  "level_name": "Anfänger – Sich vorstellen (Steckbrief)",
+  "title": "Sich vorstellen – Name, Land, Wohnort, Beruf, Alter, Familienstand, Hobby",
+  "subtitle": "Deutsch lernen A1: Dich selbst vorstellen in sieben Schritten",
+  "target_duration_sec": 260,
+  "form_of_address": "du",
+  "can_do": "Ich kann mich mit Name, Land, Wohnort, Beruf, Alter, Familienstand und Hobby vorstellen und die passenden Fragen stellen.",
+  "social": {
+    "title_youtube": "Deutsch lernen A1: Sich vorstellen – Name, Land, Wohnort, Beruf, Alter, Hobby",
+    "hashtags": [
+      "#DeutschLernen",
+      "#LearnGerman",
+      "#A1",
+      "#SichVorstellen",
+      "#GermanForBeginners"
+    ]
+  },
+  "music_en": "light cheerful ukulele melody",
+  "scenes": [
+    {
+      "id": "A1V-S01",
+      "type": "hook",
+      "title": "Hook: Sieben Fragen",
+      "location": "Parkweg in Köln, sonniger Vormittag",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Mia und Jonas stehen im Park und winken in die Kamera. Nacheinander erscheinen Symbole für die sieben Themen: Name, Land, Wohnort, Beruf, Alter, Familienstand, Hobby.",
+      "direction": {
+        "camera": "Halbtotale, leichter Push-in; Symbole poppen über den Figuren auf.",
+        "lighting": "Helles, klares Tageslicht, weiche Schatten.",
+        "animation": "Beide winken, zeigen dann nacheinander auf die Symbole.",
+        "music": "Fröhliche Ukulele."
+      },
+      "visual": "Mia and Jonas stand side by side on a sunny park path and wave at the camera. Small icons pop up one after another above them: a name tag, a flag, a house, a briefcase, a birthday cake, a ring, a guitar.",
+      "prompt_en": {
+        "location": "Sunny park path in Cologne, late morning",
+        "camera": "Medium-wide shot with a slow push-in; icons pop up above the characters",
+        "lighting": "Bright clear daylight, soft shadows"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Name. Land. Wohnort.",
+          "emotion": "bright, clear, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Beruf. Alter.",
+          "emotion": "bright, clear, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Familienstand. Hobby.",
+          "emotion": "bright, clear, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Heute stellst du dich komplett vor!",
+          "emotion": "excited, encouraging, slow"
+        }
+      ],
+      "on_screen": [
+        "Name · Land · Wohnort",
+        "Beruf · Alter",
+        "Familienstand · Hobby"
+      ]
+    },
+    {
+      "id": "A1V-S02",
+      "type": "intro",
+      "title": "Einführung: Niveau A1",
+      "location": "Heller Titelraum",
+      "characters": [
+        "mia"
+      ],
+      "description": "Mia steht neben einer Tafel mit „A1“ und erklärt das Niveau.",
+      "direction": {
+        "camera": "Halbnah auf Mia, Schwenk zur Tafel.",
+        "lighting": "Weiches helles Studiolicht.",
+        "animation": "Mia zeigt auf die Tafel und nickt.",
+        "music": "Leise Ukulele."
+      },
+      "visual": "Mia stands next to a colorful blackboard reading 'A1' and gestures toward it with a friendly smile.",
+      "prompt_en": {
+        "location": "Bright title space with soft pastel shapes",
+        "camera": "Medium shot of Mia, slight pan to the board",
+        "lighting": "Soft bright studio light"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Das ist Niveau A1. Du lernst, dich vorzustellen.",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Wir sprechen langsam. Sprich laut mit!",
+          "emotion": "encouraging, slow"
+        }
+      ],
+      "on_screen": [
+        "A1",
+        "Kurze Sätze",
+        "Laut mitsprechen!"
+      ]
+    },
+    {
+      "id": "A1V-S03",
+      "type": "dialog",
+      "title": "Szene 1: Name, Land, Wohnort",
+      "location": "Parkweg, helles Tageslicht",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Mia und Jonas begegnen sich im Park. Sie fragen nach Name, Herkunftsland und Wohnort.",
+      "direction": {
+        "camera": "Zweier-Einstellung, ruhiger Schuss-Gegenschuss.",
+        "lighting": "Helles Tageslicht.",
+        "animation": "Handschlag, Mia zeigt auf sich, dann in die Ferne (Spanien).",
+        "music": "Ukulele leise."
+      },
+      "visual": "Mia and Jonas meet on a sunny park path, shake hands, and chat happily. Mia points to herself, then toward the distance when she says where she is from.",
+      "prompt_en": {
+        "location": "Sunny park path in Cologne",
+        "camera": "Two-shot with calm shot/reverse shot",
+        "lighting": "Bright daylight"
+      },
+      "lines": [
+        {
+          "speaker": "jonas",
+          "text": "Hallo! Ich heiße Jonas. Wie heißt du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Hallo, Jonas! Ich heiße Mia Navarro.",
+          "emotion": "warm, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Woher kommst du, Mia?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich komme aus Spanien. Und du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Ich komme aus Deutschland.",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Wo wohnst du?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Ich wohne in Köln. Und du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich wohne auch in Köln. In Ehrenfeld.",
+          "emotion": "pleased, slow"
+        }
+      ],
+      "on_screen": [
+        "Name: Wie heißt du?",
+        "Land: Woher kommst du?",
+        "Wohnort: Wo wohnst du?"
+      ]
+    },
+    {
+      "id": "A1V-S04",
+      "type": "dialog",
+      "title": "Szene 2: Beruf und Alter",
+      "location": "Café mit Kaffeemaschine",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Im Café reden beide über ihre Berufe und ihr Alter. Eine kleine Torte mit Kerzen erscheint als Symbol beim Thema Alter.",
+      "direction": {
+        "camera": "Zweier-Einstellung am Tisch, Nahaufnahmen.",
+        "lighting": "Warmes Café-Licht.",
+        "animation": "Mia hebt beim Alter die Finger, Jonas lacht.",
+        "music": "Ukulele leise."
+      },
+      "visual": "Mia and Jonas sit in a cozy cafe with a coffee machine behind them, chatting happily. A small birthday cake icon pops up when they talk about age; Mia counts on her fingers and Jonas laughs.",
+      "prompt_en": {
+        "location": "Cozy cafe with a coffee machine and plants",
+        "camera": "Two-shot at the table with close-ups",
+        "lighting": "Warm cafe light"
+      },
+      "lines": [
+        {
+          "speaker": "jonas",
+          "text": "Was bist du von Beruf, Mia?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich bin Projektleiterin. Und du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Ich bin Softwareentwickler.",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Wie alt bist du?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Ich bin neunundzwanzig Jahre alt. Und du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich bin siebenundzwanzig.",
+          "emotion": "smiling, slow"
+        }
+      ],
+      "on_screen": [
+        "Beruf: Was bist du von Beruf?",
+        "Alter: Wie alt bist du?"
+      ]
+    },
+    {
+      "id": "A1V-S05",
+      "type": "dialog",
+      "title": "Szene 3: Familienstand und Hobby",
+      "location": "Café-Terrasse mit Blick auf den Kölner Dom",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Auf der Terrasse sprechen beide über Familienstand und Hobbys. Symbole für Gitarre und Fahrrad erscheinen.",
+      "direction": {
+        "camera": "Zweier-Einstellung, leichte Kamerafahrt, am Ende Nahaufnahme beider.",
+        "lighting": "Warmes Nachmittagslicht.",
+        "animation": "Jonas spielt Luftgitarre, Mia tritt mit den Händen in die Pedale.",
+        "music": "Ukulele belebter."
+      },
+      "visual": "Mia and Jonas stand on a cafe terrace with the Cologne Cathedral in the distance. Jonas plays a playful air guitar, Mia mimes cycling with her hands; guitar and bicycle icons pop up.",
+      "prompt_en": {
+        "location": "Cafe terrace with a view of Cologne Cathedral, afternoon",
+        "camera": "Two-shot with a gentle dolly, close-up of both at the end",
+        "lighting": "Warm afternoon light"
+      },
+      "lines": [
+        {
+          "speaker": "jonas",
+          "text": "Bist du verheiratet?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Nein, ich bin ledig. Und du?",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Ich bin auch ledig.",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Was ist dein Hobby?",
+          "emotion": "curious, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Mein Hobby ist Musik. Ich spiele gern Gitarre. Und du?",
+          "emotion": "enthusiastic, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich fahre gern Rad. Radfahren ist mein Hobby.",
+          "emotion": "enthusiastic, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Cool! Das ist ein schönes Hobby.",
+          "emotion": "pleased, slow"
+        }
+      ],
+      "on_screen": [
+        "Familienstand: Bist du verheiratet?",
+        "Hobby: Was ist dein Hobby?"
+      ]
+    },
+    {
+      "id": "A1V-S06",
+      "type": "dialog",
+      "title": "Szene 4: Das bin ich – Mias Steckbrief",
+      "location": "Café-Terrasse mit Blick auf den Kölner Dom",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Mia fasst zusammen und stellt sich in ganzen Sätzen vor. Ein Steckbrief-Karten-Layout blendet Name, Land, Wohnort, Beruf, Alter, Familienstand und Hobby ein.",
+      "direction": {
+        "camera": "Nahaufnahme auf Mia, Jonas hört im Anschnitt zu.",
+        "lighting": "Warmes Nachmittagslicht.",
+        "animation": "Mia zeigt bei jedem Satz auf die passende Karte, Jonas nickt.",
+        "music": "Ukulele leise."
+      },
+      "visual": "Mia introduces herself directly to the camera with confident gestures while Jonas listens and nods in the foreground. Profile cards (name, country, city, job, age, status, hobby) appear one after another.",
+      "prompt_en": {
+        "location": "Cafe terrace with a view of Cologne Cathedral",
+        "camera": "Medium close-up of Mia, Jonas partly in frame, listening",
+        "lighting": "Warm afternoon light"
+      },
+      "lines": [
+        {
+          "speaker": "mia",
+          "text": "Ich stelle mich vor: Ich heiße Mia Navarro.",
+          "emotion": "confident, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich komme aus Spanien. Ich wohne in Köln.",
+          "emotion": "confident, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich bin Projektleiterin. Ich bin siebenundzwanzig Jahre alt.",
+          "emotion": "confident, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "Ich bin ledig. Mein Hobby ist Radfahren.",
+          "emotion": "confident, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Super, Mia! Jetzt du!",
+          "emotion": "encouraging, slow"
+        }
+      ],
+      "on_screen": [
+        "Name: Mia Navarro\nLand: Spanien\nWohnort: Köln",
+        "Beruf: Projektleiterin\nAlter: 27 Jahre",
+        "Familienstand: ledig\nHobby: Radfahren"
+      ]
+    },
+    {
+      "id": "A1V-S07",
+      "type": "vocab",
+      "title": "Wortschatz",
+      "location": "Heller Lernraum mit Wortkarten",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Wortkarten erscheinen, Mia und Jonas sprechen vor.",
+      "direction": {
+        "camera": "Frontal, ruhige Einblendungen.",
+        "lighting": "Hell, pastellfarben.",
+        "animation": "Beide zeigen abwechselnd auf die Karten.",
+        "music": "Leise."
+      },
+      "visual": "Bright pastel learning room with colorful word cards floating in; Mia and Jonas point at the cards and pronounce the words with clear mouth movements.",
+      "prompt_en": {
+        "location": "Bright pastel learning room with floating word cards",
+        "camera": "Static frontal shot, cards fly in one by one",
+        "lighting": "Bright pastel light"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Das sind die wichtigen Wörter. Sprich nach!",
+          "emotion": "encouraging, slow"
+        },
+        {
+          "speaker": "mia",
+          "text": "der Name. das Land. der Wohnort.",
+          "emotion": "clear, slow",
+          "pause_after": 2.0
+        },
+        {
+          "speaker": "jonas",
+          "text": "der Beruf. das Alter. der Familienstand.",
+          "emotion": "clear, slow",
+          "pause_after": 2.0
+        },
+        {
+          "speaker": "mia",
+          "text": "ledig. verheiratet. geschieden.",
+          "emotion": "clear, slow",
+          "pause_after": 2.0
+        },
+        {
+          "speaker": "jonas",
+          "text": "das Hobby. Ich spiele gern Gitarre.",
+          "emotion": "clear, slow",
+          "pause_after": 2.0
+        }
+      ],
+      "on_screen": [
+        "der Name",
+        "das Land",
+        "der Wohnort",
+        "der Beruf",
+        "das Alter",
+        "der Familienstand",
+        "ledig · verheiratet · geschieden",
+        "das Hobby"
+      ]
+    },
+    {
+      "id": "A1V-S08",
+      "type": "grammar",
+      "title": "Grammatik: Fragen und Antworten",
+      "location": "Heller Lernraum mit Tabelle",
+      "characters": [
+        "mia"
+      ],
+      "description": "Eine Tabelle zeigt Fragen und passende Antworten. Die Fragewörter leuchten orange.",
+      "direction": {
+        "camera": "Halbnah auf Mia, Tabelle füllt das Bild.",
+        "lighting": "Hell, klar.",
+        "animation": "Mia tippt auf die Fragewörter.",
+        "music": "Sehr leise."
+      },
+      "visual": "Mia stands beside a big table on screen listing questions and answers; the question words glow orange as she taps them.",
+      "prompt_en": {
+        "location": "Bright pastel learning room with a large table",
+        "camera": "Medium shot of Mia, the table fills the frame",
+        "lighting": "Bright, clear light"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Merke: Jede Frage hat ein Fragewort. Wie, woher, wo, was.",
+          "emotion": "clear, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Die Antwort ist ein kurzer Satz. Das Verb steht an Position zwei.",
+          "emotion": "clear, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Mit „gern“ sagst du, was du magst: Ich spiele gern Gitarre.",
+          "emotion": "clear, slow"
+        }
+      ],
+      "on_screen": [
+        "Wie heißt du? – Ich heiße …",
+        "Woher kommst du? – Ich komme aus …",
+        "Wo wohnst du? – Ich wohne in …",
+        "Was bist du von Beruf? – Ich bin …",
+        "Wie alt bist du? – Ich bin … Jahre alt.",
+        "Was ist dein Hobby? – Mein Hobby ist …",
+        "Ich spiele gern … / Ich fahre gern …"
+      ]
+    },
+    {
+      "id": "A1V-S09",
+      "type": "exercise",
+      "title": "Übung: Ergänze die Sätze",
+      "location": "Heller Lernraum mit Lückentafel",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Vier Lückensätze mit Lösung nach der Denkpause, danach eine Sprechaufgabe.",
+      "direction": {
+        "camera": "Frontal auf die Tafel.",
+        "lighting": "Hell, fröhlich.",
+        "animation": "Beide denken nach, freuen sich bei der Lösung.",
+        "music": "Leichte Quiz-Melodie."
+      },
+      "visual": "Blackboard with a fill-in-the-blank sentence and a cheerful countdown clock; Mia and Jonas shrug playfully, then celebrate when the answer appears in green.",
+      "prompt_en": {
+        "location": "Bright pastel learning room with a blackboard",
+        "camera": "Frontal on the board, Mia and Jonas on both sides",
+        "lighting": "Bright cheerful light"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jetzt bist du dran! Ergänze die Sätze.",
+          "emotion": "playful, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Eins: Wo … du?",
+          "emotion": "clear, slow",
+          "pause_after": 3.0
+        },
+        {
+          "speaker": "narrator",
+          "text": "Richtig: Wo wohnst du?",
+          "emotion": "pleased, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Zwei: Ich … siebenundzwanzig Jahre alt.",
+          "emotion": "clear, slow",
+          "pause_after": 3.0
+        },
+        {
+          "speaker": "narrator",
+          "text": "Richtig: Ich bin siebenundzwanzig Jahre alt.",
+          "emotion": "pleased, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Drei: Was … du von Beruf?",
+          "emotion": "clear, slow",
+          "pause_after": 3.0
+        },
+        {
+          "speaker": "narrator",
+          "text": "Richtig: Was bist du von Beruf?",
+          "emotion": "pleased, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Vier: Mein Hobby … Musik.",
+          "emotion": "clear, slow",
+          "pause_after": 3.0
+        },
+        {
+          "speaker": "narrator",
+          "text": "Richtig: Mein Hobby ist Musik.",
+          "emotion": "pleased, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Fünf: Stell dich vor! Sag Name, Land, Wohnort, Beruf, Alter und Hobby.",
+          "emotion": "encouraging, slow",
+          "pause_after": 8.0
+        }
+      ],
+      "on_screen": [
+        "1. Wo ___ du?  → wohnst",
+        "2. Ich ___ siebenundzwanzig Jahre alt.  → bin",
+        "3. Was ___ du von Beruf?  → bist",
+        "4. Mein Hobby ___ Musik.  → ist",
+        "5. Stell dich vor! Name · Land · Wohnort · Beruf · Alter · Hobby"
+      ]
+    },
+    {
+      "id": "A1V-S10",
+      "type": "outro",
+      "title": "Abschluss: Mach mit!",
+      "location": "Café-Terrasse, Nachmittagslicht; am Ende Logo-Endcard",
+      "characters": [
+        "mia",
+        "jonas"
+      ],
+      "description": "Mia und Jonas laden die Zuschauer ein, sich in den Kommentaren vorzustellen. Danach Endcard.",
+      "direction": {
+        "camera": "Halbnah, leichter Zoom-out, Überblendung zur Endcard.",
+        "lighting": "Warmes Nachmittagslicht.",
+        "animation": "Beide zeigen auf die Kamera, Daumen hoch, winken.",
+        "music": "Hauptmelodie, Ausklang."
+      },
+      "visual": "Mia and Jonas on the sunny cafe terrace point at the camera, give a thumbs up and wave goodbye; smooth transition to an end card.",
+      "prompt_en": {
+        "location": "Cafe terrace in warm afternoon light; ends on a logo end card",
+        "camera": "Medium shot, slow zoom-out, dissolve to end card",
+        "lighting": "Warm afternoon light"
+      },
+      "lines": [
+        {
+          "speaker": "mia",
+          "text": "Und du? Stell dich vor!",
+          "emotion": "inviting, warm, slow"
+        },
+        {
+          "speaker": "jonas",
+          "text": "Wie heißt du? Woher kommst du? Was ist dein Hobby?",
+          "emotion": "inviting, warm, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Schreib es in die Kommentare: Ich heiße … Ich komme aus … Mein Hobby ist …",
+          "emotion": "friendly, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bis bald! Tschüss!",
+          "emotion": "warm, slow"
+        }
+      ],
+      "on_screen": [
+        "Stell dich vor!",
+        "Schreib in die Kommentare!",
+        "Abonnieren"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "de": "der Name",
+      "en": "name",
+      "example": "Mein Name ist Mia."
+    },
+    {
+      "de": "das Land",
+      "en": "country",
+      "example": "Ich komme aus Spanien."
+    },
+    {
+      "de": "der Wohnort",
+      "en": "place of residence",
+      "example": "Mein Wohnort ist Köln."
+    },
+    {
+      "de": "der Beruf",
+      "en": "job, profession",
+      "example": "Was bist du von Beruf?"
+    },
+    {
+      "de": "das Alter",
+      "en": "age",
+      "example": "Wie alt bist du?"
+    },
+    {
+      "de": "der Familienstand",
+      "en": "marital status",
+      "example": "Mein Familienstand ist ledig."
+    },
+    {
+      "de": "ledig",
+      "en": "single",
+      "example": "Ich bin ledig."
+    },
+    {
+      "de": "verheiratet",
+      "en": "married",
+      "example": "Bist du verheiratet?"
+    },
+    {
+      "de": "geschieden",
+      "en": "divorced",
+      "example": "Er ist geschieden."
+    },
+    {
+      "de": "das Hobby",
+      "en": "hobby",
+      "example": "Mein Hobby ist Musik."
+    },
+    {
+      "de": "gern",
+      "en": "with pleasure, like to",
+      "example": "Ich fahre gern Rad."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Fragen und Antworten",
+      "rule": "Fragewort auf Position 1, Verb auf Position 2. Die Antwort ist ein kurzer Satz.",
+      "examples": [
+        "Wie heißt du? – Ich heiße Mia.",
+        "Woher kommst du? – Ich komme aus Spanien.",
+        "Wo wohnst du? – Ich wohne in Köln.",
+        "Was bist du von Beruf? – Ich bin Projektleiterin.",
+        "Wie alt bist du? – Ich bin siebenundzwanzig Jahre alt.",
+        "Was ist dein Hobby? – Mein Hobby ist Musik."
+      ]
+    },
+    {
+      "title": "Verben: sein und wohnen",
+      "rule": "ich bin – du bist; ich wohne – du wohnst. Beruf und Alter mit „sein“.",
+      "examples": [
+        "Ich bin Softwareentwickler.",
+        "Du bist ledig.",
+        "Ich wohne in Köln."
+      ]
+    },
+    {
+      "title": "„gern“",
+      "rule": "Mit „gern“ nach dem Verb sagst du, was du magst.",
+      "examples": [
+        "Ich spiele gern Gitarre.",
+        "Ich fahre gern Rad."
+      ]
+    }
+  ],
+  "exercise": {
+    "instruction": "Ergänze die Sätze.",
+    "items": [
+      {
+        "prompt": "Wo ___ du?",
+        "answer": "wohnst"
+      },
+      {
+        "prompt": "Ich ___ siebenundzwanzig Jahre alt.",
+        "answer": "bin"
+      },
+      {
+        "prompt": "Was ___ du von Beruf?",
+        "answer": "bist"
+      },
+      {
+        "prompt": "Mein Hobby ___ Musik.",
+        "answer": "ist"
+      }
+    ],
+    "speaking_task": "Stell dich vor: Name, Land, Wohnort, Beruf, Alter, Familienstand, Hobby."
+  }
+}

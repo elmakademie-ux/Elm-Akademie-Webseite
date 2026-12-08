@@ -110,6 +110,7 @@ an generierten Clips visuell prüfen (`characters.json → consistency_checklist
 | A2 | `videos/A2/A2_9x16.mp4` | 4:07 |
 | B1 | `videos/B1/B1_9x16.mp4` | 4:19 |
 | B2 | `videos/B2/B2_9x16.mp4` | 4:32 |
+| A1V (Steckbrief: Name, Land, Wohnort, Beruf, Alter, Familienstand, Hobby) | `videos/A1V/A1V_9x16.mp4` | 3:45 |
 
 1080 × 1920, 30 fps, mit Sprache, Hintergrundmusik, Untertiteln (28 Zeichen/Zeile) und Endcard.
 

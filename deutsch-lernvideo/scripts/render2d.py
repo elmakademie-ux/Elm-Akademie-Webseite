@@ -40,6 +40,7 @@ SCENE_BG = {
            "S06": "park_day", "S10": "park_day"},
     "A2": {"S01": "entrance", "S03": "kitchen", "S04": "kitchen", "S05": "kitchen", "S06": "kitchen",
            "S07": "corridor", "S11": "terrace"},
+    "A1V": {"S01": "park_day", "S03": "park_day", "S04": "kitchen", "S05": "terrace", "S06": "terrace", "S10": "terrace"},
     "B1": {"S01": "party", "S03": "party", "S04": "sofa", "S05": "sofa", "S06": "balcony", "S10": "balcony_night"},
     "B2": {"S01": "foyer", "S03": "foyer", "S04": "foyer", "S05": "foyer", "S06": "foyer", "S10": "foyer"},
 }
@@ -111,7 +112,7 @@ def build_audio(script, timeline, total, out_wav):
     n = int(total * SR)
     per = {sp: np.zeros(n, dtype=np.float32) for sp in ("mia", "jonas", "narrator")}
     for e in timeline:
-        wav = ROOT / "audio" / script["level"] / f"{e['line_id']}_{e['speaker']}.wav"
+        wav = ROOT / "audio" / script["id"] / f"{e['line_id']}_{e['speaker']}.wav"
         x = read_wav(wav)
         i = int(e["start"] * SR)
         x = x[: max(0, n - i)]
@@ -146,7 +147,7 @@ def build_audio(script, timeline, total, out_wav):
 
 # ------------------------------------------------------------------ Szenenplan
 def plan_scenes(script, timeline):
-    lv = script["level"]
+    lv = script["id"]
     scenes = []
     learn_i = 0
     for s in script["scenes"]:
@@ -193,7 +194,7 @@ def schedule_items(sc):
 # ------------------------------------------------------------------ Overlays
 class Overlays:
     def __init__(self, script):
-        self.lv = script["level"]
+        self.lv = script["level"][:2]
         self.sheet = self._sheet()
         self.cache = {}
         self.logo = self._logo(112)

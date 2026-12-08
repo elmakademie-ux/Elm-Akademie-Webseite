@@ -57,7 +57,7 @@ def main():
             for i, ln in enumerate(s["lines"]):
                 lid = line_id(s, i)
                 sp = ln["speaker"]
-                x, sr = synth(voices[sp], tts_text(ln["text"], lex), LENGTH[lv])
+                x, sr = synth(voices[sp], tts_text(ln["text"], lex), LENGTH[lv[:2]])
                 x = trim(x, sr)
                 peak = np.abs(x).max() + 1e-9
                 x = x / peak * 0.85 * GAIN[sp]

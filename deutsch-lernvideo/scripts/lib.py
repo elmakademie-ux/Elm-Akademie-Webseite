@@ -13,7 +13,7 @@ import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LEVELS = ["A1", "A2", "B1", "B2"]
+LEVELS = ["A1", "A1V", "A2", "B1", "B2"]
 
 # Maximale Länge eines KI-Videoclips in Sekunden (anpassbar je nach Anbieter)
 MAX_CLIP_SEC = 8.0
@@ -85,7 +85,7 @@ def line_duration(text: str, wpm: float) -> float:
 
 def speaking_params(level: str):
     v = load_voices()
-    return v["speech_rate_wpm"][level], v["pause_between_lines_sec"][level]
+    return v["speech_rate_wpm"][level[:2]], v["pause_between_lines_sec"][level[:2]]
 
 
 def tts_text(text: str, lexicon: dict) -> str:
@@ -238,7 +238,7 @@ def character_block(chars: dict, ids: list[str]) -> str:
 
 
 def episode_props(chars: dict, level: str, ids: list[str]) -> str:
-    prof = chars["episode_profiles"][level]
+    prof = chars["episode_profiles"][level[:2]]
     return prof.get("props_en", "")
 
 
@@ -263,7 +263,7 @@ def scene_prompt(script: dict, scene: dict, chars: dict, wpm: float, gap: float)
         f"CAMERA: {pe['camera']}.",
         f"LIGHTING: {pe['lighting']}.",
         "DIALOGUE (German, speech pace "
-        f"{'slow and very clear' if script['level'] == 'A1' else 'clear and natural'}; "
+        f"{'slow and very clear' if script['level'][:2] == 'A1' else 'clear and natural'}; "
         "lip-sync to the supplied audio track): " + " | ".join(dialogue),
         f"MUSIC / AMBIENCE: {script['music_en']}, very low in the mix. Keep music low so the speech stays clearly intelligible.",
         f"FRAMING: {FRAMING_BLOCK}",

@@ -1,0 +1,545 @@
+{
+  "level": "A1V",
+  "lines": [
+    {
+      "line_id": "A1V-S01-L01",
+      "scene": "A1V-S01",
+      "speaker": "narrator",
+      "text": "Name. Land. Wohnort.",
+      "start": 0.6,
+      "end": 3.083,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S01-L02",
+      "scene": "A1V-S01",
+      "speaker": "narrator",
+      "text": "Beruf. Alter.",
+      "start": 3.983,
+      "end": 5.267,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S01-L03",
+      "scene": "A1V-S01",
+      "speaker": "narrator",
+      "text": "Familienstand. Hobby.",
+      "start": 6.167,
+      "end": 7.921,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S01-L04",
+      "scene": "A1V-S01",
+      "speaker": "narrator",
+      "text": "Heute stellst du dich komplett vor!",
+      "start": 8.821,
+      "end": 11.341,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S02-L01",
+      "scene": "A1V-S02",
+      "speaker": "narrator",
+      "text": "Das ist Niveau A1. Du lernst, dich vorzustellen.",
+      "start": 13.441,
+      "end": 17.157,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S02-L02",
+      "scene": "A1V-S02",
+      "speaker": "narrator",
+      "text": "Wir sprechen langsam. Sprich laut mit!",
+      "start": 18.057,
+      "end": 21.109,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L01",
+      "scene": "A1V-S03",
+      "speaker": "jonas",
+      "text": "Hallo! Ich heiße Jonas. Wie heißt du?",
+      "start": 23.209,
+      "end": 26.65,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L02",
+      "scene": "A1V-S03",
+      "speaker": "mia",
+      "text": "Hallo, Jonas! Ich heiße Mia Navarro.",
+      "start": 27.55,
+      "end": 30.371,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L03",
+      "scene": "A1V-S03",
+      "speaker": "jonas",
+      "text": "Woher kommst du, Mia?",
+      "start": 31.271,
+      "end": 32.856,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L04",
+      "scene": "A1V-S03",
+      "speaker": "mia",
+      "text": "Ich komme aus Spanien. Und du?",
+      "start": 33.756,
+      "end": 35.572,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L05",
+      "scene": "A1V-S03",
+      "speaker": "jonas",
+      "text": "Ich komme aus Deutschland.",
+      "start": 36.472,
+      "end": 37.915,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L06",
+      "scene": "A1V-S03",
+      "speaker": "mia",
+      "text": "Wo wohnst du?",
+      "start": 38.815,
+      "end": 39.818,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L07",
+      "scene": "A1V-S03",
+      "speaker": "jonas",
+      "text": "Ich wohne in Köln. Und du?",
+      "start": 40.718,
+      "end": 43.118,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S03-L08",
+      "scene": "A1V-S03",
+      "speaker": "mia",
+      "text": "Ich wohne auch in Köln. In Ehrenfeld.",
+      "start": 44.018,
+      "end": 46.557,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L01",
+      "scene": "A1V-S04",
+      "speaker": "jonas",
+      "text": "Was bist du von Beruf, Mia?",
+      "start": 48.657,
+      "end": 50.455,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L02",
+      "scene": "A1V-S04",
+      "speaker": "mia",
+      "text": "Ich bin Projektleiterin. Und du?",
+      "start": 51.355,
+      "end": 53.355,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L03",
+      "scene": "A1V-S04",
+      "speaker": "jonas",
+      "text": "Ich bin Softwareentwickler.",
+      "start": 54.255,
+      "end": 55.718,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L04",
+      "scene": "A1V-S04",
+      "speaker": "mia",
+      "text": "Wie alt bist du?",
+      "start": 56.618,
+      "end": 57.587,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L05",
+      "scene": "A1V-S04",
+      "speaker": "jonas",
+      "text": "Ich bin neunundzwanzig Jahre alt. Und du?",
+      "start": 58.487,
+      "end": 61.426,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S04-L06",
+      "scene": "A1V-S04",
+      "speaker": "mia",
+      "text": "Ich bin siebenundzwanzig.",
+      "start": 62.326,
+      "end": 63.798,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L01",
+      "scene": "A1V-S05",
+      "speaker": "jonas",
+      "text": "Bist du verheiratet?",
+      "start": 65.898,
+      "end": 67.091,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L02",
+      "scene": "A1V-S05",
+      "speaker": "mia",
+      "text": "Nein, ich bin ledig. Und du?",
+      "start": 67.991,
+      "end": 70.1,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L03",
+      "scene": "A1V-S05",
+      "speaker": "jonas",
+      "text": "Ich bin auch ledig.",
+      "start": 71.0,
+      "end": 72.029,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L04",
+      "scene": "A1V-S05",
+      "speaker": "mia",
+      "text": "Was ist dein Hobby?",
+      "start": 72.929,
+      "end": 73.942,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L05",
+      "scene": "A1V-S05",
+      "speaker": "jonas",
+      "text": "Mein Hobby ist Musik. Ich spiele gern Gitarre. Und du?",
+      "start": 74.842,
+      "end": 79.207,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L06",
+      "scene": "A1V-S05",
+      "speaker": "mia",
+      "text": "Ich fahre gern Rad. Radfahren ist mein Hobby.",
+      "start": 80.107,
+      "end": 83.205,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S05-L07",
+      "scene": "A1V-S05",
+      "speaker": "jonas",
+      "text": "Cool! Das ist ein schönes Hobby.",
+      "start": 84.105,
+      "end": 86.486,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S06-L01",
+      "scene": "A1V-S06",
+      "speaker": "mia",
+      "text": "Ich stelle mich vor: Ich heiße Mia Navarro.",
+      "start": 88.586,
+      "end": 91.1,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S06-L02",
+      "scene": "A1V-S06",
+      "speaker": "mia",
+      "text": "Ich komme aus Spanien. Ich wohne in Köln.",
+      "start": 92.0,
+      "end": 94.807,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S06-L03",
+      "scene": "A1V-S06",
+      "speaker": "mia",
+      "text": "Ich bin Projektleiterin. Ich bin siebenundzwanzig Jahre alt.",
+      "start": 95.707,
+      "end": 99.451,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S06-L04",
+      "scene": "A1V-S06",
+      "speaker": "mia",
+      "text": "Ich bin ledig. Mein Hobby ist Radfahren.",
+      "start": 100.351,
+      "end": 102.941,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S06-L05",
+      "scene": "A1V-S06",
+      "speaker": "jonas",
+      "text": "Super, Mia! Jetzt du!",
+      "start": 103.841,
+      "end": 106.313,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S07-L01",
+      "scene": "A1V-S07",
+      "speaker": "narrator",
+      "text": "Das sind die wichtigen Wörter. Sprich nach!",
+      "start": 108.413,
+      "end": 111.189,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S07-L02",
+      "scene": "A1V-S07",
+      "speaker": "mia",
+      "text": "der Name. das Land. der Wohnort.",
+      "start": 112.089,
+      "end": 113.974,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S07-L03",
+      "scene": "A1V-S07",
+      "speaker": "jonas",
+      "text": "der Beruf. das Alter. der Familienstand.",
+      "start": 116.874,
+      "end": 119.178,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S07-L04",
+      "scene": "A1V-S07",
+      "speaker": "mia",
+      "text": "ledig. verheiratet. geschieden.",
+      "start": 122.078,
+      "end": 123.737,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S07-L05",
+      "scene": "A1V-S07",
+      "speaker": "jonas",
+      "text": "das Hobby. Ich spiele gern Gitarre.",
+      "start": 126.637,
+      "end": 129.356,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S08-L01",
+      "scene": "A1V-S08",
+      "speaker": "narrator",
+      "text": "Merke: Jede Frage hat ein Fragewort. Wie, woher, wo, was.",
+      "start": 133.456,
+      "end": 138.154,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S08-L02",
+      "scene": "A1V-S08",
+      "speaker": "narrator",
+      "text": "Die Antwort ist ein kurzer Satz. Das Verb steht an Position zwei.",
+      "start": 139.054,
+      "end": 143.313,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S08-L03",
+      "scene": "A1V-S08",
+      "speaker": "narrator",
+      "text": "Mit „gern“ sagst du, was du magst: Ich spiele gern Gitarre.",
+      "start": 144.213,
+      "end": 148.109,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L01",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Jetzt bist du dran! Ergänze die Sätze.",
+      "start": 150.209,
+      "end": 153.154,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L02",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Eins: Wo … du?",
+      "start": 154.054,
+      "end": 154.958,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S09-L03",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Richtig: Wo wohnst du?",
+      "start": 158.858,
+      "end": 160.062,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L04",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Zwei: Ich … siebenundzwanzig Jahre alt.",
+      "start": 160.962,
+      "end": 163.137,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S09-L05",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Richtig: Ich bin siebenundzwanzig Jahre alt.",
+      "start": 167.037,
+      "end": 170.386,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L06",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Drei: Was … du von Beruf?",
+      "start": 171.286,
+      "end": 173.089,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S09-L07",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Richtig: Was bist du von Beruf?",
+      "start": 176.989,
+      "end": 179.441,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L08",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Vier: Mein Hobby … Musik.",
+      "start": 180.341,
+      "end": 182.031,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S09-L09",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Richtig: Mein Hobby ist Musik.",
+      "start": 185.931,
+      "end": 188.241,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S09-L10",
+      "scene": "A1V-S09",
+      "speaker": "narrator",
+      "text": "Fünf: Stell dich vor! Sag Name, Land, Wohnort, Beruf, Alter und Hobby.",
+      "start": 189.141,
+      "end": 194.645,
+      "estimated": false,
+      "hold": 2.0
+    },
+    {
+      "line_id": "A1V-S10-L01",
+      "scene": "A1V-S10",
+      "speaker": "mia",
+      "text": "Und du? Stell dich vor!",
+      "start": 204.745,
+      "end": 206.387,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S10-L02",
+      "scene": "A1V-S10",
+      "speaker": "jonas",
+      "text": "Wie heißt du? Woher kommst du? Was ist dein Hobby?",
+      "start": 207.287,
+      "end": 211.198,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S10-L03",
+      "scene": "A1V-S10",
+      "speaker": "narrator",
+      "text": "Schreib es in die Kommentare: Ich heiße … Ich komme aus … Mein Hobby ist …",
+      "start": 212.098,
+      "end": 216.87,
+      "estimated": false,
+      "hold": 0.0
+    },
+    {
+      "line_id": "A1V-S10-L04",
+      "scene": "A1V-S10",
+      "speaker": "narrator",
+      "text": "Bis bald! Tschüss!",
+      "start": 217.77,
+      "end": 219.263,
+      "estimated": false,
+      "hold": 0.0
+    }
+  ]
+}

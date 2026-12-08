@@ -19,6 +19,7 @@ MAX_WORDS = {"A1": 10, "A2": 20, "B1": 30, "B2": 45}
 MAX_CPS = {"A1": 13, "A2": 15, "B1": 18, "B2": 21}  # Zeichen pro Sekunde (Untertitel)
 A1_FORBIDDEN = ["weil", "obwohl", "dass", "wenn", "denn", "deshalb", "trotzdem", "außerdem"]
 REQUIRED_WORDS = {
+    "A1V": ["wie heißt du", "woher kommst du", "wo wohnst du", "beruf", "wie alt", "verheiratet", "ledig", "hobby", "gern"],
     "A1": ["hallo", "guten morgen", "wie heißt du", "ich heiße", "woher kommst du", "ich komme aus", "freut mich"],
     "A2": ["weil", "wenn", "seit", "obwohl", "woher kommst du", "wo wohnst du"],
     "B1": ["weil", "obwohl", "deshalb", "trotzdem", "außerdem", "denn", "meiner meinung nach", "das ,"],
@@ -113,9 +114,9 @@ def check_level(level):
             # GER-Niveau
             for sent in sentences(t):
                 n = word_count(sent)
-                if n > MAX_WORDS[level]:
-                    err(errors, level, lw, f"Satz zu lang für {level} ({n} Wörter > {MAX_WORDS[level]}): {sent}")
-            if level == "A1" and s["type"] != "grammar":
+                if n > MAX_WORDS[level[:2]]:
+                    err(errors, level, lw, f"Satz zu lang für {level} ({n} Wörter > {MAX_WORDS[level[:2]]}): {sent}")
+            if level[:2] == "A1" and s["type"] != "grammar":
                 low = t.lower()
                 for bad in A1_FORBIDDEN:
                     if re.search(rf"\b{bad}\b", low):
@@ -155,7 +156,7 @@ def check_level(level):
 
     # 2) Niveau-Pflichtinhalte
     blob = " ".join(full_text).lower().replace(" ,", ",")
-    for w in REQUIRED_WORDS[level]:
+    for w in REQUIRED_WORDS.get(level, REQUIRED_WORDS[level[:2]]):
         if w == "das ,":
             if not re.search(r"\bdas\s+\w+\s+\w+\s+\w+\s*(entwickelt)", blob) and "unternehmen, das" not in blob:
                 err(errors, level, "Niveau", "Relativsatz („Unternehmen, das …“) fehlt")
@@ -180,7 +181,7 @@ def check_level(level):
     ex_scene = [s for s in script["scenes"] if s["type"] == "exercise"][0]
     ex_text = " ".join(l["text"] for l in ex_scene["lines"]).lower()
     for it in script["exercise"]["items"]:
-        if it["answer"].lower().rstrip(".") not in ex_text and level != "A2":
+        if it["answer"].lower().rstrip(".") not in ex_text and level[:2] != "A2":
             err(errors, level, "Übung", f"Lösung „{it['answer']}“ wird in der Übungsszene nicht gesprochen")
 
     # 5) Untertitel & Synchronität
@@ -203,8 +204,8 @@ def check_level(level):
             err(errors, level, f"Untertitel {i}", "überlappt mit vorherigem")
         prev_end = c["end"]
         cps = len(c["plain"]) / dur
-        if cps > MAX_CPS[level]:
-            warns.append(f"[{level}] Untertitel {i}: Lesetempo {cps:.1f} Zeichen/s > {MAX_CPS[level]} ({c['plain'][:40]}…)")
+        if cps > MAX_CPS[level[:2]]:
+            warns.append(f"[{level}] Untertitel {i}: Lesetempo {cps:.1f} Zeichen/s > {MAX_CPS[level[:2]]} ({c['plain'][:40]}…)")
         if dur < 0.6:
             warns.append(f"[{level}] Untertitel {i}: sehr kurz ({dur:.2f} s)")
     tot = timeline[-1]["end"]
