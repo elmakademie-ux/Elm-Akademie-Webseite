@@ -1,10 +1,4 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head>
-<body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Lernkarten-Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,13 +124,14 @@ input[type=file]{font:inherit;color:var(--fg);max-width:100%}
             <option value="rot">Rot</option>
             <option value="tuerkis">Türkis</option>
             <option value="pink">Pink</option>
+            <option value="dtz">Blau-Gelb (DTZ-Stil)</option>
             <option value="oliv">Oliv</option>
           </select>
         </div>
       </div>
       <div class="field">
         <span class="lbl">Optionen</span>
-        <label class="check"><input type="checkbox" id="showAnswer" checked> Frage &amp; Beispielantwort unten einblenden</label>
+        <label class="check"><input type="checkbox" id="showAnswer" checked> <span id="showAnswerTxt">Frage &amp; Beispielantwort unten einblenden</span></label>
         <label class="check"><input type="checkbox" id="showLogo" checked> ELM-Akademie-Logo oben und als Abschlussbild</label>
         <div class="field">
           <label for="brand">Name oben statt Logo</label>
@@ -183,6 +178,7 @@ input[type=file]{font:inherit;color:var(--fg);max-width:100%}
 </div>
 
 <script src="stimmen.js"></script>
+<script src="stimmen2.js"></script>
 <script>
 const PRESETS = {
   "Vorstellung Amira": {
@@ -545,6 +541,20 @@ const PRESETS = {
       "Sprachen | | Meine Muttersprache ist Tigrinya. Ich spreche auch Englisch und ein bisschen Deutsch."
     ]
   },
+  "DTZ Monolog Qais": {
+    title: "DTZ Teil 1",
+    roles: "fm",
+    titleVoice: "-",
+    theme: "dtz",
+    items: [
+      "Name | | Mein Name ist Qais Abdulrahimzai. Ich bin 25 Jahre alt.",
+      "Geburtsort | | Ich bin in Kabul in Afghanistan geboren.",
+      "Wohnort | | Ich bin vor einem Jahr nach Deutschland gekommen. Zurzeit wohne ich in Thüringen in der Stadt Bad Salzungen.",
+      "Arbeit/Beruf | | Ich lerne Deutsch. Nach dem Deutschkurs möchte ich eine Ausbildung machen.",
+      "Familie | | Ich bin ledig.",
+      "Sprachen | | Meine Muttersprache ist Dari. Ich spreche auch Paschtu und ein bisschen Deutsch."
+    ]
+  },
   "DTZ Teil 1 Fatima": {
     title: "DTZ Teil 1",
     roles: "mf",
@@ -618,6 +628,7 @@ const THEMES = {
   rot:    { bg0:"#5e0a16", bg1:"#d63447", mark:"#b3202f", box:"#fde8ea", soft:"#efb1b8" },
   tuerkis:{ bg0:"#063a46", bg1:"#0e9bb0", mark:"#0b7285", box:"#e0f4f7", soft:"#a6d9e2" },
   pink:   { bg0:"#5a0c3c", bg1:"#d63384", mark:"#b02670", box:"#fce6f1", soft:"#efb3d2" },
+  dtz:    { bg0:"#2a2fc9", bg1:"#fff200", mark:"#111111", box:"#eef0ff", soft:"#b9bce6", outline:true },
   oliv:   { bg0:"#2f3b0a", bg1:"#7a9a1c", mark:"#5c7514", box:"#eef4dc", soft:"#cbdc9e" }
 };
 function theme(){ return THEMES[$("theme").value] || THEMES.blau; }
@@ -876,8 +887,15 @@ function drawFrame(active, now){
     ctx.globalAlpha = 0.9; fitFont(c.title || " ", 500, 38, SANS, W-100); ctx.fillText(c.title, W/2, 108);
     ctx.globalAlpha = 1; ctx.textAlign = "left";
   } else {
-    fitFont(c.title || " ", 600, 58, SANS, W-120-(withLogo ? 230 : 0));
-    ctx.fillText(c.title, 90, 76);
+    if (TH.outline){
+      const mw = W-120-(withLogo ? 230 : 0), mx = withLogo ? (W-230)/2 : W/2;
+      ctx.textAlign = "center"; fitFont(c.title || " ", 800, 96, SANS, mw);
+      ctx.lineJoin = "round"; ctx.strokeStyle = "#000"; ctx.lineWidth = 18; ctx.strokeText(c.title, mx, 76);
+      ctx.fillStyle = "#fff"; ctx.fillText(c.title, mx, 76); ctx.textAlign = "left";
+    } else {
+      fitFont(c.title || " ", 600, 58, SANS, W-120-(withLogo ? 230 : 0));
+      ctx.fillText(c.title, 90, 76);
+    }
   }
 
   if (withLogo){
@@ -888,6 +906,7 @@ function drawFrame(active, now){
   }
   // card
   const cx = 30, cy = 140, cw = W-60, ch = H-cy-30;
+  if (TH.outline){ ctx.fillStyle = "#000"; roundRect(cx-9,cy-9,cw+18,ch+18,35); ctx.fill(); }
   ctx.fillStyle = "#ffffff"; roundRect(cx,cy,cw,ch,26); ctx.fill();
   if (c.mode === "dialog"){ drawDialog(c, TH, cx, cy, cw, ch, active, now); return; }
 
@@ -901,12 +920,12 @@ function drawFrame(active, now){
 
   c.items.forEach((it, i) => {
     const yMid = startY + step*i + step*0.5;
-    const size = fitFont(it.word, 800, Math.min(104, step*0.5), SERIF, cw-120);
+    const size = fitFont(it.word, TH.outline ? 700 : 800, Math.min(104, step*0.5), TH.outline ? SANS : SERIF, cw-120);
     ctx.fillStyle = "#0d0d14";
     ctx.fillText(it.word, W/2, yMid);
     // separator
     if (i < n-1){
-      ctx.strokeStyle = "#cfcfd6"; ctx.lineWidth = 2; ctx.setLineDash([]);
+      ctx.strokeStyle = TH.outline ? "#111" : "#cfcfd6"; ctx.lineWidth = TH.outline ? 6 : 2; ctx.setLineDash([]);
       ctx.beginPath(); ctx.moveTo(cx+55, startY+step*(i+1)); ctx.lineTo(cx+cw-55, startY+step*(i+1)); ctx.stroke();
     }
     // dashed highlight
@@ -966,6 +985,8 @@ function soundMode(){ return document.querySelector('input[name="sound"]:checked
 function fmt(s){ s = Math.round(s); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 function updateSoundUI(){
   const m = soundMode();
+  const hasQ = !isDialog() && readItems().some(x => x.q);
+  $("showAnswerTxt").textContent = isDialog() ? "Frage & Beispielantwort unten einblenden" : hasQ ? "Frage & Beispielantwort unten einblenden" : "Satz unten einblenden (nur Vorstellung, keine Fragen)";
   $("fileBox").hidden = m !== "file";
   $("micHint").hidden = m !== "mic";
   $("voiceHint").hidden = m !== "voices";
@@ -1305,5 +1326,4 @@ $("rec").onclick = async () => {
 })();
 </script>
 
-</body>
-</html>
+</body></html>
