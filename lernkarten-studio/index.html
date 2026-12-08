@@ -130,6 +130,7 @@ input[type=file]{font:inherit;color:var(--fg);max-width:100%}
             <option value="rot">Rot</option>
             <option value="tuerkis">Türkis</option>
             <option value="pink">Pink</option>
+            <option value="oliv">Oliv</option>
           </select>
         </div>
       </div>
@@ -264,6 +265,33 @@ const PRESETS = {
       "Arbeit/Beruf | | Ich bin Schneiderin und arbeite gerade in einer Bäckerei.",
       "Familie | | Ich bin verheiratet und ich habe drei Kinder.",
       "Sprachen | | Meine Muttersprache ist Arabisch und ich kann Kurdisch und ein bisschen Deutsch sprechen."
+    ]
+  },
+  "A1 Dialog: Kennenlernen (du)": {
+    title: "A1 – Kennenlernen (du)",
+    mode: "dialog",
+    male: "Ahmad",
+    female: "Lisa",
+    theme: "oliv",
+    items: [
+      "Ahmad: Hallo! Ich bin Ahmad. Wie heißt du?",
+      "Lisa: Hallo Ahmad! Ich heiße Lisa.",
+      "Ahmad: Freut mich, Lisa! Woher kommst du?",
+      "Lisa: Ich komme aus Deutschland. Und du?",
+      "Ahmad: Ich komme aus Afghanistan.",
+      "Lisa: Wo wohnst du?",
+      "Ahmad: Ich wohne in Hamburg. Und du?",
+      "Lisa: Ich wohne auch in Hamburg. Wie alt bist du?",
+      "Ahmad: Ich bin 31 Jahre alt. Und du?",
+      "Lisa: Ich bin 28. Bist du verheiratet?",
+      "Ahmad: Ja, ich bin verheiratet. Ich habe zwei Kinder. Und du?",
+      "Lisa: Nein, ich bin ledig. Was bist du von Beruf?",
+      "Ahmad: Ich bin Elektriker. Und was machst du?",
+      "Lisa: Ich bin Lehrerin. Was ist dein Hobby?",
+      "Ahmad: Ich spiele gern Fußball. Und dein Hobby?",
+      "Lisa: Ich lese gern und ich koche gern.",
+      "Ahmad: Schön! Tschüss, Lisa!",
+      "Lisa: Tschüss, Ahmad! Bis bald!"
     ]
   },
   "Dialog 1: Informelle Begrüßung": {
@@ -589,7 +617,8 @@ const THEMES = {
   lila:   { bg0:"#3b0b5e", bg1:"#9b3fd6", mark:"#7a29b3", box:"#f3e8fc", soft:"#d4b4ec" },
   rot:    { bg0:"#5e0a16", bg1:"#d63447", mark:"#b3202f", box:"#fde8ea", soft:"#efb1b8" },
   tuerkis:{ bg0:"#063a46", bg1:"#0e9bb0", mark:"#0b7285", box:"#e0f4f7", soft:"#a6d9e2" },
-  pink:   { bg0:"#5a0c3c", bg1:"#d63384", mark:"#b02670", box:"#fce6f1", soft:"#efb3d2" }
+  pink:   { bg0:"#5a0c3c", bg1:"#d63384", mark:"#b02670", box:"#fce6f1", soft:"#efb3d2" },
+  oliv:   { bg0:"#2f3b0a", bg1:"#7a9a1c", mark:"#5c7514", box:"#eef4dc", soft:"#cbdc9e" }
 };
 function theme(){ return THEMES[$("theme").value] || THEMES.blau; }
 const cv = $("cv"), ctx = cv.getContext("2d");
