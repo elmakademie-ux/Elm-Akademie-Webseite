@@ -1,0 +1,291 @@
+import type {Slide} from './types';
+
+export const K4_K5: Slide[] = [
+  // ───────────────────────────── 4 Grammatik
+  {
+    id: 'k4_kapitel',
+    kapitel: 'Grammatik',
+    kapitelStart: true,
+    titel: 'Kapitel 4',
+    sprech: ['Kapitel vier: Grammatik. Keine Angst, wir behandeln nur das, was Sie in diesem Brief wirklich brauchen.'],
+    layout: {type: 'kapitel', nr: '4', titel: 'Grammatik für den Brief', untertitel: 'Sieben Strukturen · je zwei Beispiele'},
+  },
+  {
+    id: 'k4_nebensaetze',
+    kapitel: 'Grammatik',
+    titel: 'Nebensätze: weil · obwohl · dass · nachdem',
+    sprech: [
+      'Nebensätze sind das wichtigste Mittel, um B2-Niveau zu zeigen. Achten Sie immer auf die Verbstellung: Im Nebensatz steht das konjugierte Verb am Ende.',
+      'Weil nennt den Grund. Zum Beispiel: Ich schreibe Ihnen, weil ich mit dem Kurs nicht zufrieden bin. Oder: Die Räume waren nicht fertig, weil mehrere Kollegen krank waren.',
+      'Obwohl nennt einen Gegensatz. Zum Beispiel: Obwohl mir feste Zeiten zugesichert wurden, wurde der Kurs mehrfach verschoben. Oder: Obwohl wir uns bemüht haben, gab es Probleme.',
+      'Dass leitet einen Inhalt ein. Zum Beispiel: Leider musste ich feststellen, dass die Materialien unvollständig waren. Oder: Wir bedauern, dass Sie nicht zufrieden waren.',
+      'Nachdem nennt etwas, das früher passiert ist. Im Nebensatz steht dann meistens das Plusquamperfekt. Zum Beispiel: Nachdem ich das Kursbuch erhalten hatte, bemerkte ich, dass Kapitel fehlten.',
+      'Und noch etwas: Steht der Nebensatz am Anfang, beginnt der Hauptsatz mit dem Verb. Das sehen Sie in den Beispielen mit obwohl und nachdem.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Wort', 'Beispiele'],
+      breiten: [20, 80],
+      zeilen: [
+        ['{y|weil}\nGrund', 'Ich schreibe Ihnen, weil ich nicht zufrieden {y|bin}.\nDie Räume waren nicht fertig, weil Kollegen krank {y|waren}.'],
+        ['{y|obwohl}\nGegensatz', 'Obwohl mir feste Zeiten zugesichert wurden, {g|wurde} der Kurs verschoben.\nObwohl wir uns bemüht haben, {g|gab} es Probleme.'],
+        ['{y|dass}\nInhalt', 'Leider musste ich feststellen, dass die Materialien unvollständig {y|waren}.\nWir bedauern, dass Sie nicht zufrieden {y|waren}.'],
+        ['{y|nachdem}\nvorher', 'Nachdem ich das Kursbuch erhalten {y|hatte}, {g|bemerkte} ich den Fehler.\nNachdem wir Ihre E-Mail gelesen {y|hatten}, {g|haben} wir das Team informiert.'],
+      ],
+    },
+  },
+  {
+    id: 'k4_verbstellung',
+    kapitel: 'Grammatik',
+    titel: 'Verbstellung im Nebensatz',
+    sprech: [
+      'Schauen wir uns die Verbstellung noch einmal genauer an. Hier sehen Sie einen Hauptsatz. Das Verb steht an Position zwei.',
+      'Jetzt der Nebensatz mit weil. Das Verb geht ans Ende.',
+      'Und hier steht der Nebensatz am Anfang. Dann kommt direkt danach das Verb des Hauptsatzes, mit einem Komma dazwischen. Das Komma ist Pflicht.',
+    ],
+    layout: {
+      type: 'satzbau',
+      zeilen: [
+        {label: 'Hauptsatz', teile: [{text: 'Die Räume'}, {text: 'waren', ton: 'r'}, {text: 'nicht fertig.'}], at: 0},
+        {label: 'Nebensatz hinten', teile: [{text: 'Die Räume waren nicht fertig,'}, {text: 'weil', ton: 'y'}, {text: 'Kollegen krank'}, {text: 'waren.', ton: 'r'}], at: 1},
+        {label: 'Nebensatz vorne', teile: [{text: 'Weil', ton: 'y'}, {text: 'Kollegen krank'}, {text: 'waren,', ton: 'r'}, {text: 'waren', ton: 'r'}, {text: 'die Räume nicht fertig.'}], at: 2},
+      ],
+    },
+  },
+  {
+    id: 'k4_konnektoren',
+    kapitel: 'Grammatik',
+    titel: 'Konnektoren: deshalb · daher · dennoch · außerdem',
+    sprech: [
+      'Konnektoren verbinden Sätze. Diese vier brauchen Sie ständig. Sie sind Adverbien. Danach steht das Verb direkt, an Position zwei.',
+      'Deshalb und daher zeigen eine Folge. Zum Beispiel: Mehrere Kollegen waren krank. Deshalb wurden die Räume nicht rechtzeitig vorbereitet. Oder: Der Kurs ist teuer. Daher erwarte ich eine gute Qualität.',
+      'Dennoch zeigt einen Gegensatz. Zum Beispiel: Wir haben uns bemüht. Dennoch gab es Fehler. Oder: Der Kurs hat gut begonnen. Dennoch bin ich jetzt unzufrieden.',
+      'Außerdem fügt etwas hinzu. Zum Beispiel: Außerdem waren die Materialien unvollständig. Oder: Außerdem werden wir die Räume täglich kontrollieren.',
+      'Achtung! Hier machen viele einen Fehler. Nach deshalb, daher, dennoch und außerdem steht das Verb an Position zwei, nicht am Ende. Also: Deshalb wurden die Räume nicht vorbereitet, und nicht: Deshalb die Räume nicht vorbereitet wurden.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Konnektor', 'Beispiele'],
+      breiten: [22, 78],
+      zeilen: [
+        ['{g|deshalb / daher}\nFolge', 'Mehrere Kollegen waren krank. Deshalb {y|wurden} die Räume nicht vorbereitet.\nDer Kurs ist teuer. Daher {y|erwarte} ich eine gute Qualität.'],
+        ['{g|dennoch}\nGegensatz', 'Wir haben uns bemüht. Dennoch {y|gab} es Fehler.\nDer Kurs hat gut begonnen. Dennoch {y|bin} ich jetzt unzufrieden.'],
+        ['{g|außerdem}\nzusätzlich', 'Außerdem {y|waren} die Materialien unvollständig.\nAußerdem {y|werden} wir die Räume täglich kontrollieren.'],
+        ['{r|Regel}', 'Nach dem Konnektor steht das Verb an {y|Position 2}.'],
+      ],
+    },
+  },
+  {
+    id: 'k4_passiv',
+    kapitel: 'Grammatik',
+    titel: 'Passiv',
+    sprech: [
+      'Das Passiv ist in Beschwerden sehr nützlich, wenn nicht wichtig ist, wer etwas getan hat, sondern was passiert ist.',
+      'Die Bildung: werden plus Partizip Zwei. Zum Beispiel: Die Räume wurden nicht ordentlich gereinigt. Und: Mir wurde zugesichert, dass der Kurs abends stattfindet.',
+      'Auch für Lösungen ist das Passiv ideal. Zum Beispiel: Ab sofort wird jeden Abend kontrolliert. Oder: Die neuen Mitarbeitenden werden gründlich eingearbeitet.',
+      'Im Prüfungstext können Sie also das Passiv für Probleme und für Lösungen benutzen. Das wirkt professionell und sachlich.',
+    ],
+    layout: {
+      type: 'cards',
+      cards: [
+        {label: 'Bildung', ton: 'b', phrasen: ['{y|werden} + Partizip II', 'Präteritum: wurde / wurden', 'Präsens: wird / werden'], at: 1},
+        {label: 'Probleme', ton: 'r', phrasen: ['Die Räume {y|wurden} nicht ordentlich {y|gereinigt}.', 'Mir {y|wurde} zugesichert, dass …'], at: 1},
+        {label: 'Lösungen', ton: 'g', phrasen: ['Ab sofort {y|wird} jeden Abend {y|kontrolliert}.', 'Neue Mitarbeitende {y|werden} gründlich {y|eingearbeitet}.'], at: 2},
+      ],
+    },
+  },
+  {
+    id: 'k4_konjunktiv',
+    kapitel: 'Grammatik',
+    titel: 'Konjunktiv II für höfliche Bitten',
+    sprech: [
+      'Der Konjunktiv Zwei macht Bitten und Vorschläge höflicher. Vergleichen Sie diese Sätze.',
+      'Direkt: Schicken Sie mir die Materialien. Das klingt wie ein Befehl. Höflich: Könnten Sie mir bitte die fehlenden Materialien schicken?',
+      'Zweites Beispiel: Ich schlage vor, dass Sie die Zeiten festlegen. Besser: Ich würde Ihnen vorschlagen, die Zeiten verbindlich festzulegen.',
+      'Und ein sehr nützliches Muster: Ich wäre Ihnen dankbar, wenn Sie mir bis Freitag antworten würden.',
+      'Die wichtigsten Formen sind: könnten, würden, wäre, hätte. Lernen Sie diese vier auswendig.',
+    ],
+    layout: {
+      type: 'compare',
+      kopfLinks: 'Direkt',
+      kopfRechts: 'Höflich',
+      paare: [
+        {falsch: 'Schicken Sie mir die Materialien.', richtig: '{g|Könnten Sie} mir bitte die fehlenden Materialien schicken?', at: 1},
+        {falsch: 'Ich schlage vor, dass Sie die Zeiten festlegen.', richtig: 'Ich {g|würde} Ihnen vorschlagen, die Zeiten verbindlich festzulegen.', at: 2},
+        {falsch: 'Antworten Sie mir bis Freitag.', richtig: 'Ich {g|wäre} Ihnen dankbar, wenn Sie mir bis Freitag antworten {g|würden}.', at: 3},
+      ],
+    },
+  },
+  {
+    id: 'k4_praepositionen',
+    kapitel: 'Grammatik',
+    titel: 'Verben mit Präpositionen',
+    sprech: [
+      'Viele Verben haben eine feste Präposition. Diese Verbindungen müssen Sie auswendig lernen, am besten mit dem Kasus.',
+      'Sich beschweren über, mit Akkusativ. Zum Beispiel: Ich beschwere mich über die Verspätung. Und: Sich entschuldigen für, ebenfalls Akkusativ. Zum Beispiel: Wir entschuldigen uns für die Unannehmlichkeiten.',
+      'Zufrieden sein mit, mit Dativ. Zum Beispiel: Ich bin mit dem Service nicht zufrieden. Bitten um, mit Akkusativ. Zum Beispiel: Ich bitte Sie um eine Rückmeldung.',
+      'Sich verlassen auf, mit Akkusativ. Zum Beispiel: Wir können uns nicht auf die Qualität verlassen. Und: Zurückzuführen sein auf, mit Akkusativ. Zum Beispiel: Die Probleme sind auf Personalmangel zurückzuführen.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Verb + Präposition', 'Beispiel'],
+      breiten: [36, 64],
+      at: [1, 1, 2, 2, 3, 3],
+      zeilen: [
+        ['sich beschweren {y|über + Akk.}', 'Ich beschwere mich über die Verspätung.'],
+        ['sich entschuldigen {y|für + Akk.}', 'Wir entschuldigen uns für die Unannehmlichkeiten.'],
+        ['zufrieden sein {y|mit + Dat.}', 'Ich bin mit dem Service nicht zufrieden.'],
+        ['bitten {y|um + Akk.}', 'Ich bitte Sie um eine Rückmeldung.'],
+        ['sich verlassen {y|auf + Akk.}', 'Wir können uns nicht auf die Qualität verlassen.'],
+        ['zurückzuführen sein {y|auf + Akk.}', 'Die Probleme sind auf Personalmangel zurückzuführen.'],
+      ],
+    },
+  },
+  {
+    id: 'k4_nominalisierung',
+    kapitel: 'Grammatik',
+    titel: 'Nominalisierung',
+    sprech: [
+      'Nominalisierung bedeutet: Aus einem Verb wird ein Nomen. Das wirkt formeller und sehr typisch für B2.',
+      'Aus ändern wird die Änderung. Statt: Die Unterrichtszeiten wurden geändert, schreiben Sie: Die Änderung der Unterrichtszeiten ist für mich ein großes Problem.',
+      'Aus vorbereiten wird die Vorbereitung. Zum Beispiel: Wir bitten um Entschuldigung für die verspätete Vorbereitung der Konferenzräume.',
+      'Aus klären wird die Klärung. Zum Beispiel: Ich erwarte eine schnelle Klärung des Problems.',
+      'Achten Sie auf die Endungen: ung, heit, keit sind sehr häufig. Und das Nomen braucht immer einen Artikel und oft einen Genitiv.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Verb → Nomen', 'Beispiel im Brief'],
+      breiten: [30, 70],
+      zeilen: [
+        ['ändern → die {y|Änderung}', 'Die Änderung der Unterrichtszeiten ist für mich ein großes Problem.'],
+        ['vorbereiten → die {y|Vorbereitung}', 'Wir bitten um Entschuldigung für die verspätete Vorbereitung der Konferenzräume.'],
+        ['klären → die {y|Klärung}', 'Ich erwarte eine schnelle Klärung des Problems.'],
+        ['{r|Endungen}', '-ung · -heit · -keit  (meist feminin: die)'],
+      ],
+    },
+  },
+  {
+    id: 'k4_formell',
+    kapitel: 'Grammatik',
+    titel: 'Formelle Anrede und Höflichkeit',
+    sprech: [
+      'Zum Schluss dieses Kapitels: die formelle Anrede. Hier verlieren Sie in der Prüfung schnell Punkte, denn die Aufgabe verlangt ausdrücklich Anrede, Höflichkeit und formelle Sprache.',
+      'Die Anrede: Sehr geehrter Herr Stemmler, oder: Sehr geehrte Frau Dr. Keller. Nach der Anrede steht ein Komma, und der Text beginnt klein.',
+      'Wenn Sie den Namen nicht kennen: Sehr geehrte Damen und Herren.',
+      'Die Höflichkeitsform schreiben Sie groß: Sie, Ihnen, Ihr, Ihre.',
+      'Die Grußformel: Mit freundlichen Grüßen. Danach folgt Ihr Name. Vermeiden Sie Hallo, Liebe Grüße, Tschüss und Smileys.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Bereich', 'So ist es richtig'],
+      breiten: [28, 72],
+      zeilen: [
+        ['Anrede', '{g|Sehr geehrter Herr Stemmler,}\nSehr geehrte Frau Dr. Keller,'],
+        ['Unbekannt', 'Sehr geehrte Damen und Herren,'],
+        ['Groß schreiben', '{y|Sie, Ihnen, Ihr, Ihre}'],
+        ['Gruß', '{g|Mit freundlichen Grüßen}\n{r|nicht:} Hallo · Liebe Grüße · Tschüss · Smiley'],
+      ],
+    },
+  },
+  {
+    id: 'k4_zusammenfassung',
+    kapitel: 'Grammatik',
+    titel: 'Zusammenfassung Kapitel 4',
+    sprech: [
+      'Zusammenfassung: Mit weil, obwohl, dass und nachdem zeigen Sie Gründe und Gegensätze. Mit deshalb, daher, dennoch und außerdem verbinden Sie Sätze.',
+      'Passiv, Konjunktiv Zwei und Nominalisierung machen Ihren Text formell. Und die richtige Anrede ist Pflicht.',
+    ],
+    layout: {
+      type: 'ende',
+      titel: 'Kapitel 4 – Das Wichtigste',
+      items: [
+        'Nebensatz: Verb am Ende · Konnektor: Verb auf Position 2',
+        'Passiv · Konjunktiv II · Nominalisierung = formeller Stil',
+        'Anrede mit Komma · Sie groß · Mit freundlichen Grüßen',
+      ],
+    },
+  },
+
+  // ───────────────────────────── 5 Aufbau
+  {
+    id: 'k5_kapitel',
+    kapitel: 'Aufbau',
+    kapitelStart: true,
+    titel: 'Kapitel 5',
+    sprech: ['Kapitel fünf: Der Aufbau. Ein gut aufgebauter Text ist halb gewonnen.'],
+    layout: {type: 'kapitel', nr: '5', titel: 'Aufbau des Briefes', untertitel: 'Neun Bausteine für jede E-Mail'},
+  },
+  {
+    id: 'k5_bausteine',
+    kapitel: 'Aufbau',
+    titel: 'Die 9 Bausteine',
+    sprech: [
+      'Hier sehen Sie den vollständigen Aufbau. Es sind neun Bausteine.',
+      'Eins: Absender und Empfänger. In der Prüfung sehen Sie eine E-Mail-Maske. Prüfen Sie, welche Felder Sie ausfüllen müssen.',
+      'Zwei: der Betreff. Er sagt in wenigen Wörtern, worum es geht.',
+      'Drei: die Anrede.',
+      'Vier: die Einleitung. Sie nennen den Anlass.',
+      'Fünf: das Problem. Sie beschreiben, worum es geht.',
+      'Sechs: Folgen und Gefühle. Das ist die Unzufriedenheit bei einer Beschwerde, oder das Bedauern bei einer Antwort.',
+      'Sieben: Forderung oder Lösungsvorschlag. Bei der Antwort der Firma ist das die Lösung.',
+      'Acht: die Schlussformel.',
+      'Neun: die Grußformel mit Ihrem Namen.',
+    ],
+    layout: {
+      type: 'aufbau',
+      bausteine: [
+        {nr: '1', titel: 'Absender · Empfänger', text: 'Felder der E-Mail-Maske', ton: 'b', at: 1},
+        {nr: '2', titel: 'Betreff', text: 'worum geht es?', ton: 'b', at: 2},
+        {nr: '3', titel: 'Anrede', text: 'Sehr geehrter …', ton: 'b', at: 3},
+        {nr: '4', titel: 'Einleitung', text: 'Anlass nennen', ton: 'y', at: 4},
+        {nr: '5', titel: 'Problem', text: 'was ist passiert?', ton: 'r', at: 5},
+        {nr: '6', titel: 'Folgen · Gefühle', text: 'Bedauern / Unzufriedenheit', ton: 'r', at: 6},
+        {nr: '7', titel: 'Forderung · Lösung', text: 'was soll geschehen?', ton: 'g', at: 7},
+        {nr: '8', titel: 'Schlussformel', text: 'Rückmeldung · Dank', ton: 'y', at: 8},
+        {nr: '9', titel: 'Grußformel', text: 'Mit freundlichen Grüßen', ton: 'b', at: 9},
+      ],
+    },
+  },
+  {
+    id: 'k5_fehler',
+    kapitel: 'Aufbau',
+    titel: 'Was gehört in jeden Abschnitt?',
+    sprech: [
+      'Schauen wir uns an, was in die wichtigsten Abschnitte gehört und welche Fehler Sie vermeiden sollten.',
+      'Der Betreff: kurz und konkret. Zum Beispiel: Ihre Beschwerde über unseren Reinigungsservice. Nicht: Hallo. Und nicht leer lassen.',
+      'Die Einleitung: ein bis zwei Sätze. Danken oder den Anlass nennen. Nicht sofort mit dem Problem anfangen.',
+      'Das Problem oder der Grund: konkret, mit Details. Nicht nur Es gibt Probleme.',
+      'Die Forderung oder Lösung: konkrete Maßnahmen. Nicht nur Ich hoffe, es wird besser.',
+      'Der Schluss: ein höflicher Abschluss und die Grußformel. Nicht plötzlich enden.',
+    ],
+    layout: {
+      type: 'table',
+      kopf: ['Abschnitt', 'Das gehört hinein', 'Das vermeiden'],
+      breiten: [20, 44, 36],
+      zeilen: [
+        ['Betreff', 'kurz, konkret', '{r|leer · „Hallo“}'],
+        ['Einleitung', 'danken · Anlass nennen', '{r|sofort ohne Anrede starten}'],
+        ['Problem / Grund', 'konkrete Details', '{r|nur „es gibt Probleme“}'],
+        ['Lösung', 'konkrete Maßnahmen', '{r|nur „es wird besser“}'],
+        ['Schluss', 'höflicher Abschluss + Gruß', '{r|abrupt enden}'],
+      ],
+    },
+  },
+  {
+    id: 'k5_zusammenfassung',
+    kapitel: 'Aufbau',
+    titel: 'Zusammenfassung Kapitel 5',
+    sprech: [
+      'Zusammenfassung: Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß. Wenn Sie diese Reihenfolge einhalten, ist Ihr Text automatisch klar strukturiert.',
+    ],
+    layout: {
+      type: 'ende',
+      titel: 'Kapitel 5 – Das Wichtigste',
+      items: [
+        'Reihenfolge: Betreff · Anrede · Einleitung · Hauptteil · Schluss · Gruß',
+        'Hauptteil: Problem/Grund · Folgen · Lösung',
+        'Jeder Absatz = eine Aufgabe',
+      ],
+    },
+  },
+];

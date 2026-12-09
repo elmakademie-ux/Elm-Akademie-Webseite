@@ -1,0 +1,28 @@
+{
+  "name": "dtb-b2-beschwerde",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DTB B2 – Lesen und Schreiben: Auf Beschwerden reagieren (ELM Akademie)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "tts": "python3 scripts/tts.py",
+    "export": "tsx scripts/export_content.ts",
+    "skript": "tsx scripts/make_skript.ts",
+    "check": "tsx scripts/check.ts",
+    "still": "remotion still src/index.ts Lektion",
+    "render": "remotion render src/index.ts Lektion out/dtb_b2_beschwerde.mp4 --codec h264 --crf 20"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@types/react": "^18.3.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  }
+}
