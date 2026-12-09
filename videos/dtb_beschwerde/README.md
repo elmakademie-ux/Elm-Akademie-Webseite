@@ -45,6 +45,7 @@ python3 scripts/tts.py           # Stimme + Musik + timings.json (alle Folien; d
 npx tsx scripts/stills.ts [id…]  # Vorschaubilder out/stills/<id>.png
 npm run studio                   # Remotion Studio
 npm run render                   # out/dtb_b2_beschwerde.mp4
+npx remotion still src/index.ts Thumbnail out/thumbnail.png   # YouTube-Thumbnail 1280×720
 npm run skript                   # docs/unterrichtsskript.md + youtube_paket.md
 ```
 Hinweis zur Umgebung: `remotion.config.ts` nutzt `/opt/pw-browsers/chromium`; lokal diese Zeile entfernen/anpassen.
