@@ -24,6 +24,7 @@ from common.audio import SR, add, ensure_voice, make_music, speak  # noqa: E402
 # --------------------------------------------------------------------------
 # INHALT
 # --------------------------------------------------------------------------
+OUT_NAME = "herkunft_kein_urteil"
 HEADLINE = "Herkunft ist kein Urteil"
 
 # Jede Szene: Sprechtext, Emoji(s) fürs Bild, Hintergrundfarben, optional Karte
@@ -276,7 +277,7 @@ def build_timeline():
         return seg, s0, s1
 
     for sc in SCENES:
-        seg, s0, s1 = say(sc["text"])
+        seg, s0, s1 = say(sc.get("say", sc["text"]))
         voice_parts.append((t, seg))
         words = word_times(sc["text"], t + s0, s1 - s0)
         end = t + len(seg) / SR + PAUSE
@@ -496,12 +497,12 @@ def main():
         times = [tl[0]["words"][4][1] + 0.05, tl[1]["start"] + 2.0, tl[4]["start"] + 1.5]
         times += [tl[-3]["end"] - 0.3, tl[-2]["start"] + 2.0, tl[-1]["end"] - 0.5]
         for i, ts in enumerate(times):
-            render_frame(ts, tl, total).save(ROOT / f"preview_{i}.png")
+            render_frame(ts, tl, total).save(ROOT / f"preview_{OUT_NAME}_{i}.png")
         return
 
     beats = [it["start"] for it in tl if it["kind"] == "scene"][1:]
-    wav = build_audio(total, voice_parts, beats, ROOT.parent / ".cache" / "herkunft.wav")
-    out = ROOT / "herkunft_kein_urteil.mp4"
+    wav = build_audio(total, voice_parts, beats, ROOT.parent / ".cache" / f"{OUT_NAME}.wav")
+    out = ROOT / f"{OUT_NAME}.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", str(wav),

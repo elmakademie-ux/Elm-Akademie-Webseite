@@ -15,3 +15,10 @@ Texte stehen oben in `render.py` (SCENES, FINAL_CARDS, VOCAB) und können dort g
     pip install piper-tts pillow numpy
     python3 render.py            # -> herkunft_kein_urteil.mp4
     python3 render.py --preview  # -> preview_*.png
+
+## Variante: Kommentar an Omid Mouazzen
+
+`omid.py` nutzt dasselbe Layout mit anderem Text: Kritik an seinen pauschalen Aussagen
+über Syrer und Afghanen in einem Podcast-Clip, als Meinung formuliert, ohne erfundene Zitate.
+
+    python3 omid.py   # -> kommentar_omid_mouazzen.mp4 (ca. 66 s)
