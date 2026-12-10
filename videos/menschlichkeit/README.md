@@ -18,7 +18,12 @@ Texte stehen oben in `render.py` (SCENES, FINAL_CARDS, VOCAB) und können dort g
 
 ## Variante: Kommentar an Omid Mouazzen
 
-`omid.py` nutzt dasselbe Layout mit anderem Text: Kritik an seinen pauschalen Aussagen
-über Syrer und Afghanen in einem Podcast-Clip, als Meinung formuliert, ohne erfundene Zitate.
+`omid.py` nutzt dasselbe Layout mit anderem Text:
+1. Einstieg: Originalausschnitt aus seinem Podcast (`clips/omid_podcast.mp4`, Bildschirmaufnahme
+   ohne Statusleiste) mit „Das sagt Omid Mouazzen:“ und seinem Satz als Untertitel.
+2. Scharfe Kritik als Meinung: Stimmungsmache statt Aufklärung, syrische und afghanische
+   Ärztinnen, Ärzte und Pflegekräfte, Hunderttausende, die arbeiten, studieren und Steuern zahlen,
+   Täter bestrafen statt ganze Völker, Verantwortung durch Reichweite.
+3. Texttafeln, „Hat Omid recht?“, Wortschatz.
 
-    python3 omid.py   # -> kommentar_omid_mouazzen.mp4 (ca. 66 s)
+    python3 omid.py   # -> kommentar_omid_mouazzen.mp4 (ca. 84 s)

@@ -25,6 +25,12 @@ from common.audio import SR, add, ensure_voice, make_music, speak  # noqa: E402
 # INHALT
 # --------------------------------------------------------------------------
 OUT_NAME = "herkunft_kein_urteil"
+
+# Optionaler Original-Clip ganz am Anfang (Pfad, ffmpeg-Crop, Überschrift, Untertitel)
+INTRO_CLIP = None
+INTRO_CROP = None
+INTRO_TITLE = ""
+INTRO_QUOTE = ""
 HEADLINE = "Herkunft ist kein Urteil"
 
 # Jede Szene: Sprechtext, Emoji(s) fürs Bild, Hintergrundfarben, optional Karte
@@ -232,7 +238,7 @@ def brand_tag():
 
 @lru_cache(None)
 def fact_card(big, label, source):
-    cw, ch = 760, 330
+    cw, ch = 800, 370
     img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((0, 0, cw - 1, ch - 1), 28, fill=(255, 255, 255, 245))
@@ -269,6 +275,10 @@ def build_timeline():
     tmp = ROOT.parent / ".cache" / "line.wav"
     voice_parts, tl = [], []
     t = 0.4
+    if INTRO_CLIP:
+        dur = load_intro()
+        tl.append(dict(kind="intro", start=0.0, end=dur + 0.15))
+        t = dur + 0.15 + 0.3
 
     def say(text):
         seg = speak(text, tmp, model)
@@ -281,7 +291,7 @@ def build_timeline():
         voice_parts.append((t, seg))
         words = word_times(sc["text"], t + s0, s1 - s0)
         end = t + len(seg) / SR + PAUSE
-        tl.append(dict(kind="scene", start=t - 0.4 if not tl else tl[-1]["end"], end=end,
+        tl.append(dict(kind="scene", start=tl[-1]["end"] if tl else 0.0, end=end,
                        scene=sc, words=words))
         t = end
 
@@ -322,6 +332,11 @@ def build_audio(total, voice_parts, beat_times, out_wav):
     import wave
     music = make_music(total, beat_times, 3.0) * 0.16
     voice = np.zeros_like(music)
+    if INTRO_CLIP:  # Originalton vorn, Musik erst danach einblenden
+        n = int((INTRO["dur"] + 0.15) * SR)
+        ramp = np.clip((np.arange(len(music)) - n) / (0.6 * SR), 0, 1)
+        music *= ramp
+        add(voice, INTRO["audio"], 0.0)
     for start, seg in voice_parts:
         add(voice, seg * 0.9, start)
     win = int(0.25 * SR)
@@ -464,11 +479,55 @@ def draw_vocab(frame, item, t):
         paste_center(frame, img, 1660, o)
 
 
+INTRO = {}
+
+
+def load_intro():
+    """Clip dekodieren: Bilder (1080 breit, 30 fps) und Ton (mono, SR)."""
+    vf = (f"crop={INTRO_CROP}," if INTRO_CROP else "") + f"fps={FPS},scale={W}:-2"
+    probe = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP), "-vf", vf,
+                            "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+                           capture_output=True, check=True).stdout
+    import io
+    fw, fh = Image.open(io.BytesIO(probe)).size
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP), "-vf", vf,
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, fh, fw, 3)
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP), "-ac", "1",
+                          "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    INTRO.update(frames=frames, audio=audio, dur=len(frames) / FPS)
+    return INTRO["dur"]
+
+
+def draw_intro(frame, item, t):
+    frames = INTRO["frames"]
+    clip = Image.fromarray(frames[min(int(t * FPS), len(frames) - 1)])
+    # Hintergrund: vergrößerter, unscharfer Clip (typischer Hochformat-Look)
+    s = H / clip.height
+    bg = clip.resize((int(clip.width * s), H)).filter(ImageFilter.GaussianBlur(40))
+    bg = bg.crop(((bg.width - W) // 2, 0, (bg.width - W) // 2 + W, H)).convert("RGBA")
+    frame.alpha_composite(bg)
+    frame.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 110)))
+    cy = H // 2 - 40
+    frame.alpha_composite(clip.convert("RGBA"), (0, cy - clip.height // 2))
+    if INTRO_TITLE:
+        paste_center(frame, white_box(INTRO_TITLE, 60, weight="ExtraBold"),
+                     cy - clip.height // 2 - 110)
+    if INTRO_QUOTE:
+        a = ease_out(t / 0.3)
+        paste_center(frame, white_box(INTRO_QUOTE, 46, max_w=900, weight="Bold"),
+                     cy + clip.height // 2 + 130, a)
+
+
 def render_frame(t, tl, total):
     frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     item = next((it for it in tl if it["start"] <= t < it["end"]), tl[-1])
     k = item["kind"]
-    if k == "scene":
+    if k == "intro":
+        draw_intro(frame, item, t)
+    elif k == "scene":
         draw_scene(frame, item, t)
     elif k == "cards":
         draw_cards(frame, item, t, total)
@@ -477,7 +536,7 @@ def render_frame(t, tl, total):
     else:
         draw_vocab(frame, item, t)
     # kurzer Weißblitz-freier Übergang: Abblenden an Szenengrenzen
-    edge = min(t - item["start"], item["end"] - t)
+    edge = min(t - item["start"], item["end"] - t) if k != "intro" else 1.0
     if edge < 0.12 and t > 0.2:
         dark = Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - edge / 0.12) * 0.6)))
         frame.alpha_composite(dark)
@@ -494,7 +553,9 @@ def main():
     print(f"Länge: {total:.1f} s", flush=True)
 
     if "--preview" in sys.argv:
-        times = [tl[0]["words"][4][1] + 0.05, tl[1]["start"] + 2.0, tl[4]["start"] + 1.5]
+        sc = [it for it in tl if it["kind"] == "scene"]
+        times = [2.0 if tl[0]["kind"] == "intro" else sc[0]["words"][4][1] + 0.05,
+                 sc[1]["start"] + 2.0, sc[3]["start"] + 1.5]
         times += [tl[-3]["end"] - 0.3, tl[-2]["start"] + 2.0, tl[-1]["end"] - 0.5]
         for i, ts in enumerate(times):
             render_frame(ts, tl, total).save(ROOT / f"preview_{OUT_NAME}_{i}.png")
