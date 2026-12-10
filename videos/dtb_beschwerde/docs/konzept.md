@@ -1,4 +1,10 @@
-# Didaktisches Gesamtkonzept – DTB B2 · Lesen und Schreiben: Die Beschwerde-E-Mail
+# Didaktisches Gesamtkonzept – DTB B2 · Lesen und Schreiben: Auf Beschwerden reagieren
+
+> **Aktuelle Fassung (Kurzfassung, ca. 17 Min.):** Nur die Prüfungsaufgabe „Auf Beschwerden reagieren“.
+> Das Schreiben eigener Beschwerdebriefe wurde gestrichen (nicht prüfungsrelevant, Lernende haben wenig Geduld).
+> Neu: drei Fragen am Anfang (Spannungsbogen), Auflösung am Ende, Quiz mit 4 Fragen.
+> Die Langfassung (71 Folien, mit Beschwerdebrief) bleibt im Code erhalten (`src/content/k0_k1.ts … k8_k10.ts`), `src/content/index.ts` wählt die Folien der Kurzfassung.
+> Die Dramaturgie-Tabelle unten beschreibt die Langfassung; die Kurzfassung steht in `docs/unterrichtsskript.md`.
 
 > Hinweis: Alle Mustertexte sind Übungshilfen, keine offiziellen Lösungen.
 > Alle Prüfungsangaben stammen aus dem **telc-Übungstest 1 „Deutsch-Test für den Beruf B2“ (2022)**, S. 3, 16–17, 40–47.

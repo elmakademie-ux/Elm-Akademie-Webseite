@@ -19,7 +19,7 @@ for (const s of SLIDES) {
     if (/\d/.test(t.replace(/B2|B1|DTB/g, ''))) err(s.id, `Ziffer im Sprechtext (Schritt ${i + 1}): ${t.slice(0, 50)}…`);
   });
 }
-const need = ['weil', 'obwohl', 'dass', 'nachdem', 'deshalb', 'daher', 'dennoch', 'außerdem', 'Passiv', 'Konjunktiv', 'Nominalisierung', 'Sehr geehrter'];
+const need = ['weil', 'obwohl', 'dass', 'nachdem', 'deshalb', 'daher', 'dennoch', 'außerdem', 'Passiv', 'Konjunktiv', 'Sehr geehrter'];
 const all = JSON.stringify(SLIDES);
 for (const w of need) if (!all.includes(w)) err('global', `Pflichtthema fehlt: ${w}`);
 console.log(fehler ? `${fehler} Problem(e)` : `OK – ${SLIDES.length} Folien konsistent`);

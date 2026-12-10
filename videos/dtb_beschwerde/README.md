@@ -1,10 +1,14 @@
 # DTB B2 · Lesen und Schreiben – Die Beschwerde-E-Mail (ELM Akademie)
 
-Lernvideo (YouTube, 16:9, 1920 × 1080, 30 fps, ≈ 35 Min.) mit Remotion + React. Der Inhalt liegt als Daten in `src/content/`,
+Lernvideo (YouTube, 16:9, 1920 × 1080, 30 fps, Kurzfassung ≈ 17 Min., Langfassung ≈ 35 Min.) mit Remotion + React. Der Inhalt liegt als Daten in `src/content/`,
 daraus entstehen Folien, Stimme, Skript und YouTube-Paket.
 
 > Alle Mustertexte sind Übungshilfen, keine offiziellen Lösungen. Prüfungsangaben: telc-Übungstest 1 DTB B2 (2022).
 > Wichtig: Die Original-Aufgabe (Leon/Stemmler) ist eine **Antwort-E-Mail** auf eine Beschwerde. Details: `docs/konzept.md`.
+
+## Fassungen
+`src/content/index.ts` legt die Reihenfolge fest. **Kurzfassung** (aktuell): nur „Auf Beschwerden reagieren“, mit drei Eingangsfragen und Auflösung.
+Neue/überarbeitete Folien stehen in `src/content/kurz.ts`; die übrigen kommen aus den Kapiteldateien der Langfassung.
 
 ## Ordner
 ```
