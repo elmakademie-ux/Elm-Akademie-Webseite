@@ -14,7 +14,7 @@ Länge: 7:42 Minuten · Sprechtext: 991 Wörter · 1920 × 1080, 30 fps
 ## Videobeschreibung (SEO)
 Du bereitest dich auf den **Deutsch-Test für den Beruf (DTB) B2** vor? In diesem Video lernst du den Prüfungsteil **Lesen und Schreiben: Auf Beschwerden reagieren** – mit einer echten Aufgabe aus dem offiziellen Übungstest (Frau Leon und Herr Stemmler).
 
-Das lernst du (kompakt, ca. {{DAUER}} Minuten, ohne Umwege):
+Das lernst du (kompakt, ca. 8 Minuten, ohne Umwege):
 ✔ Die 6-Schritte-Methode: Lesen · Markieren · Verstehen · Stichpunkte · Schreiben · Kontrollieren
 ✔ Wichtige Redemittel für die Antwort (danken, bedauern, Grund, Lösung, Schluss)
 ✔ B2-Grammatik: Nebensätze, Konnektoren, Konjunktiv II, formelle Anrede
