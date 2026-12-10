@@ -1,6 +1,6 @@
 # YouTube-Paket – DTB B2 · Beschwerde-E-Mail
 
-Länge: 20:25 Minuten · Sprechtext: 2993 Wörter · 1920 × 1080, 30 fps
+Länge: 7:42 Minuten · Sprechtext: 991 Wörter · 1920 × 1080, 30 fps
 
 ## 3 Videotitel
 1. **DTB B2 Lesen und Schreiben: Auf Beschwerden antworten – Schritt für Schritt (mit Musterantwort)**
@@ -14,25 +14,23 @@ Länge: 20:25 Minuten · Sprechtext: 2993 Wörter · 1920 × 1080, 30 fps
 ## Videobeschreibung (SEO)
 Du bereitest dich auf den **Deutsch-Test für den Beruf (DTB) B2** vor? In diesem Video lernst du den Prüfungsteil **Lesen und Schreiben: Auf Beschwerden reagieren** – mit einer echten Aufgabe aus dem offiziellen Übungstest (Frau Leon und Herr Stemmler).
 
-Das lernst du (kompakt, ca. {{DAUER}} Minuten):
-✔ Wie der Prüfungsteil aufgebaut ist, wie viel Zeit du hast und wie bewertet wird
+Das lernst du (kompakt, ca. {{DAUER}} Minuten, ohne Umwege):
 ✔ Die 6-Schritte-Methode: Lesen · Markieren · Verstehen · Stichpunkte · Schreiben · Kontrollieren
 ✔ Wichtige Redemittel für die Antwort (danken, bedauern, Grund, Lösung, Schluss)
-✔ B2-Grammatik: Nebensätze, Konnektoren, Passiv, Konjunktiv II, formelle Anrede
+✔ B2-Grammatik: Nebensätze, Konnektoren, Konjunktiv II, formelle Anrede
 ✔ Aufbau der Antwort in vier Absätzen
 ✔ Musterantwort mit Satz-für-Satz-Analyse
-✔ Typische Fehler, 7 Tipps und ein kurzes Quiz
+✔ 4 typische Fehler und ein kurzes Quiz
 
 ⏱ Kapitel
 0:00 Einstieg
-1:09 Die Prüfung
-4:22 Aufgabe lesen
-7:51 Redemittel
-10:13 Grammatik
-13:19 Musterantwort
-15:34 Fehler und Tipps
-17:03 Quiz
-19:12 Abschluss
+0:31 Aufgabe lesen
+1:56 Redemittel
+3:15 Grammatik
+4:31 Musterantwort
+5:25 Typische Fehler
+5:41 Quiz
+7:10 Abschluss
 
 Hinweis: Alle Mustertexte sind Übungshilfen und keine offiziellen Lösungen. Die Angaben zum Prüfungsformat beruhen auf dem telc-Übungstest 1 zum Deutsch-Test für den Beruf B2 (2022). Bitte prüfe aktuelle Informationen beim BAMF. Dieses Video ist nicht mit dem BAMF oder telc verbunden.
 
