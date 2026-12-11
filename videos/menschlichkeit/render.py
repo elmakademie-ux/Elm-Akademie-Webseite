@@ -28,6 +28,10 @@ OUT_NAME = "herkunft_kein_urteil"
 
 # Optionaler Original-Clip ganz am Anfang (Pfad, ffmpeg-Crop, Überschrift, Untertitel)
 INTRO_CLIP = None
+VOICE_MODEL = None      # eigener Piper-Stimmpfad, sonst Standardstimme
+LENGTH_SCALE = 0.97     # Sprechtempo (größer = langsamer)
+HEADLINE_TAIL = "‼️"
+CARD_SIZE = 48
 INTRO_CROP = None
 INTRO_TITLE = ""
 INTRO_QUOTE = ""
@@ -237,6 +241,23 @@ def brand_tag():
 
 
 @lru_cache(None)
+def compare_card(rows, active=-1):
+    """Gegenüberstellung: Zeilen (links, rechts), z. B. Tat -> Bezeichnung."""
+    cw, rh = 900, 170
+    img = Image.new("RGBA", (cw, rh * len(rows) + 20 * (len(rows) - 1)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, (left, right) in enumerate(rows):
+        y = i * (rh + 20)
+        dim = active >= 0 and i != active
+        d.rounded_rectangle((0, y, cw - 1, y + rh - 1), 26,
+                            fill=(255, 255, 255, 140 if dim else 245))
+        d.rounded_rectangle((0, y, 16, y + rh - 1), 8, fill=RED if i == 0 else BLUE)
+        d.text((50, y + 30), left, font=font("Bold", 40), fill=(70, 75, 90))
+        d.text((50, y + 85), right, font=font("ExtraBold", 54), fill=RED if i == 0 else BLUE)
+    return img
+
+
+@lru_cache(None)
 def fact_card(big, label, source):
     cw, ch = 800, 370
     img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -271,7 +292,7 @@ def word_times(text, start, dur):
 
 
 def build_timeline():
-    model = ensure_voice()
+    model = VOICE_MODEL or ensure_voice()
     tmp = ROOT.parent / ".cache" / "line.wav"
     voice_parts, tl = [], []
     t = 0.4
@@ -281,7 +302,7 @@ def build_timeline():
         t = dur + 0.15 + 0.3
 
     def say(text):
-        seg = speak(text, tmp, model)
+        seg = speak(text, tmp, model, LENGTH_SCALE)
         nz = np.nonzero(np.abs(seg) > 0.01)[0]
         s0, s1 = (nz[0] / SR, nz[-1] / SR) if len(nz) else (0, len(seg) / SR)
         return seg, s0, s1
@@ -316,6 +337,10 @@ def build_timeline():
     q_end = t + 0.2 + len(seg) / SR + 0.8
     tl.append(dict(kind="question", start=t, end=q_end))
     t = q_end
+
+    if not VOCAB:  # ohne Wortschatz-Teil endet das Video nach der Frage
+        tl[-1]["end"] = q_end + 0.7
+        return tl, q_end + 0.7, voice_parts
 
     # Wortschatz + Outro
     seg, s0, s1 = say(VOCAB_VOICE)
@@ -375,17 +400,22 @@ def draw_scene(frame, item, t):
     # Licht + Emoji mit leichtem Zoom ("Ken Burns")
     zoom = 1.0 + 0.06 * lt / dur
     frame.alpha_composite(glow(BLUE_LIGHT), ((W - 900) // 2, 560))
-    em = emoji_img(sc["icons"], int(300 * zoom))
     a = ease_out(lt / 0.5)
-    bob = math.sin(lt * 1.6) * 10
-    paste_center(frame, em, 1010 + bob, a, (1 - a) * 40)
+    if sc["icons"]:
+        em = emoji_img(sc["icons"], int(300 * zoom))
+        bob = math.sin(lt * 1.6) * 10
+        paste_center(frame, em, 1010 + bob, a, (1 - a) * 40)
 
     if "card" in sc:
         ca = ease_out((lt - 0.8) / 0.5)
         paste_center(frame, fact_card(*sc["card"]), 1010, ca, (1 - ca) * 60)
+    if "compare" in sc:
+        ca = ease_out((lt - 0.5) / 0.5)
+        paste_center(frame, compare_card(tuple(map(tuple, sc["compare"])), sc.get("active", -1)),
+                     1010, ca, (1 - ca) * 60)
 
     # Überschrift
-    paste_center(frame, white_box(HEADLINE, 64, weight="ExtraBold", emoji_tail="‼️"), 420)
+    paste_center(frame, white_box(HEADLINE, 64, weight="ExtraBold", emoji_tail=HEADLINE_TAIL), 420)
 
     # Untertitel: Zeile mit 3-4 Wörtern, aktuelles Wort blau hinterlegt
     words = item["words"]
@@ -426,7 +456,7 @@ def draw_caption(frame, words, active, cy):
 def draw_cards(frame, item, t, total):
     frame.alpha_composite(background((22, 26, 40), (4, 5, 10)))
     frame.alpha_composite(glow(BLUE), ((W - 900) // 2, 700))
-    imgs = [white_box(c, 48, max_w=860) for c in FINAL_CARDS]
+    imgs = [white_box(c, CARD_SIZE, max_w=900) for c in FINAL_CARDS]
     gap = 50
     h_all = sum(i.height for i in imgs) + gap * (len(imgs) - 1)
     y = (H - h_all) / 2

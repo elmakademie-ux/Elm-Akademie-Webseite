@@ -27,3 +27,13 @@ Texte stehen oben in `render.py` (SCENES, FINAL_CARDS, VOCAB) und können dort g
 3. Texttafeln, „Hat Omid recht?“, Wortschatz.
 
     python3 omid.py   # -> kommentar_omid_mouazzen.mp4 (ca. 84 s)
+
+## Kommentar „Gleiche Maßstäbe für alle“
+
+`massstaebe.py`: längerer Kommentar (ca. 178 s, unter der 3-Minuten-Grenze für Shorts) mit
+Frauenstimme (Piper „de_DE-kerstin-medium“), ohne Deutschlern-Teil. Beginnt mit dem
+Podcast-Ausschnitt, enthält eine Gegenüberstellung „Straftat → ‚ein Afghane‘“ /
+„Arzt, Ingenieur, Unternehmer → ‚gut integriert‘“ und endet mit „Gleiche Maßstäbe für alle.
+Keine doppelten Standards.“
+
+    python3 massstaebe.py   # -> gleiche_massstaebe.mp4
