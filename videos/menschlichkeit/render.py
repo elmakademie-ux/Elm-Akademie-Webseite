@@ -241,6 +241,36 @@ def brand_tag():
 
 
 @lru_cache(None)
+def bars_card(rows, title, source):
+    """Balken je Jahr (Jahr, Wert in %), Nulllinie in der Mitte, Quelle unten."""
+    cw, rh = 940, 70
+    top = 110
+    ch = top + rh * len(rows) + 90
+    img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, cw - 1, ch - 1), 28, fill=(255, 255, 255, 245))
+    d.text((cw / 2, 55), title, font=font("ExtraBold", 40), fill=BLACK, anchor="mm")
+    vmax = max(abs(v) for _, v in rows) or 1
+    x0, half = cw / 2 + 50, cw / 2 - 230
+    for i, (year, v) in enumerate(rows):
+        y = top + i * rh
+        d.text((40, y + rh / 2), str(year), font=font("Bold", 36), fill=(60, 66, 80), anchor="lm")
+        w = half * abs(v) / vmax
+        col = BLUE if v >= 0 else RED
+        if v >= 0:
+            d.rounded_rectangle((x0, y + 14, x0 + max(w, 4), y + rh - 14), 8, fill=col)
+            tx, anc = x0 + w + 14, "lm"
+        else:
+            d.rounded_rectangle((x0 - w, y + 14, x0, y + rh - 14), 8, fill=col)
+            tx, anc = x0 - w - 14, "rm"
+        lab = (f"+{v:.1f}" if v > 0 else f"{v:.1f}").replace(".", ",") + " %"
+        d.text((tx, y + rh / 2), lab, font=font("ExtraBold", 34), fill=col, anchor=anc)
+    d.line((x0, top - 6, x0, top + rh * len(rows) + 6), fill=(150, 155, 165), width=3)
+    d.text((cw / 2, ch - 45), source, font=font("Medium", 26), fill=(110, 115, 125), anchor="mm")
+    return img
+
+
+@lru_cache(None)
 def compare_card(rows, active=-1):
     """Gegenüberstellung: Zeilen (links, rechts), z. B. Tat -> Bezeichnung."""
     cw, rh = 900, 170
@@ -409,6 +439,10 @@ def draw_scene(frame, item, t):
     if "card" in sc:
         ca = ease_out((lt - 0.8) / 0.5)
         paste_center(frame, fact_card(*sc["card"]), 1010, ca, (1 - ca) * 60)
+    if "bars" in sc:
+        ca = ease_out((lt - 0.4) / 0.5)
+        paste_center(frame, bars_card(tuple(map(tuple, sc["bars"])), sc.get("bars_title", ""),
+                                      sc.get("bars_source", "")), 1000, ca, (1 - ca) * 60)
     if "compare" in sc:
         ca = ease_out((lt - 0.5) / 0.5)
         paste_center(frame, compare_card(tuple(map(tuple, sc["compare"])), sc.get("active", -1)),
@@ -484,12 +518,13 @@ def draw_question(frame, item, t):
     frame.alpha_composite(background((22, 40, 86), (6, 10, 24)))
     a = ease_out(lt / 0.5)
     paste_center(frame, emoji_img("💬", 260), 720, a, (1 - a) * 40)
-    paste_center(frame, white_box(QUESTION[0], 86, weight="Black"), 1010, a)
+    qb = white_box(QUESTION[0], 86 if len(QUESTION[0]) < 30 else 56, max_w=920, weight="Black")
+    paste_center(frame, qb, 1010, a)
     b = ease_out((lt - 0.6) / 0.5)
     f = font("Bold", 52)
     img = Image.new("RGBA", (W, 80), (0, 0, 0, 0))
     ImageDraw.Draw(img).text((W / 2, 40), QUESTION[1], font=f, fill=WHITE, anchor="mm")
-    paste_center(frame, img, 1170, b)
+    paste_center(frame, img, max(1170, 1010 + qb.height / 2 + 80), b)
 
 
 def draw_vocab(frame, item, t):
