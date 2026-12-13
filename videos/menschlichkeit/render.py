@@ -606,20 +606,44 @@ def load_intro():
                            capture_output=True, check=True).stdout
     import io
     fw, fh = Image.open(io.BytesIO(probe)).size
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP), "-vf", vf,
-                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                         capture_output=True, check=True).stdout
-    frames = np.frombuffer(raw, np.uint8).reshape(-1, fh, fw, 3)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                "-show_entries", "stream=duration", "-of", "csv=p=0", str(INTRO_CLIP)],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    n = int(dur * FPS)
+    INTRO.update(vf=vf, fw=fw, fh=fh, n=n, proc=None, idx=-1, cur=None)
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP), "-ac", "1",
                           "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-    INTRO.update(frames=frames, audio=audio, dur=len(frames) / FPS)
+    INTRO.update(audio=audio, dur=n / FPS)
     return INTRO["dur"]
 
 
+def intro_frame(i):
+    """Bild i des Intro-Clips, sequenziell aus einer ffmpeg-Pipe gelesen (spart Speicher)."""
+    if INTRO["proc"] is None or i < INTRO["idx"]:
+        if INTRO["proc"]:
+            INTRO["proc"].kill()
+        INTRO["proc"] = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(INTRO_CLIP),
+                                          "-vf", INTRO["vf"], "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                         stdout=subprocess.PIPE)
+        INTRO["idx"] = -1
+    size = INTRO["fw"] * INTRO["fh"] * 3
+    while INTRO["idx"] < i:
+        buf = INTRO["proc"].stdout.read(size)
+        if len(buf) < size:
+            break
+        INTRO["cur"] = np.frombuffer(buf, np.uint8).reshape(INTRO["fh"], INTRO["fw"], 3)
+        INTRO["idx"] += 1
+    return INTRO["cur"]
+
+
 def draw_intro(frame, item, t):
-    frames = INTRO["frames"]
-    clip = Image.fromarray(frames[min(int(t * FPS), len(frames) - 1)])
+    clip = Image.fromarray(intro_frame(min(int(t * FPS), INTRO["n"] - 1)))
+    if clip.height >= H - 100:  # Clip ist schon Hochformat: bildfüllend zeigen
+        frame.alpha_composite(clip.convert("RGBA"), (0, (H - clip.height) // 2))
+        if INTRO_TITLE:
+            paste_center(frame, white_box(INTRO_TITLE, 54, weight="ExtraBold"), 240)
+        return
     # Hintergrund: vergrößerter, unscharfer Clip (typischer Hochformat-Look)
     s = H / clip.height
     bg = clip.resize((int(clip.width * s), H)).filter(ImageFilter.GaussianBlur(40))
