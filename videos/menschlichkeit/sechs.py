@@ -127,6 +127,7 @@ def setup(v):
     r.VOCAB = []
     r.INTRO_CLIP = None
     r.VOICE_MODEL = None           # Standard: männliche Stimme "Thorsten"
+    r.BG_IMAGES = sorted((r.ROOT / "bilder_omid").glob("omid_*.png"))
     r.SCENES = v["scenes"]
     r.FINAL_CARDS = v["cards"]
     r.FINAL_VOICE = list(v["cards"])

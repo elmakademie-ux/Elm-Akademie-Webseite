@@ -28,6 +28,7 @@ OUT_NAME = "herkunft_kein_urteil"
 
 # Optionaler Original-Clip ganz am Anfang (Pfad, ffmpeg-Crop, Überschrift, Untertitel)
 INTRO_CLIP = None
+BG_IMAGES = []          # Fotos als Hintergrund (statt Farbverlauf + Symbol)
 VOICE_MODEL = None      # eigener Piper-Stimmpfad, sonst Standardstimme
 LENGTH_SCALE = 0.97     # Sprechtempo (größer = langsamer)
 HEADLINE_TAIL = "‼️"
@@ -178,6 +179,34 @@ def background(top, bottom, vignette=True):
     dark.putalpha(vig.point(lambda v: 255 - v))
     img.alpha_composite(dark)
     return img
+
+
+@lru_cache(None)
+def photo_bg(path):
+    """Unscharfes, abgedunkeltes Vollbild + scharfer Fotostreifen oben."""
+    ph = Image.open(path).convert("RGB")
+    s = max(W / ph.width, H / ph.height)
+    big = ph.resize((int(ph.width * s) + 1, int(ph.height * s) + 1), Image.LANCZOS)
+    big = big.crop(((big.width - W) // 2, (big.height - H) // 2,
+                    (big.width - W) // 2 + W, (big.height - H) // 2 + H))
+    img = big.filter(ImageFilter.GaussianBlur(28)).convert("RGBA")
+    img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 150)))
+    bh = int(ph.height * W / ph.width)
+    band = ph.resize((W, bh), Image.LANCZOS).convert("RGBA")
+    # weicher Übergang am unteren Rand des Streifens
+    mask = Image.new("L", (W, bh), 255)
+    md = ImageDraw.Draw(mask)
+    for y in range(bh - 160, bh):
+        md.line((0, y, W, y), fill=int(255 * (bh - y) / 160))
+    band.putalpha(mask)
+    img.alpha_composite(band, (0, 150))
+    # leichte Abdunklung für Lesbarkeit der Überschrift
+    img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 40)))
+    return img
+
+
+def bg_for(key):
+    return photo_bg(str(BG_IMAGES[key % len(BG_IMAGES)]))
 
 
 @lru_cache(None)
@@ -426,12 +455,16 @@ def draw_scene(frame, item, t):
     sc = item["scene"]
     lt = t - item["start"]
     dur = item["end"] - item["start"]
-    frame.alpha_composite(background(*sc["bg"]))
+    if BG_IMAGES:
+        frame.alpha_composite(bg_for(SCENES.index(sc)))
+    else:
+        frame.alpha_composite(background(*sc["bg"]))
     # Licht + Emoji mit leichtem Zoom ("Ken Burns")
     zoom = 1.0 + 0.06 * lt / dur
-    frame.alpha_composite(glow(BLUE_LIGHT), ((W - 900) // 2, 560))
+    if not BG_IMAGES:
+        frame.alpha_composite(glow(BLUE_LIGHT), ((W - 900) // 2, 560))
     a = ease_out(lt / 0.5)
-    if sc["icons"]:
+    if sc["icons"] and not BG_IMAGES:
         em = emoji_img(sc["icons"], int(300 * zoom))
         bob = math.sin(lt * 1.6) * 10
         paste_center(frame, em, 1010 + bob, a, (1 - a) * 40)
@@ -500,8 +533,11 @@ def draw_caption(frame, words, active, cy):
 
 
 def draw_cards(frame, item, t, total):
-    frame.alpha_composite(background((22, 26, 40), (4, 5, 10)))
-    frame.alpha_composite(glow(BLUE), ((W - 900) // 2, 700))
+    if BG_IMAGES:
+        frame.alpha_composite(bg_for(len(SCENES)))
+    else:
+        frame.alpha_composite(background((22, 26, 40), (4, 5, 10)))
+        frame.alpha_composite(glow(BLUE), ((W - 900) // 2, 700))
     imgs = [white_box(c, CARD_SIZE, max_w=900) for c in FINAL_CARDS]
     gap = 50
     h_all = sum(i.height for i in imgs) + gap * (len(imgs) - 1)
@@ -515,9 +551,12 @@ def draw_cards(frame, item, t, total):
 
 def draw_question(frame, item, t):
     lt = t - item["start"]
-    frame.alpha_composite(background((22, 40, 86), (6, 10, 24)))
     a = ease_out(lt / 0.5)
-    paste_center(frame, emoji_img("💬", 260), 720, a, (1 - a) * 40)
+    if BG_IMAGES:
+        frame.alpha_composite(bg_for(len(SCENES) + 1))
+    else:
+        frame.alpha_composite(background((22, 40, 86), (6, 10, 24)))
+        paste_center(frame, emoji_img("💬", 260), 720, a, (1 - a) * 40)
     qb = white_box(QUESTION[0], 86 if len(QUESTION[0]) < 30 else 56, max_w=920, weight="Black")
     paste_center(frame, qb, 1010, a)
     b = ease_out((lt - 0.6) / 0.5)
