@@ -417,6 +417,18 @@ def draw_scene(frame, item, t):
     # Überschrift
     paste_center(frame, white_box(HEADLINE, 64, weight="ExtraBold", emoji_tail=HEADLINE_TAIL), 420)
 
+    if "quote" in sc:  # Zitat-Karte statt Untertitel
+        qa = ease_out((lt - 0.2) / 0.5)
+        q = white_box(sc["quote"], 56, max_w=900, weight="ExtraBold")
+        paste_center(frame, q, 1010, qa, (1 - qa) * 50)
+        src = sc.get("source", "")
+        if src:
+            f = font("SemiBold", 38)
+            img = Image.new("RGBA", (W, 60), (0, 0, 0, 0))
+            ImageDraw.Draw(img).text((W / 2, 30), src, font=f, fill=(235, 238, 245), anchor="mm")
+            paste_center(frame, img, 1010 + q.height / 2 + 60, qa)
+        return
+
     # Untertitel: Zeile mit 3-4 Wörtern, aktuelles Wort blau hinterlegt
     words = item["words"]
     cur = None
@@ -592,8 +604,11 @@ def main():
         return
 
     beats = [it["start"] for it in tl if it["kind"] == "scene"][1:]
-    wav = build_audio(total, voice_parts, beats, ROOT.parent / ".cache" / f"{OUT_NAME}.wav")
+    wav = ROOT.parent / ".cache" / f"{OUT_NAME}.wav"
+    wav.parent.mkdir(parents=True, exist_ok=True)
+    wav = build_audio(total, voice_parts, beats, wav)
     out = ROOT / f"{OUT_NAME}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", str(wav),
