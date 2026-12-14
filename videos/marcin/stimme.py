@@ -29,6 +29,15 @@ CLIPS = {
                   label="Originalausschnitt · Marcin (Freiformation)"),
     "clip2": dict(file="clips/marcin_2_kultur.mp4", stamp="1:02:57",
                   label="Originalausschnitt · Marcin (Freiformation)"),
+    "social": dict(file="clips/social_clip_verbrecher.mp4", stamp="",
+                   label="Video aus sozialen Medien",
+                   source="Gesichter im Flugzeug unkenntlich gemacht",
+                   subs=[(0.0, 2.7, "„Die Afghanen hatten Angst, auf die Straßen zu gehen.“"),
+                         (2.7, 5.7, "„Es finden keine Vergewaltigungen mehr auf offener Straße statt.“"),
+                         (5.7, 9.4, "„Es ist weniger Drogenkonsum, weniger Messerstechereien.“"),
+                         (9.4, 12.2, "„Strengere Strafen funktionieren als Abschreckung.“"),
+                         (12.2, 16.3, "„Und jetzt könnt ihr euch überlegen, wo die ganzen Verbrecher hin sind.“"),
+                         (16.3, 18.5, "„Ja genau, bei uns in Deutschland.“")]),
 }
 
 # Sprechertexte. Ein Satz kann eine Einblendung (card) oder Überschrift (title) auslösen.
@@ -129,17 +138,32 @@ def subtitle_chunks(text, starts, ends, offset, max_words=7):
 SUB_FIX = {"hundertsiebenunddreißigtausendsechshundert": "137.600"}
 
 
-def main():
+SHORT_SCENES = [
+    ("social", None),
+    ("q1", dict(title="Marcin im Podcast", look="zitat", lines=[
+        "Und im Podcast Ungeskriptet sagt Marcin: Es ist ja Fakt, dass in Afghanistan die Delikte zurückgegangen sind und in Deutschland steigen die Delikte. Und jetzt kann sich jeder … seine Schlüsse rausziehen.",
+    ], quote=dict(text="„Es ist ja Fakt, dass in Afghanistan die Delikte zurückgegangen sind und in Deutschland steigen die Delikte und jetzt kann sich jeder […] seine Schlüsse rausziehen.“",
+                  source="Marcin (Freiformation) bei {ungeskriptet} by Ben · [1:15:00]"))),
+] + [sc for sc in SCENES if sc[0] in ("s1", "s2")] + [
+    ("q2", dict(title="Marcin im Podcast", look="zitat", lines=[
+        "Und an anderer Stelle: In Polen eine Faustkultur, hier eine Anzeigenkultur. Und in Afghanistan, da klärt man halt die Probleme anders, dass man da viel gewalttätiger ist.",
+    ], quote=dict(text="„Also da [in Polen] hast du eine Faustkultur, hier hast du eine Anzeigenkultur und in Afghanistan […] da klärt man halt die Probleme anders, ja, dass man da viel gewalttätiger ist.“",
+                  source="Marcin (Freiformation) bei {ungeskriptet} by Ben · [1:03:00]"))),
+] + [sc for sc in SCENES if sc[0] in ("s3", "s4", "s5", "end")]
+
+
+def main(scenes=SCENES, out="timeline.json"):
     (PUB / "voice").mkdir(parents=True, exist_ok=True)
     segments, chars = [], 0
-    for sid, spec in SCENES:
+    for sid, spec in scenes:
         if spec is None:
-            seg = dict(id=sid, kind="clip" if sid.startswith("clip") else "end")
+            seg = dict(id=sid, kind="clip" if sid in CLIPS else "end")
             if sid in CLIPS:
                 c = CLIPS[sid]
                 p = PUB / c["file"]
-                seg.update(file=c["file"], stamp=c["stamp"], label=c["label"], source=SRC,
-                           duration=duration(p) if p.exists() else 20.0, missing=not p.exists())
+                seg.update(file=c["file"], stamp=c["stamp"], label=c["label"], source=c.get("source", SRC),
+                           duration=duration(p) if p.exists() else 20.0, missing=not p.exists(),
+                           subs=[dict(start=a, end=b, text=x) for a, b, x in c.get("subs", [])])
             else:
                 seg.update(duration=6.0)
             segments.append(seg)
@@ -161,17 +185,21 @@ def main():
                 cards.append(dict(start=starts[s], end=ends[e] + 1.2, **extra["card"]))
             pos += len(line) + 1
         seg = dict(id=sid, kind="speech", audio=f"voice/{sid}.mp3", title=spec["title"], look=spec["look"],
-                   duration=duration(mp3) + 0.6, subs=subs, cards=cards)
+                   duration=duration(mp3) + 0.6, subs=subs, cards=cards, quote=spec.get("quote"))
         segments.append(seg)
     t = 0.0
     for seg in segments:
         seg["start"] = round(t, 3)
         t += seg["duration"]
-    (PUB / "timeline.json").write_text(json.dumps(dict(segments=segments, total=t), ensure_ascii=False, indent=1))
+    (PUB / out).write_text(json.dumps(dict(segments=segments, total=t), ensure_ascii=False, indent=1))
     print(f"Zeichen: {chars}, Gesamtlänge: {t:.1f} s")
     for s in segments:
         print(f"  {s['id']:6} {s['start']:7.1f}  {s['duration']:5.1f}s {'(fehlt)' if s.get('missing') else ''}")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--short" in sys.argv:
+        main(SHORT_SCENES, "timeline_short.json")
+    else:
+        main()

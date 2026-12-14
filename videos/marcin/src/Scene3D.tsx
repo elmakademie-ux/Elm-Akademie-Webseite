@@ -65,15 +65,15 @@ const Orb = ({t, level}: {t: number; level: number}) => {
   );
 };
 
-export const Scene3D = ({look, level = 0}: {look: string; level?: number}) => {
+export const Scene3D = ({look, level = 0, transparent = false}: {look: string; level?: number; transparent?: boolean}) => {
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const t = frame / fps;
   const count = look === 'zahlen' ? 800 : look === 'gemeinschaft' ? 360 : 500;
   return (
-    <ThreeCanvas width={width} height={height} camera={{fov: 50, position: [Math.sin(t * 0.05) * 1.2, 0, 6 - t * 0.02]}}>
-      <color attach="background" args={['#070b14']} />
-      <fog attach="fog" args={['#070b14', 6, 20]} />
+    <ThreeCanvas width={width} height={height} gl={{alpha: true}} camera={{fov: 50, position: [Math.sin(t * 0.05) * 1.2, 0, 6 - t * 0.02]}}>
+      {!transparent && <color attach="background" args={['#070b14']} />}
+      {!transparent && <fog attach="fog" args={['#070b14', 6, 20]} />}
       <ambientLight intensity={0.5} />
       <pointLight position={[5, 5, 5]} intensity={60} color="#ffffff" />
       <pointLight position={[-6, -2, 2]} intensity={30} color="#e8b54a" />

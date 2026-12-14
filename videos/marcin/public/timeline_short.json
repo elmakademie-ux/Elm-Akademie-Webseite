@@ -1,0 +1,450 @@
+{
+ "segments": [
+  {
+   "id": "social",
+   "kind": "clip",
+   "file": "clips/social_clip_verbrecher.mp4",
+   "stamp": "",
+   "label": "Video aus sozialen Medien",
+   "source": "Gesichter im Flugzeug unkenntlich gemacht",
+   "duration": 18.482993,
+   "missing": false,
+   "subs": [
+    {
+     "start": 0.0,
+     "end": 2.7,
+     "text": "„Die Afghanen hatten Angst, auf die Straßen zu gehen.“"
+    },
+    {
+     "start": 2.7,
+     "end": 5.7,
+     "text": "„Es finden keine Vergewaltigungen mehr auf offener Straße statt.“"
+    },
+    {
+     "start": 5.7,
+     "end": 9.4,
+     "text": "„Es ist weniger Drogenkonsum, weniger Messerstechereien.“"
+    },
+    {
+     "start": 9.4,
+     "end": 12.2,
+     "text": "„Strengere Strafen funktionieren als Abschreckung.“"
+    },
+    {
+     "start": 12.2,
+     "end": 16.3,
+     "text": "„Und jetzt könnt ihr euch überlegen, wo die ganzen Verbrecher hin sind.“"
+    },
+    {
+     "start": 16.3,
+     "end": 18.5,
+     "text": "„Ja genau, bei uns in Deutschland.“"
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "id": "q1",
+   "kind": "speech",
+   "audio": "voice/q1.mp3",
+   "title": "Marcin im Podcast",
+   "look": "zitat",
+   "duration": 12.955918,
+   "subs": [
+    {
+     "text": "Und im Podcast Ungeskriptet sagt Marcin:",
+     "start": 0.0,
+     "end": 2.635
+    },
+    {
+     "text": "Es ist ja Fakt,",
+     "start": 2.844,
+     "end": 3.773
+    },
+    {
+     "text": "dass in Afghanistan die Delikte zurückgegangen sind",
+     "start": 3.808,
+     "end": 6.339
+    },
+    {
+     "text": "und in Deutschland steigen die Delikte.",
+     "start": 6.513,
+     "end": 8.615
+    },
+    {
+     "text": "Und jetzt kann sich jeder … seine",
+     "start": 8.789,
+     "end": 10.809
+    },
+    {
+     "text": "Schlüsse rausziehen.",
+     "start": 10.855,
+     "end": 12.307
+    }
+   ],
+   "cards": [],
+   "quote": {
+    "text": "„Es ist ja Fakt, dass in Afghanistan die Delikte zurückgegangen sind und in Deutschland steigen die Delikte und jetzt kann sich jeder […] seine Schlüsse rausziehen.“",
+    "source": "Marcin (Freiformation) bei {ungeskriptet} by Ben · [1:15:00]"
+   },
+   "start": 18.483
+  },
+  {
+   "id": "s1",
+   "kind": "speech",
+   "audio": "voice/s1.mp3",
+   "title": "Zusammenhang ist kein Beweis",
+   "look": "intro",
+   "duration": 18.102041,
+   "subs": [
+    {
+     "text": "Marcin, lass uns eines klarstellen:",
+     "start": 0.0,
+     "end": 1.95
+    },
+    {
+     "text": "Die Kriminalität in Deutschland ist kein Problem,",
+     "start": 2.229,
+     "end": 4.76
+    },
+    {
+     "text": "das man einfach den Afghanen zuschreiben kann.",
+     "start": 4.83,
+     "end": 7.07
+    },
+    {
+     "text": "Wer so einen Zusammenhang nahelegt,",
+     "start": 7.314,
+     "end": 9.195
+    },
+    {
+     "text": "muss ihn auch nachweisen.",
+     "start": 9.23,
+     "end": 10.542
+    },
+    {
+     "text": "Nicht mit Vermutungen, sondern mit belastbaren Daten.",
+     "start": 10.786,
+     "end": 13.804
+    },
+    {
+     "text": "Und eine zeitliche Entwicklung ist kein Kausalitätsbeweis.",
+     "start": 14.129,
+     "end": 17.461
+    }
+   ],
+   "cards": [
+    {
+     "start": 14.129,
+     "end": 18.660999999999998,
+     "big": "Zeitliche Entwicklung ≠ Ursache",
+     "label": "Korrelation ist kein Kausalitätsbeweis",
+     "source": ""
+    }
+   ],
+   "quote": null,
+   "start": 31.439
+  },
+  {
+   "id": "s2",
+   "kind": "speech",
+   "audio": "voice/s2.mp3",
+   "title": "Über wen sprichst du?",
+   "look": "zahlen",
+   "duration": 29.099592,
+   "subs": [
+    {
+     "text": "Weißt du eigentlich, über wie viele Menschen",
+     "start": 0.0,
+     "end": 1.916
+    },
+    {
+     "text": "du sprichst?",
+     "start": 1.95,
+     "end": 2.682
+    },
+    {
+     "text": "Nach dem Mikrozensus 2025 leben rund 507.000",
+     "start": 3.007,
+     "end": 7.07
+    },
+    {
+     "text": "Menschen mit afghanischer Einwanderungsgeschichte in Deutschland.",
+     "start": 7.129,
+     "end": 10.24
+    },
+    {
+     "text": "Im April 2026 waren rund 137.600 Afghaninnen",
+     "start": 10.681,
+     "end": 16.486
+    },
+    {
+     "text": "und Afghanen sozialversicherungspflichtig beschäftigt.",
+     "start": 16.568,
+     "end": 19.795
+    },
+    {
+     "text": "Natürlich gibt es auch unter Afghanen Straftäter.",
+     "start": 20.236,
+     "end": 23.22
+    },
+    {
+     "text": "Aber warum soll das Verhalten einzelner das",
+     "start": 23.545,
+     "end": 25.867
+    },
+    {
+     "text": "Bild einer ganzen Bevölkerung bestimmen?",
+     "start": 25.96,
+     "end": 28.468
+    }
+   ],
+   "cards": [
+    {
+     "start": 3.007,
+     "end": 11.44,
+     "big": "≈ 507.000",
+     "label": "Menschen mit afghanischer Einwanderungsgeschichte (2025)",
+     "source": "Quelle: Statistisches Bundesamt, Mikrozensus 2025 (Erstergebnisse), via bpb"
+    },
+    {
+     "start": 10.681,
+     "end": 20.995,
+     "big": "≈ 137.600",
+     "label": "sozialversicherungspflichtig Beschäftigte mit afghanischer Staatsangehörigkeit (April 2026)",
+     "source": "Quelle: Bundesagentur für Arbeit, Migrationsmonitor 06/2026, via Mediendienst Integration"
+    }
+   ],
+   "quote": null,
+   "start": 49.541
+  },
+  {
+   "id": "q2",
+   "kind": "speech",
+   "audio": "voice/q2.mp3",
+   "title": "Marcin im Podcast",
+   "look": "zitat",
+   "duration": 12.564081999999999,
+   "subs": [
+    {
+     "text": "Und an anderer Stelle:",
+     "start": 0.0,
+     "end": 1.242
+    },
+    {
+     "text": "In Polen eine Faustkultur,",
+     "start": 1.486,
+     "end": 3.448
+    },
+    {
+     "text": "hier eine Anzeigenkultur.",
+     "start": 3.599,
+     "end": 5.7
+    },
+    {
+     "text": "Und in Afghanistan, da klärt man halt",
+     "start": 6.026,
+     "end": 8.348
+    },
+    {
+     "text": "die Probleme anders, dass man da viel",
+     "start": 8.417,
+     "end": 10.403
+    },
+    {
+     "text": "gewalttätiger ist.",
+     "start": 10.472,
+     "end": 11.935
+    }
+   ],
+   "cards": [],
+   "quote": {
+    "text": "„Also da [in Polen] hast du eine Faustkultur, hier hast du eine Anzeigenkultur und in Afghanistan […] da klärt man halt die Probleme anders, ja, dass man da viel gewalttätiger ist.“",
+    "source": "Marcin (Freiformation) bei {ungeskriptet} by Ben · [1:03:00]"
+   },
+   "start": 78.641
+  },
+  {
+   "id": "s3",
+   "kind": "speech",
+   "audio": "voice/s3.mp3",
+   "title": "Würdest du das akzeptieren?",
+   "look": "spiegel",
+   "duration": 26.696327,
+   "subs": [
+    {
+     "text": "Und Marcin:",
+     "start": 0.0,
+     "end": 1.103
+    },
+    {
+     "text": "Du bist selbst 1982 in Polen geboren.",
+     "start": 1.428,
+     "end": 5.108
+    },
+    {
+     "text": "Stell dir vor, jemand würde ständig über",
+     "start": 5.433,
+     "end": 7.593
+    },
+    {
+     "text": "polnische Straftäter sprechen und daraus ein Bild",
+     "start": 7.651,
+     "end": 10.263
+    },
+    {
+     "text": "machen, als wären Polen grundsätzlich kriminell.",
+     "start": 10.31,
+     "end": 13.189
+    },
+    {
+     "text": "Würdest du das akzeptieren?",
+     "start": 13.514,
+     "end": 15.116
+    },
+    {
+     "text": "Wahrscheinlich nicht.",
+     "start": 15.557,
+     "end": 16.567
+    },
+    {
+     "text": "Warum dann dieser Maßstab gegenüber Afghanen?",
+     "start": 17.008,
+     "end": 19.528
+    },
+    {
+     "text": "Man kann Täter zur Verantwortung ziehen.",
+     "start": 19.911,
+     "end": 21.954
+    },
+    {
+     "text": "Aber man darf nicht ein ganzes Volk",
+     "start": 22.128,
+     "end": 23.8
+    },
+    {
+     "text": "wegen einzelner Menschen herabsetzen.",
+     "start": 23.87,
+     "end": 26.053
+    }
+   ],
+   "cards": [
+    {
+     "start": 0.0,
+     "end": 6.308,
+     "big": "Geboren 1982 in Polen",
+     "label": "Marcin über sich selbst",
+     "source": "Quelle: {ungeskriptet} by Ben, ab 10:57"
+    }
+   ],
+   "quote": null,
+   "start": 91.205
+  },
+  {
+   "id": "s4",
+   "kind": "speech",
+   "audio": "voice/s4.mp3",
+   "title": "Reichweite und Verantwortung",
+   "look": "orb",
+   "duration": 14.57551,
+   "subs": [
+    {
+     "text": "Fairerweise:",
+     "start": 0.0,
+     "end": 1.068
+    },
+    {
+     "text": "Du sagst auch, dass du afghanische Freunde",
+     "start": 1.312,
+     "end": 3.518
+    },
+    {
+     "text": "hast und nicht alle meinst.",
+     "start": 3.564,
+     "end": 5.224
+    },
+    {
+     "text": "Gut.",
+     "start": 5.399,
+     "end": 5.979
+    },
+    {
+     "text": "Dann sprich auch so.",
+     "start": 6.13,
+     "end": 7.361
+    },
+    {
+     "text": "Du hast eine öffentliche Plattform.",
+     "start": 7.57,
+     "end": 9.718
+    },
+    {
+     "text": "Reichweite darf niemals wichtiger sein als Verantwortung.",
+     "start": 10.043,
+     "end": 13.932
+    }
+   ],
+   "cards": [
+    {
+     "start": 10.043,
+     "end": 15.132,
+     "big": "Reichweite < Verantwortung",
+     "label": "",
+     "source": ""
+    }
+   ],
+   "quote": null,
+   "start": 117.901
+  },
+  {
+   "id": "s5",
+   "kind": "speech",
+   "audio": "voice/s5.mp3",
+   "title": "Kritisiere Straftäter. Nicht ganze Völker.",
+   "look": "gemeinschaft",
+   "duration": 15.411429,
+   "subs": [
+    {
+     "text": "Wer Straftaten begeht, muss Verantwortung übernehmen.",
+     "start": 0.0,
+     "end": 3.158
+    },
+    {
+     "text": "Egal ob Afghane, Pole oder Deutscher.",
+     "start": 3.437,
+     "end": 6.513
+    },
+    {
+     "text": "Aber eine Nationalität ist kein Beweis für",
+     "start": 6.838,
+     "end": 9.555
+    },
+    {
+     "text": "Kriminalität.",
+     "start": 9.578,
+     "end": 10.693
+    },
+    {
+     "text": "Kritisiere Straftäter.",
+     "start": 10.937,
+     "end": 12.713
+    },
+    {
+     "text": "Nicht ganze Völker.",
+     "start": 13.038,
+     "end": 14.768
+    }
+   ],
+   "cards": [],
+   "quote": null,
+   "start": 132.476
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "duration": 6.0,
+   "start": 147.888
+  }
+ ],
+ "total": 153.887892
+}
