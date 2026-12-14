@@ -7,7 +7,7 @@
    "stamp": "1:15:00",
    "label": "Originalausschnitt · Marcin (Freiformation)",
    "source": "{ungeskriptet} by Ben · „Deutschland radikalisiert sich – ich bin raus“ · youtu.be/H-fDHzpjC5o",
-   "duration": 8.0,
+   "duration": 20.0,
    "missing": true,
    "start": 0.0
   },
@@ -17,99 +17,54 @@
    "audio": "voice/s1.mp3",
    "title": "Zusammenhang ist kein Beweis",
    "look": "intro",
-   "duration": 45.765714,
+   "duration": 18.102041,
    "subs": [
     {
-     "text": "Marcin, lass uns bitte eines klarstellen:",
+     "text": "Marcin, lass uns eines klarstellen:",
      "start": 0.0,
-     "end": 2.775
+     "end": 1.95
     },
     {
      "text": "Die Kriminalität in Deutschland ist kein Problem,",
-     "start": 3.1,
-     "end": 6.142
+     "start": 2.229,
+     "end": 4.76
     },
     {
      "text": "das man einfach den Afghanen zuschreiben kann.",
-     "start": 6.258,
-     "end": 8.731
+     "start": 4.83,
+     "end": 7.07
     },
     {
-     "text": "Deutschland hat unterschiedliche Formen von Kriminalität,",
-     "start": 9.114,
-     "end": 12.307
+     "text": "Wer so einen Zusammenhang nahelegt,",
+     "start": 7.314,
+     "end": 9.195
     },
     {
-     "text": "unterschiedliche Tätergruppen und ganz unterschiedliche gesellschaftliche Ursachen.",
-     "start": 12.481,
-     "end": 17.206
+     "text": "muss ihn auch nachweisen.",
+     "start": 9.23,
+     "end": 10.542
     },
     {
-     "text": "Wenn du nahelegst, dass die Kriminalität in",
-     "start": 17.647,
-     "end": 20.015
+     "text": "Nicht mit Vermutungen, sondern mit belastbaren Daten.",
+     "start": 10.786,
+     "end": 13.804
     },
     {
-     "text": "Deutschland mit Afghanen zusammenhängt,",
-     "start": 20.073,
-     "end": 22.186
-    },
-    {
-     "text": "dann musst du diesen Zusammenhang auch nachweisen.",
-     "start": 22.268,
-     "end": 24.996
-    },
-    {
-     "text": "Nicht mit Vermutungen.",
-     "start": 25.24,
-     "end": 26.668
-    },
-    {
-     "text": "Nicht mit einzelnen Nachrichtenmeldungen.",
-     "start": 26.877,
-     "end": 28.978
-    },
-    {
-     "text": "Sondern mit belastbaren Daten.",
-     "start": 29.153,
-     "end": 31.266
-    },
-    {
-     "text": "Dass sich die Kriminalität in Deutschland und",
-     "start": 31.591,
-     "end": 33.831
-    },
-    {
-     "text": "Afghanistan unterschiedlich entwickelt, beweist noch lange nicht,",
-     "start": 33.913,
-     "end": 37.14
-    },
-    {
-     "text": "dass afghanische Menschen, die nach Deutschland gekommen",
-     "start": 37.175,
-     "end": 39.625
-    },
-    {
-     "text": "sind, dafür verantwortlich sind.",
-     "start": 39.671,
-     "end": 41.61
-    },
-    {
-     "text": "Eine zeitliche Entwicklung ist kein Kausalitätsbeweis.",
-     "start": 41.889,
-     "end": 45.14
+     "text": "Und eine zeitliche Entwicklung ist kein Kausalitätsbeweis.",
+     "start": 14.129,
+     "end": 17.461
     }
    ],
    "cards": [
     {
-     "start": 41.889,
-     "end": 46.34,
+     "start": 14.129,
+     "end": 18.660999999999998,
      "big": "Zeitliche Entwicklung ≠ Ursache",
      "label": "Korrelation ist kein Kausalitätsbeweis",
      "source": ""
     }
    ],
-   "start": 8.0
+   "start": 20.0
   },
   {
    "id": "s2",
@@ -117,106 +72,71 @@
    "audio": "voice/s2.mp3",
    "title": "Über wen sprichst du?",
    "look": "zahlen",
-   "duration": 46.758367,
+   "duration": 29.099592,
    "subs": [
     {
-     "text": "Marcin, weißt du eigentlich,",
+     "text": "Weißt du eigentlich, über wie viele Menschen",
      "start": 0.0,
-     "end": 1.405
+     "end": 1.916
     },
     {
-     "text": "über wie viele Menschen du sprichst?",
-     "start": 1.463,
-     "end": 3.274
+     "text": "du sprichst?",
+     "start": 1.95,
+     "end": 2.682
     },
     {
      "text": "Nach dem Mikrozensus 2025 leben rund 507.000",
-     "start": 3.518,
-     "end": 7.616
+     "start": 3.007,
+     "end": 7.07
     },
     {
      "text": "Menschen mit afghanischer Einwanderungsgeschichte in Deutschland.",
-     "start": 7.674,
-     "end": 10.612
+     "start": 7.129,
+     "end": 10.24
     },
     {
-     "text": "Darunter sind Familien, Kinder,",
-     "start": 10.82,
-     "end": 12.771
+     "text": "Im April 2026 waren rund 137.600 Afghaninnen",
+     "start": 10.681,
+     "end": 16.486
     },
     {
-     "text": "Studenten, Arbeitnehmer, Unternehmer und Menschen,",
-     "start": 12.852,
-     "end": 16.545
-    },
-    {
-     "text": "die hier geboren und aufgewachsen sind.",
-     "start": 16.591,
-     "end": 18.901
-    },
-    {
-     "text": "Allein im April 2026 waren rund 137.600",
-     "start": 19.226,
-     "end": 24.428
-    },
-    {
-     "text": "Afghaninnen und Afghanen sozialversicherungspflichtig beschäftigt.",
-     "start": 24.497,
-     "end": 28.41
-    },
-    {
-     "text": "Das sind Menschen, die arbeiten,",
-     "start": 28.735,
-     "end": 30.662
-    },
-    {
-     "text": "ihren Lebensunterhalt verdienen und einen Beitrag zu",
-     "start": 30.837,
-     "end": 33.669
-    },
-    {
-     "text": "unserer Gesellschaft leisten.",
-     "start": 33.739,
-     "end": 35.364
+     "text": "und Afghanen sozialversicherungspflichtig beschäftigt.",
+     "start": 16.568,
+     "end": 19.795
     },
     {
      "text": "Natürlich gibt es auch unter Afghanen Straftäter.",
-     "start": 35.69,
-     "end": 38.638
+     "start": 20.236,
+     "end": 23.22
     },
     {
-     "text": "Das bestreitet niemand.",
-     "start": 38.964,
-     "end": 40.473
+     "text": "Aber warum soll das Verhalten einzelner das",
+     "start": 23.545,
+     "end": 25.867
     },
     {
-     "text": "Aber warum soll das Verhalten einzelner Menschen",
-     "start": 40.682,
-     "end": 43.201
-    },
-    {
-     "text": "das Bild einer gesamten Bevölkerung bestimmen?",
-     "start": 43.317,
-     "end": 46.115
+     "text": "Bild einer ganzen Bevölkerung bestimmen?",
+     "start": 25.96,
+     "end": 28.468
     }
    ],
    "cards": [
     {
-     "start": 3.518,
-     "end": 11.812,
+     "start": 3.007,
+     "end": 11.44,
      "big": "≈ 507.000",
      "label": "Menschen mit afghanischer Einwanderungsgeschichte (2025)",
      "source": "Quelle: Statistisches Bundesamt, Mikrozensus 2025 (Erstergebnisse), via bpb"
     },
     {
-     "start": 19.226,
-     "end": 29.61,
+     "start": 10.681,
+     "end": 20.995,
      "big": "≈ 137.600",
      "label": "sozialversicherungspflichtig Beschäftigte mit afghanischer Staatsangehörigkeit (April 2026)",
      "source": "Quelle: Bundesagentur für Arbeit, Migrationsmonitor 06/2026, via Mediendienst Integration"
     }
    ],
-   "start": 53.766
+   "start": 38.102
   },
   {
    "id": "clip2",
@@ -225,9 +145,9 @@
    "stamp": "1:02:57",
    "label": "Originalausschnitt · Marcin (Freiformation)",
    "source": "{ungeskriptet} by Ben · „Deutschland radikalisiert sich – ich bin raus“ · youtu.be/H-fDHzpjC5o",
-   "duration": 8.0,
+   "duration": 20.0,
    "missing": true,
-   "start": 100.524
+   "start": 67.202
   },
   {
    "id": "s3",
@@ -235,130 +155,74 @@
    "audio": "voice/s3.mp3",
    "title": "Würdest du das akzeptieren?",
    "look": "spiegel",
-   "duration": 49.579592,
+   "duration": 26.696327,
    "subs": [
     {
-     "text": "Und Marcin, noch etwas:",
+     "text": "Und Marcin:",
      "start": 0.0,
-     "end": 2.229
+     "end": 1.103
     },
     {
      "text": "Du bist selbst 1982 in Polen geboren.",
-     "start": 2.438,
-     "end": 5.956
+     "start": 1.428,
+     "end": 5.108
     },
     {
-     "text": "Das erzählst du in genau diesem Podcast.",
-     "start": 6.281,
-     "end": 9.253
+     "text": "Stell dir vor, jemand würde ständig über",
+     "start": 5.433,
+     "end": 7.593
     },
     {
-     "text": "Stell dir einmal vor,",
-     "start": 9.578,
-     "end": 10.635
+     "text": "polnische Straftäter sprechen und daraus ein Bild",
+     "start": 7.651,
+     "end": 10.263
     },
     {
-     "text": "jemand würde in Deutschland ständig über polnische",
-     "start": 10.751,
-     "end": 13.015
-    },
-    {
-     "text": "Straftäter sprechen, einzelne Kriminalfälle zeigen und daraus",
-     "start": 13.05,
-     "end": 17.078
-    },
-    {
-     "text": "ein Bild machen, als wären Polen grundsätzlich",
-     "start": 17.148,
-     "end": 19.783
-    },
-    {
-     "text": "kriminell.",
-     "start": 19.841,
-     "end": 20.619
+     "text": "machen, als wären Polen grundsätzlich kriminell.",
+     "start": 10.31,
+     "end": 13.189
     },
     {
      "text": "Würdest du das akzeptieren?",
-     "start": 20.898,
-     "end": 22.674
-    },
-    {
-     "text": "Würdest du es gerecht finden,",
-     "start": 22.883,
-     "end": 24.509
-    },
-    {
-     "text": "wenn Millionen polnische Menschen wegen des Verhaltens",
-     "start": 24.567,
-     "end": 27.4
-    },
-    {
-     "text": "einzelner Straftäter unter Generalverdacht gestellt würden?",
-     "start": 27.516,
-     "end": 31.104
+     "start": 13.514,
+     "end": 15.116
     },
     {
      "text": "Wahrscheinlich nicht.",
-     "start": 31.382,
-     "end": 32.578
+     "start": 15.557,
+     "end": 16.567
     },
     {
-     "text": "Warum verwendest du dann gegenüber Afghanen einen",
-     "start": 32.787,
-     "end": 35.353
-    },
-    {
-     "text": "Maßstab, den du für deine eigene Herkunftsgruppe",
-     "start": 35.399,
-     "end": 37.768
-    },
-    {
-     "text": "vermutlich nicht akzeptieren würdest?",
-     "start": 37.814,
-     "end": 39.857
-    },
-    {
-     "text": "Man kann Straftaten kritisieren.",
-     "start": 40.136,
-     "end": 42.261
+     "text": "Warum dann dieser Maßstab gegenüber Afghanen?",
+     "start": 17.008,
+     "end": 19.528
     },
     {
      "text": "Man kann Täter zur Verantwortung ziehen.",
-     "start": 42.435,
-     "end": 44.676
+     "start": 19.911,
+     "end": 21.954
     },
     {
      "text": "Aber man darf nicht ein ganzes Volk",
-     "start": 44.885,
-     "end": 46.696
+     "start": 22.128,
+     "end": 23.8
     },
     {
      "text": "wegen einzelner Menschen herabsetzen.",
-     "start": 46.777,
-     "end": 48.948
+     "start": 23.87,
+     "end": 26.053
     }
    ],
    "cards": [
     {
-     "start": 2.438,
-     "end": 10.453,
+     "start": 0.0,
+     "end": 6.308,
      "big": "Geboren 1982 in Polen",
      "label": "Marcin über sich selbst",
      "source": "Quelle: {ungeskriptet} by Ben, ab 10:57"
     }
    ],
-   "start": 108.524
-  },
-  {
-   "id": "clip3",
-   "kind": "clip",
-   "file": "clips/marcin_3_freunde.mp4",
-   "stamp": "1:16:55",
-   "label": "Originalausschnitt · Marcin (Freiformation)",
-   "source": "{ungeskriptet} by Ben · „Deutschland radikalisiert sich – ich bin raus“ · youtu.be/H-fDHzpjC5o",
-   "duration": 8.0,
-   "missing": true,
-   "start": 158.104
+   "start": 87.202
   },
   {
    "id": "s4",
@@ -366,114 +230,54 @@
    "audio": "voice/s4.mp3",
    "title": "Reichweite und Verantwortung",
    "look": "orb",
-   "duration": 41.455510000000004,
+   "duration": 14.57551,
    "subs": [
     {
      "text": "Fairerweise:",
      "start": 0.0,
-     "end": 1.126
+     "end": 1.068
     },
     {
      "text": "Du sagst auch, dass du afghanische Freunde",
-     "start": 1.277,
-     "end": 3.32
+     "start": 1.312,
+     "end": 3.518
     },
     {
      "text": "hast und nicht alle meinst.",
-     "start": 3.367,
-     "end": 5.016
+     "start": 3.564,
+     "end": 5.224
     },
     {
      "text": "Gut.",
-     "start": 5.132,
-     "end": 5.689
+     "start": 5.399,
+     "end": 5.979
     },
     {
-     "text": "Dann sprich aber auch so.",
-     "start": 5.863,
-     "end": 7.523
-    },
-    {
-     "text": "Und noch eine Frage,",
-     "start": 7.848,
-     "end": 8.789
-    },
-    {
-     "text": "Marcin:",
-     "start": 8.812,
-     "end": 9.497
-    },
-    {
-     "text": "Was bewirken solche pauschalen Aussagen eigentlich?",
-     "start": 9.671,
-     "end": 12.678
-    },
-    {
-     "text": "Sie erzeugen ein negatives Bild von Hunderttausenden",
-     "start": 13.061,
-     "end": 16.196
-    },
-    {
-     "text": "Menschen, die du überhaupt nicht kennst.",
-     "start": 16.254,
-     "end": 18.286
-    },
-    {
-     "text": "Wenn zugespitzte Aussagen über ganze Bevölkerungsgruppen Aufmerksamkeit",
-     "start": 18.669,
-     "end": 22.814
-    },
-    {
-     "text": "und Follower bringen, sollte man umso genauer",
-     "start": 22.907,
-     "end": 25.066
-    },
-    {
-     "text": "darauf achten, ob sie auch sachlich gerechtfertigt",
-     "start": 25.113,
-     "end": 27.527
-    },
-    {
-     "text": "sind.",
-     "start": 27.574,
-     "end": 27.992
-    },
-    {
-     "text": "Reichweite darf niemals wichtiger sein als Verantwortung.",
-     "start": 28.236,
-     "end": 31.545
+     "text": "Dann sprich auch so.",
+     "start": 6.13,
+     "end": 7.361
     },
     {
      "text": "Du hast eine öffentliche Plattform.",
-     "start": 31.823,
-     "end": 33.541
+     "start": 7.57,
+     "end": 9.718
     },
     {
-     "text": "Nutze sie, um über konkrete Probleme zu",
-     "start": 33.716,
-     "end": 35.863
-    },
-    {
-     "text": "sprechen, nicht um Vorurteile gegenüber einer ganzen",
-     "start": 35.898,
-     "end": 38.685
-    },
-    {
-     "text": "Bevölkerungsgruppe zu verstärken.",
-     "start": 38.731,
-     "end": 40.821
+     "text": "Reichweite darf niemals wichtiger sein als Verantwortung.",
+     "start": 10.043,
+     "end": 13.932
     }
    ],
    "cards": [
     {
-     "start": 28.236,
-     "end": 32.745000000000005,
+     "start": 10.043,
+     "end": 15.132,
      "big": "Reichweite < Verantwortung",
      "label": "",
      "source": ""
     }
    ],
-   "start": 166.104
+   "start": 113.898
   },
   {
    "id": "s5",
@@ -481,103 +285,48 @@
    "audio": "voice/s5.mp3",
    "title": "Kritisiere Straftäter. Nicht ganze Völker.",
    "look": "gemeinschaft",
-   "duration": 43.04898,
+   "duration": 15.411429,
    "subs": [
     {
-     "text": "Marcin, niemand verlangt von dir,",
+     "text": "Wer Straftaten begeht, muss Verantwortung übernehmen.",
      "start": 0.0,
-     "end": 2.264
+     "end": 3.158
     },
     {
-     "text": "Kriminalität schönzureden.",
-     "start": 2.334,
-     "end": 4.063
+     "text": "Egal ob Afghane, Pole oder Deutscher.",
+     "start": 3.437,
+     "end": 6.513
     },
     {
-     "text": "Wer Straftaten begeht, muss dafür Verantwortung übernehmen.",
-     "start": 4.389,
-     "end": 7.697
+     "text": "Aber eine Nationalität ist kein Beweis für",
+     "start": 6.838,
+     "end": 9.555
     },
     {
-     "text": "Ganz gleich, ob er Afghane,",
-     "start": 7.941,
-     "end": 9.543
-    },
-    {
-     "text": "Pole, Deutscher oder jemand anderer ist.",
-     "start": 9.613,
-     "end": 12.19
-    },
-    {
-     "text": "Aber Gerechtigkeit bedeutet auch,",
-     "start": 12.469,
-     "end": 14.489
-    },
-    {
-     "text": "unschuldige Menschen nicht für die Taten anderer",
-     "start": 14.64,
-     "end": 17.264
-    },
-    {
-     "text": "verantwortlich zu machen.",
-     "start": 17.322,
-     "end": 18.808
-    },
-    {
-     "text": "Eine Nationalität ist kein Beweis für Kriminalität.",
-     "start": 19.052,
-     "end": 22.697
-    },
-    {
-     "text": "Einzelne Straftäter repräsentieren kein ganzes Volk.",
-     "start": 23.022,
-     "end": 26.738
-    },
-    {
-     "text": "Und wenn du Respekt für deine eigene",
-     "start": 26.981,
-     "end": 28.827
-    },
-    {
-     "text": "Herkunft erwartest, solltest du denselben Respekt auch",
-     "start": 28.874,
-     "end": 32.032
-    },
-    {
-     "text": "anderen Menschen entgegenbringen.",
-     "start": 32.101,
-     "end": 33.727
+     "text": "Kriminalität.",
+     "start": 9.578,
+     "end": 10.693
     },
     {
      "text": "Kritisiere Straftäter.",
-     "start": 34.168,
-     "end": 35.851
+     "start": 10.937,
+     "end": 12.713
     },
     {
      "text": "Nicht ganze Völker.",
-     "start": 36.234,
-     "end": 37.511
-    },
-    {
-     "text": "Das ist der Unterschied zwischen einer sachlichen",
-     "start": 37.953,
-     "end": 40.135
-    },
-    {
-     "text": "Kritik und einem Vorurteil.",
-     "start": 40.182,
-     "end": 42.399
+     "start": 13.038,
+     "end": 14.768
     }
    ],
    "cards": [],
-   "start": 207.559
+   "start": 128.473
   },
   {
    "id": "end",
    "kind": "end",
-   "duration": 8.0,
-   "start": 250.608
+   "duration": 6.0,
+   "start": 143.885
   }
  ],
- "total": 258.608163
+ "total": 149.884899
 }

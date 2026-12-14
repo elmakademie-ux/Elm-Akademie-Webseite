@@ -113,7 +113,7 @@ const End = () => {
         <div style={{color: GOLD, fontSize: 76, fontWeight: 800, opacity: a(45), letterSpacing: 2, marginTop: 20}}>KEINE KOLLEKTIVE SCHULD.</div>
         <div style={{display: 'flex', alignItems: 'center', gap: 20, marginTop: 70, opacity: a(70)}}>
           <Img src={staticFile('logo.png')} style={{height: 80, borderRadius: 8}} />
-          <div style={{color: 'white', fontSize: 40, fontWeight: 700}}>Deutsch Akademie</div>
+          <div style={{color: 'white', fontSize: 40, fontWeight: 700}}>ELM Akademie</div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

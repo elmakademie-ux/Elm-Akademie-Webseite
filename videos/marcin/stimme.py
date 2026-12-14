@@ -29,69 +29,49 @@ CLIPS = {
                   label="Originalausschnitt · Marcin (Freiformation)"),
     "clip2": dict(file="clips/marcin_2_kultur.mp4", stamp="1:02:57",
                   label="Originalausschnitt · Marcin (Freiformation)"),
-    "clip3": dict(file="clips/marcin_3_freunde.mp4", stamp="1:16:55",
-                  label="Originalausschnitt · Marcin (Freiformation)"),
 }
 
 # Sprechertexte. Ein Satz kann eine Einblendung (card) oder Überschrift (title) auslösen.
 SCENES = [
     ("clip1", None),
     ("s1", dict(title="Zusammenhang ist kein Beweis", look="intro", lines=[
-        "Marcin, lass uns bitte eines klarstellen:",
+        "Marcin, lass uns eines klarstellen:",
         "Die Kriminalität in Deutschland ist kein Problem, das man einfach den Afghanen zuschreiben kann.",
-        "Deutschland hat unterschiedliche Formen von Kriminalität, unterschiedliche Tätergruppen und ganz unterschiedliche gesellschaftliche Ursachen.",
-        "Wenn du nahelegst, dass die Kriminalität in Deutschland mit Afghanen zusammenhängt, dann musst du diesen Zusammenhang auch nachweisen.",
-        "Nicht mit Vermutungen. Nicht mit einzelnen Nachrichtenmeldungen. Sondern mit belastbaren Daten.",
-        "Dass sich die Kriminalität in Deutschland und Afghanistan unterschiedlich entwickelt, beweist noch lange nicht, dass afghanische Menschen, die nach Deutschland gekommen sind, dafür verantwortlich sind.",
-        ("Eine zeitliche Entwicklung ist kein Kausalitätsbeweis.",
+        "Wer so einen Zusammenhang nahelegt, muss ihn auch nachweisen. Nicht mit Vermutungen, sondern mit belastbaren Daten.",
+        ("Und eine zeitliche Entwicklung ist kein Kausalitätsbeweis.",
          dict(card=dict(big="Zeitliche Entwicklung ≠ Ursache", label="Korrelation ist kein Kausalitätsbeweis", source=""))),
     ])),
     ("s2", dict(title="Über wen sprichst du?", look="zahlen", lines=[
-        "Marcin, weißt du eigentlich, über wie viele Menschen du sprichst?",
+        "Weißt du eigentlich, über wie viele Menschen du sprichst?",
         ("Nach dem Mikrozensus 2025 leben rund 507.000 Menschen mit afghanischer Einwanderungsgeschichte in Deutschland.",
          dict(card=dict(big="≈ 507.000", label="Menschen mit afghanischer Einwanderungsgeschichte (2025)",
                         source="Quelle: Statistisches Bundesamt, Mikrozensus 2025 (Erstergebnisse), via bpb"))),
-        "Darunter sind Familien, Kinder, Studenten, Arbeitnehmer, Unternehmer und Menschen, die hier geboren und aufgewachsen sind.",
-        ("Allein im April 2026 waren rund hundertsiebenunddreißigtausendsechshundert Afghaninnen und Afghanen sozialversicherungspflichtig beschäftigt.",
+        ("Im April 2026 waren rund hundertsiebenunddreißigtausendsechshundert Afghaninnen und Afghanen sozialversicherungspflichtig beschäftigt.",
          dict(card=dict(big="≈ 137.600", label="sozialversicherungspflichtig Beschäftigte mit afghanischer Staatsangehörigkeit (April 2026)",
                         source="Quelle: Bundesagentur für Arbeit, Migrationsmonitor 06/2026, via Mediendienst Integration"))),
-        "Das sind Menschen, die arbeiten, ihren Lebensunterhalt verdienen und einen Beitrag zu unserer Gesellschaft leisten.",
-        "Natürlich gibt es auch unter Afghanen Straftäter. Das bestreitet niemand.",
-        "Aber warum soll das Verhalten einzelner Menschen das Bild einer gesamten Bevölkerung bestimmen?",
+        "Natürlich gibt es auch unter Afghanen Straftäter.",
+        "Aber warum soll das Verhalten einzelner das Bild einer ganzen Bevölkerung bestimmen?",
     ])),
     ("clip2", None),
     ("s3", dict(title="Würdest du das akzeptieren?", look="spiegel", lines=[
-        "Und Marcin, noch etwas:",
-        ("Du bist selbst 1982 in Polen geboren. Das erzählst du in genau diesem Podcast.",
+        ("Und Marcin: Du bist selbst 1982 in Polen geboren.",
          dict(card=dict(big="Geboren 1982 in Polen", label="Marcin über sich selbst",
                         source="Quelle: {ungeskriptet} by Ben, ab 10:57"))),
-        "Stell dir einmal vor, jemand würde in Deutschland ständig über polnische Straftäter sprechen, einzelne Kriminalfälle zeigen und daraus ein Bild machen, als wären Polen grundsätzlich kriminell.",
-        "Würdest du das akzeptieren?",
-        "Würdest du es gerecht finden, wenn Millionen polnische Menschen wegen des Verhaltens einzelner Straftäter unter Generalverdacht gestellt würden?",
-        "Wahrscheinlich nicht.",
-        "Warum verwendest du dann gegenüber Afghanen einen Maßstab, den du für deine eigene Herkunftsgruppe vermutlich nicht akzeptieren würdest?",
-        "Man kann Straftaten kritisieren. Man kann Täter zur Verantwortung ziehen. Aber man darf nicht ein ganzes Volk wegen einzelner Menschen herabsetzen.",
+        "Stell dir vor, jemand würde ständig über polnische Straftäter sprechen und daraus ein Bild machen, als wären Polen grundsätzlich kriminell.",
+        "Würdest du das akzeptieren? Wahrscheinlich nicht.",
+        "Warum dann dieser Maßstab gegenüber Afghanen?",
+        "Man kann Täter zur Verantwortung ziehen. Aber man darf nicht ein ganzes Volk wegen einzelner Menschen herabsetzen.",
     ])),
-    ("clip3", None),
     ("s4", dict(title="Reichweite und Verantwortung", look="orb", lines=[
-        "Fairerweise: Du sagst auch, dass du afghanische Freunde hast und nicht alle meinst. Gut. Dann sprich aber auch so.",
-        "Und noch eine Frage, Marcin:",
-        "Was bewirken solche pauschalen Aussagen eigentlich?",
-        "Sie erzeugen ein negatives Bild von Hunderttausenden Menschen, die du überhaupt nicht kennst.",
-        "Wenn zugespitzte Aussagen über ganze Bevölkerungsgruppen Aufmerksamkeit und Follower bringen, sollte man umso genauer darauf achten, ob sie auch sachlich gerechtfertigt sind.",
+        "Fairerweise: Du sagst auch, dass du afghanische Freunde hast und nicht alle meinst. Gut. Dann sprich auch so.",
+        "Du hast eine öffentliche Plattform.",
         ("Reichweite darf niemals wichtiger sein als Verantwortung.",
          dict(card=dict(big="Reichweite < Verantwortung", label="", source=""))),
-        "Du hast eine öffentliche Plattform. Nutze sie, um über konkrete Probleme zu sprechen, nicht um Vorurteile gegenüber einer ganzen Bevölkerungsgruppe zu verstärken.",
     ])),
     ("s5", dict(title="Kritisiere Straftäter. Nicht ganze Völker.", look="gemeinschaft", lines=[
-        "Marcin, niemand verlangt von dir, Kriminalität schönzureden.",
-        "Wer Straftaten begeht, muss dafür Verantwortung übernehmen. Ganz gleich, ob er Afghane, Pole, Deutscher oder jemand anderer ist.",
-        "Aber Gerechtigkeit bedeutet auch, unschuldige Menschen nicht für die Taten anderer verantwortlich zu machen.",
-        "Eine Nationalität ist kein Beweis für Kriminalität.",
-        "Einzelne Straftäter repräsentieren kein ganzes Volk.",
-        "Und wenn du Respekt für deine eigene Herkunft erwartest, solltest du denselben Respekt auch anderen Menschen entgegenbringen.",
+        "Wer Straftaten begeht, muss Verantwortung übernehmen. Egal ob Afghane, Pole oder Deutscher.",
+        "Aber eine Nationalität ist kein Beweis für Kriminalität.",
         "Kritisiere Straftäter. Nicht ganze Völker.",
-        "Das ist der Unterschied zwischen einer sachlichen Kritik und einem Vorurteil.",
     ])),
     ("end", None),
 ]
@@ -159,9 +139,9 @@ def main():
                 c = CLIPS[sid]
                 p = PUB / c["file"]
                 seg.update(file=c["file"], stamp=c["stamp"], label=c["label"], source=SRC,
-                           duration=duration(p) if p.exists() else 8.0, missing=not p.exists())
+                           duration=duration(p) if p.exists() else 20.0, missing=not p.exists())
             else:
-                seg.update(duration=8.0)
+                seg.update(duration=6.0)
             segments.append(seg)
             continue
         lines = [(l, {}) if isinstance(l, str) else l for l in spec["lines"]]
