@@ -92,6 +92,9 @@ FONT_DIR = Path("/usr/share/fonts/opentype/inter")
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 LOGO = ROOT.parent / "dtz_muster" / "bilder" / "logo.png"
 PAUSE = 0.35
+ELEVEN_MODEL = "eleven_multilingual_v2"
+TONI_BRANT = "eleven:PrI7Ao5YWhQJ6bOfhWu1"  # ElevenLabs, männlich, Deutsch
+FIONA = "eleven:YSsw6Xh8H4vnTOiBI2n5"  # ElevenLabs, weiblich, Deutsch
 
 
 @lru_cache(None)
@@ -350,6 +353,34 @@ def word_times(text, start, dur):
     return list(zip(words, edges[:-1], edges[1:]))
 
 
+def eleven_speak(text, voice_id):
+    """Sprache über die ElevenLabs-API (Schlüssel setzt der Netzwerk-Proxy ein).
+    Ergebnisse werden zwischengespeichert, damit kein Text zweimal bezahlt wird."""
+    import hashlib
+    import json
+    import urllib.request
+    cache = ROOT.parent / ".cache" / "eleven"
+    cache.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha1(f"{voice_id}|{ELEVEN_MODEL}|{text}".encode()).hexdigest()[:16]
+    mp3 = cache / f"{key}.mp3"
+    if not mp3.exists():
+        body = json.dumps({"text": text, "model_id": ELEVEN_MODEL, "language_code": "de"}).encode()
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+            data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            mp3.write_bytes(resp.read())
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SR),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+
+
+def tts(text, tmp, model):
+    if isinstance(model, str) and model.startswith("eleven:"):
+        return eleven_speak(text, model.split(":", 1)[1])
+    return speak(text, tmp, model, LENGTH_SCALE)
+
+
 def build_timeline():
     model = VOICE_MODEL or ensure_voice()
     tmp = ROOT.parent / ".cache" / "line.wav"
@@ -361,7 +392,7 @@ def build_timeline():
         t = dur + 0.15 + 0.3
 
     def say(text):
-        seg = speak(text, tmp, model, LENGTH_SCALE)
+        seg = tts(text, tmp, model)
         nz = np.nonzero(np.abs(seg) > 0.01)[0]
         s0, s1 = (nz[0] / SR, nz[-1] / SR) if len(nz) else (0, len(seg) / SR)
         return seg, s0, s1
@@ -654,7 +685,7 @@ def draw_intro(frame, item, t):
     frame.alpha_composite(clip.convert("RGBA"), (0, cy - clip.height // 2))
     if INTRO_TITLE:
         paste_center(frame, white_box(INTRO_TITLE, 60, weight="ExtraBold"),
-                     cy - clip.height // 2 - 110)
+                     max(cy - clip.height // 2 - 110, 165))
     if INTRO_QUOTE:
         a = ease_out(t / 0.3)
         paste_center(frame, white_box(INTRO_QUOTE, 46, max_w=900, weight="Bold"),
