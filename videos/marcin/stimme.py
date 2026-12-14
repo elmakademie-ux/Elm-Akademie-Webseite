@@ -179,15 +179,19 @@ def main(scenes=SCENES, out="timeline.json"):
         al = res["alignment"]
         assert "".join(al["characters"]) == text, sid
         starts, ends = al["character_start_times_seconds"], al["character_end_times_seconds"]
-        subs, cards, pos = [], [], 0
+        subs, cards, pos, linetimes = [], [], 0, []
         for line, extra in lines:
             s, e = pos, pos + len(line) - 1
+            lt = line
+            for k2, v2 in SUB_FIX.items():
+                lt = lt.replace(k2, v2)
+            linetimes.append(dict(text=lt, start=starts[s], end=ends[e]))
             subs += subtitle_chunks(line, starts[s:e + 1], ends[s:e + 1], 0)
             if "card" in extra:
                 cards.append(dict(start=starts[s], end=ends[e] + 1.2, **extra["card"]))
             pos += len(line) + 1
         seg = dict(id=sid, kind="speech", audio=f"voice/{sid}.mp3", title=spec["title"], look=spec["look"],
-                   duration=duration(mp3) + 0.6, subs=subs, cards=cards, quote=spec.get("quote"))
+                   duration=duration(mp3) + 0.6, subs=subs, cards=cards, quote=spec.get("quote"), lines=linetimes)
         segments.append(seg)
     t = 0.0
     for seg in segments:
