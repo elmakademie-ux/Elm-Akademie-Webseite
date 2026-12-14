@@ -110,8 +110,22 @@ const Speech = ({seg}: {seg: any}) => {
   );
 };
 
+// Statt der unkenntlich gemachten Flugzeug-Bilder: Foto von Marcin (scharf, langsamer Zoom)
+const ClipPhoto = ({from}: {from: number}) => {
+  const frame = useCurrentFrame() - from;
+  const a = interpolate(frame, [0, 8], [0, 1], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: a, overflow: 'hidden', background: '#070b14'}}>
+      <Img src={staticFile('bg/ff_15.png')} style={{width: '100%', height: '100%', objectFit: 'cover',
+        transform: `scale(${1.08 + frame * 0.0006})`, filter: 'brightness(0.8)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(7,11,20,0.35) 0%, rgba(7,11,20,0) 35%, rgba(7,11,20,0.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
 const Clip = ({seg}: {seg: any}) => {
   const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const v = useContext(Vert);
   const a = interpolate(frame, [0, 15], [0, 1], {extrapolateRight: 'clamp'});
   return (
@@ -123,6 +137,7 @@ const Clip = ({seg}: {seg: any}) => {
       ) : (
         <OffthreadVideo src={staticFile(seg.file)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
       )}
+      {seg.photo_from != null && frame >= seg.photo_from * fps && <ClipPhoto from={Math.round(seg.photo_from * fps)} />}
       <div style={{position: 'absolute', left: 60, top: v ? 150 : 50, opacity: a, fontFamily: FONT, background: 'rgba(5,8,15,0.78)',
         padding: '16px 26px', borderRadius: 12, borderLeft: `8px solid ${GOLD}`, maxWidth: v ? 960 : 1400}}>
         <div style={{color: 'white', fontSize: v ? 40 : 32, fontWeight: 700}}>{seg.label}</div>

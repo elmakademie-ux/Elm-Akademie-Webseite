@@ -6,7 +6,7 @@
    "file": "clips/social_clip_verbrecher.mp4",
    "stamp": "",
    "label": "Video aus sozialen Medien",
-   "source": "Gesichter im Flugzeug unkenntlich gemacht",
+   "source": "Ton aus dem Video; ab 0:06 Foto von Marcin aus {ungeskriptet}",
    "duration": 18.482993,
    "missing": false,
    "subs": [
@@ -41,6 +41,7 @@
      "text": "„Ja genau, bei uns in Deutschland.“"
     }
    ],
+   "photo_from": 5.85,
    "start": 0.0
   },
   {

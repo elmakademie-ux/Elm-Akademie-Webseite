@@ -31,7 +31,8 @@ CLIPS = {
                   label="Originalausschnitt · Marcin (Freiformation)"),
     "social": dict(file="clips/social_clip_verbrecher.mp4", stamp="",
                    label="Video aus sozialen Medien",
-                   source="Gesichter im Flugzeug unkenntlich gemacht",
+                   source="Ton aus dem Video; ab 0:06 Foto von Marcin aus {ungeskriptet}",
+                   photo_from=5.85,
                    subs=[(0.0, 2.7, "„Die Afghanen hatten Angst, auf die Straßen zu gehen.“"),
                          (2.7, 5.7, "„Es finden keine Vergewaltigungen mehr auf offener Straße statt.“"),
                          (5.7, 9.4, "„Es ist weniger Drogenkonsum, weniger Messerstechereien.“"),
@@ -163,7 +164,8 @@ def main(scenes=SCENES, out="timeline.json"):
                 p = PUB / c["file"]
                 seg.update(file=c["file"], stamp=c["stamp"], label=c["label"], source=c.get("source", SRC),
                            duration=duration(p) if p.exists() else 20.0, missing=not p.exists(),
-                           subs=[dict(start=a, end=b, text=x) for a, b, x in c.get("subs", [])])
+                           subs=[dict(start=a, end=b, text=x) for a, b, x in c.get("subs", [])],
+                           photo_from=c.get("photo_from"))
             else:
                 seg.update(duration=6.0)
             segments.append(seg)
