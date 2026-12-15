@@ -220,7 +220,7 @@ const Award = ({year, name, by, dur}: any) => {
   );
 };
 
-export const Jebran = ({scale = 1}: {scale?: number}) => {
+export const Jebran = ({scale = 1, withMusic = false}: {scale?: number; withMusic?: boolean}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const f = useCurrentFrame();
   const t = f / fps;
@@ -238,7 +238,7 @@ export const Jebran = ({scale = 1}: {scale?: number}) => {
         ))}
         <Img src={staticFile('logo.png')} style={{position: 'absolute', top: 40, right: 40, height: 56, borderRadius: 6, opacity: 0.9}} />
       </AbsoluteFill>
-      <Audio src={staticFile('musik.wav')} volume={() => music} />
+      {withMusic && <Audio src={staticFile('musik.wav')} volume={() => music} />}
       {timeline.voice && <Audio src={staticFile(timeline.voice)} />}
     </AbsoluteFill>
   );
