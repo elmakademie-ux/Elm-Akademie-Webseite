@@ -1,6 +1,28 @@
 {
- "total": 60.0,
+ "total": 61.272,
  "voice": null,
+ "voices": [
+  [
+   5.45,
+   9.812449
+  ],
+  [
+   11.011999999999999,
+   15.975264999999998
+  ],
+  [
+   17.176,
+   32.039673
+  ],
+  [
+   33.239000000000004,
+   49.121449000000005
+  ],
+  [
+   50.322,
+   56.722
+  ]
+ ],
  "scenes": [
   {
    "id": "clip",
@@ -8,152 +30,174 @@
    "end": 5.0,
    "kind": "clip",
    "text": "",
-   "subs": []
+   "subs": [],
+   "cues": {}
   },
   {
    "id": "s1",
    "start": 5.0,
-   "end": 11.0,
+   "end": 10.562,
    "kind": "s1",
    "text": "Ein afghanischer Arzt in Deutschland – und eine besondere Erfolgsgeschichte.",
    "subs": [
     {
      "text": "Ein afghanischer Arzt in Deutschland –",
-     "start": 5.5,
-     "end": 7.98
+     "start": 5.45,
+     "end": 7.691
     },
     {
      "text": "und eine besondere Erfolgsgeschichte.",
-     "start": 7.98,
-     "end": 10.4
+     "start": 7.691,
+     "end": 9.769
     }
-   ]
+   ],
+   "audio": "voice/s1.mp3",
+   "voiceAt": 0.45,
+   "voiceDur": 4.362,
+   "cues": {}
   },
   {
    "id": "s2",
-   "start": 11.0,
-   "end": 19.0,
+   "start": 10.562,
+   "end": 16.726,
    "kind": "s2",
    "text": "Dr. Ahmad-Fawad Jebran ist Herzchirurg und Oberarzt an der Universitätsmedizin Göttingen.",
    "subs": [
     {
      "text": "Dr. Ahmad-Fawad Jebran ist Herzchirurg und",
-     "start": 11.5,
-     "end": 14.81
+     "start": 11.012,
+     "end": 13.392
     },
     {
      "text": "Oberarzt an der Universitätsmedizin Göttingen.",
-     "start": 14.81,
-     "end": 18.4
+     "start": 13.392,
+     "end": 15.935
     }
-   ]
+   ],
+   "audio": "voice/s2.mp3",
+   "voiceAt": 0.45,
+   "voiceDur": 4.963,
+   "cues": {}
   },
   {
    "id": "s3",
-   "start": 19.0,
-   "end": 32.0,
+   "start": 16.726,
+   "end": 32.789,
    "kind": "s3",
    "text": "Mit seinem Team arbeitet er an einem Herzpflaster: Herzmuskelgewebe, im Labor aus Stammzellen gezüchtet. Es soll Menschen mit schwerer Herzschwäche helfen. Die Ergebnisse erschienen 2025 in der Fachzeitschrift Nature.",
    "subs": [
     {
      "text": "Mit seinem Team arbeitet er an",
-     "start": 19.5,
-     "end": 21.19
+     "start": 17.176,
+     "end": 18.639
     },
     {
      "text": "einem Herzpflaster:",
-     "start": 21.19,
-     "end": 22.34
+     "start": 18.639,
+     "end": 20.044
     },
     {
      "text": "Herzmuskelgewebe, im Labor aus Stammzellen gezüchtet.",
-     "start": 22.34,
-     "end": 25.18
+     "start": 20.044,
+     "end": 23.422
     },
     {
-     "text": "Es soll Menschen mit schwerer Herzschwäche",
-     "start": 25.18,
-     "end": 27.47
-    },
-    {
-     "text": "helfen.",
-     "start": 27.47,
-     "end": 28.01
+     "text": "Es soll Menschen mit schwerer Herzschwäche helfen.",
+     "start": 23.863,
+     "end": 26.627
     },
     {
      "text": "Die Ergebnisse erschienen 2025 in der",
-     "start": 28.01,
-     "end": 30.06
+     "start": 27.068,
+     "end": 30.202
     },
     {
      "text": "Fachzeitschrift Nature.",
-     "start": 30.06,
-     "end": 31.4
+     "start": 30.202,
+     "end": 31.99
     }
-   ]
+   ],
+   "audio": "voice/s3.mp3",
+   "voiceAt": 0.45,
+   "voiceDur": 14.864,
+   "cues": {
+    "cells": 3.318
+   }
   },
   {
    "id": "s4",
-   "start": 32.0,
-   "end": 45.0,
+   "start": 32.789,
+   "end": 49.872,
    "kind": "s4",
    "text": "2025 erhielt er dafür gemeinsam mit seinen Kollegen den Wilhelm P. Winterstein-Preis der Deutschen Herzstiftung. 2026 folgte der Ernst-Derra-Preis der Deutschen Gesellschaft für Thorax-, Herz- und Gefäßchirurgie.",
    "subs": [
     {
      "text": "2025 erhielt er dafür gemeinsam mit",
-     "start": 32.5,
-     "end": 34.51
+     "start": 33.239,
+     "end": 36.618
     },
     {
      "text": "seinen Kollegen den Wilhelm P. Winterstein-Preis",
-     "start": 34.51,
-     "end": 37.19
+     "start": 36.618,
+     "end": 39.752
     },
     {
      "text": "der Deutschen Herzstiftung.",
-     "start": 37.19,
-     "end": 38.78
+     "start": 39.752,
+     "end": 41.018
     },
     {
      "text": "2026 folgte der Ernst-Derra-Preis der Deutschen",
-     "start": 38.78,
-     "end": 41.41
+     "start": 41.529,
+     "end": 45.081
     },
     {
      "text": "Gesellschaft für Thorax-,",
-     "start": 41.41,
-     "end": 42.91
+     "start": 45.081,
+     "end": 47.275
     },
     {
      "text": "Herz- und Gefäßchirurgie.",
-     "start": 42.91,
-     "end": 44.4
+     "start": 47.275,
+     "end": 49.075
     }
-   ]
+   ],
+   "audio": "voice/s4.mp3",
+   "voiceAt": 0.45,
+   "voiceDur": 15.882,
+   "cues": {
+    "second": 8.74
+   }
   },
   {
    "id": "s5",
-   "start": 45.0,
-   "end": 60.0,
+   "start": 49.872,
+   "end": 61.272,
    "kind": "s5",
    "text": "Eine Geschichte, die zeigt: Wissenschaft kennt keine Grenzen. Herzlichen Glückwunsch, Dr. Ahmad-Fawad Jebran!",
    "subs": [
     {
      "text": "Eine Geschichte, die zeigt:",
-     "start": 45.5,
-     "end": 49.12
+     "start": 50.322,
+     "end": 51.715
     },
     {
      "text": "Wissenschaft kennt keine Grenzen.",
-     "start": 49.12,
-     "end": 53.44
+     "start": 51.715,
+     "end": 53.468
     },
     {
      "text": "Herzlichen Glückwunsch, Dr. Ahmad-Fawad Jebran!",
-     "start": 53.44,
-     "end": 59.4
+     "start": 53.851,
+     "end": 56.684
     }
-   ]
+   ],
+   "audio": "voice/s5.mp3",
+   "voiceAt": 0.45,
+   "voiceDur": 6.4,
+   "cues": {
+    "congrats": 3.979
+   }
   }
  ]
 }

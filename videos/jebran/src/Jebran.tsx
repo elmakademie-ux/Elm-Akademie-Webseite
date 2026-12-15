@@ -160,11 +160,11 @@ const Scene = ({sc}: {sc: any}) => {
         <div style={{fontFamily: FONT, color: '#eef1f6', fontSize: 40, fontWeight: 500, lineHeight: 1.3, textShadow: '0 2px 10px rgba(0,0,0,0.7)'}}>
           Neue Möglichkeiten der regenerativen Herzmedizin</div>
       </Reveal>
-      <Sequence from={Math.round(5.5 * fps)} layout="none"><Reveal><Cells /></Reveal></Sequence>
+      <Sequence from={Math.round((sc.cues?.cells ?? 5.5) * fps)} layout="none"><Reveal><Cells /></Reveal></Sequence>
       <Credit text="Foto: HNA / Universitätsmedizin Göttingen" />
     </>);
   } else if (sc.kind === 's4') {
-    const second = Math.round(6.5 * fps);
+    const second = Math.round((sc.cues?.second ?? 6.5) * fps) - 6;
     body = (<>
       <KenBurns src="img/preis.jpg" dur={dur} from={1.0} to={1.08} contain />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 65%, rgba(0,0,0,0.6) 100%)'}} />
@@ -184,7 +184,7 @@ const Scene = ({sc}: {sc: any}) => {
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.85) 100%)'}} />
       <FlagAccent />
       <Headline top={1000} size={78} lines={['Wissenschaft kennt', 'keine Grenzen.']} />
-      <Sequence from={Math.round(5 * fps)} layout="none">
+      <Sequence from={Math.round((sc.cues?.congrats ?? 5) * fps)} layout="none">
         <Reveal style={{position: 'absolute', left: 70, right: 70, top: 1200}}>
           <div style={{fontFamily: SERIF, color: '#fff', fontSize: 54, fontStyle: 'italic', lineHeight: 1.25, textShadow: '0 2px 14px rgba(0,0,0,0.7)'}}>
             Herzlichen Glückwunsch,<br />Dr. Ahmad-Fawad Jebran!</div>
@@ -204,6 +204,7 @@ const Scene = ({sc}: {sc: any}) => {
       {body}
       <Grade />
       <Subtitles subs={sc.subs} offset={sc.start} />
+      {sc.audio && <Sequence from={Math.round(sc.voiceAt * fps)} layout="none"><Audio src={staticFile(sc.audio)} /></Sequence>}
     </AbsoluteFill>
   );
 };
@@ -222,7 +223,11 @@ const Award = ({year, name, by, dur}: any) => {
 export const Jebran = ({scale = 1}: {scale?: number}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const f = useCurrentFrame();
-  const music = interpolate(f, [0, 20, durationInFrames - 60, durationInFrames], [0, 0.55, 0.55, 0], clamp);
+  const t = f / fps;
+  // Musik unter der Stimme leiser (weich ein- und ausblenden)
+  const duck = Math.max(0, ...((timeline as any).voices || []).map(([a, b]: number[]) =>
+    interpolate(t, [a - 0.35, a, b, b + 0.6], [0, 1, 1, 0], clamp)));
+  const music = interpolate(f, [0, 20, durationInFrames - 60, durationInFrames], [0, 0.55, 0.55, 0], clamp) * (1 - 0.68 * duck);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{width: 1080, height: 1920, transform: `scale(${scale})`, transformOrigin: 'top left'}}>
