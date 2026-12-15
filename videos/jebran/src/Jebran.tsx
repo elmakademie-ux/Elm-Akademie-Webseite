@@ -190,7 +190,7 @@ const Scene = ({sc}: {sc: any}) => {
             Herzlichen Glückwunsch,<br />Dr. Ahmad-Fawad Jebran!</div>
         </Reveal>
       </Sequence>
-      <Sequence from={dur - Math.round(4 * fps)} layout="none">
+      <Sequence from={dur - Math.round(1.8 * fps)} layout="none">
         <Reveal style={{position: 'absolute', left: 0, right: 0, bottom: 150, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18}}>
           <Img src={staticFile('logo.png')} style={{height: 70, borderRadius: 8}} />
           <div style={{fontFamily: FONT, color: '#fff', fontSize: 36, fontWeight: 700}}>ELM Akademie</div>

@@ -35,10 +35,10 @@ SAY = {
 # ... und so im Untertitel gezeigt
 SHOW = {v: k for k, v in SAY.items()}
 
-LEAD = 0.45      # Pause vor der Stimme in jeder Szene
-TAIL = 0.75      # Pause nach der Stimme
-END_EXTRA = 3.8  # Abspann (Logo) nach dem letzten Satz
-CLIP_LEN = 5.0   # Handyvideo ohne Ton am Anfang
+LEAD = 0.05      # Pause vor der Stimme in jeder Szene
+TAIL = 0.12      # Pause nach der Stimme
+END_EXTRA = 2.0  # Abspann (Logo) nach dem letzten Satz
+CLIP_LEN = 2.0   # Handyvideo ohne Ton am Anfang
 
 # Einblendungen an gesprochene Wörter koppeln: Szene -> (Name, Wort im gesprochenen Text)
 CUES = {"s3": ("cells", "Herzmuskelgewebe"), "s4": ("second", "zweitausendsechsundzwanzig folgte"),
@@ -125,7 +125,7 @@ def main():
         al = res["alignment"]
         assert "".join(al["characters"]) == spoken, sc["id"]
         st, en = al["character_start_times_seconds"], al["character_end_times_seconds"]
-        d = duration(mp3)
+        d = en[-1]  # Ende des letzten gesprochenen Zeichens (Stille am Dateiende weg)
         length = LEAD + d + TAIL + (END_EXTRA if sc is SCENES[-1] or sc["id"] == SCENES[-1]["id"] else 0)
         sc.update(start=round(t, 3), end=round(t + length, 3), subs=subtitles(spoken, st, en, t + LEAD),
                   audio=f"voice/{sc['id']}.mp3", voiceAt=LEAD, voiceDur=round(d, 3), cues={})
