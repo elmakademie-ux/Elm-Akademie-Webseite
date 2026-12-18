@@ -1,0 +1,317 @@
+{
+ "segments": [
+  {
+   "id": "titel",
+   "kind": "speech",
+   "look": "titel",
+   "title": "",
+   "audio": "voice/titel.mp3",
+   "voiceAt": 0.1,
+   "duration": 3.929,
+   "subs": [],
+   "cards": [],
+   "start": 0.0
+  },
+  {
+   "id": "clip",
+   "kind": "clip",
+   "duration": 15.0,
+   "subs": [],
+   "cards": [],
+   "start": 3.929
+  },
+  {
+   "id": "s1",
+   "kind": "speech",
+   "look": "leer",
+   "title": "Fällt euch etwas auf?",
+   "audio": "voice/s1.mp3",
+   "voiceAt": 0.1,
+   "duration": 18.283,
+   "subs": [
+    {
+     "text": "Ein verurteilter Sexualstraftäter soll einen 10-jährigen",
+     "start": 0.1,
+     "end": 3.525
+    },
+    {
+     "text": "Jungen missbraucht haben.",
+     "start": 3.525,
+     "end": 5.232
+    },
+    {
+     "text": "Ein furchtbarer Verdacht.",
+     "start": 5.232,
+     "end": 6.602
+    },
+    {
+     "text": "Unsere Gedanken sind bei dem Kind",
+     "start": 7.043,
+     "end": 8.703
+    },
+    {
+     "text": "und seiner Familie.",
+     "start": 8.703,
+     "end": 9.829
+    },
+    {
+     "text": "Aber fällt euch etwas auf?",
+     "start": 10.433,
+     "end": 11.977
+    },
+    {
+     "text": "Kein Name.",
+     "start": 12.302,
+     "end": 13.417
+    },
+    {
+     "text": "Kein Foto.",
+     "start": 13.417,
+     "end": 14.403
+    },
+    {
+     "text": "Nur:",
+     "start": 14.787,
+     "end": 15.309
+    },
+    {
+     "text": "ein 55-jähriger Deutscher.",
+     "start": 15.692,
+     "end": 17.933
+    }
+   ],
+   "cards": [
+    {
+     "start": 12.302,
+     "end": 18.283,
+     "big": "Kein Name · Kein Foto",
+     "label": "nur: „55-jähriger Deutscher“",
+     "source": ""
+    }
+   ],
+   "start": 18.929
+  },
+  {
+   "id": "s2",
+   "kind": "speech",
+   "look": "kodex",
+   "title": "Persönlichkeitsschutz",
+   "audio": "voice/s2.mp3",
+   "voiceAt": 0.1,
+   "duration": 12.431,
+   "subs": [
+    {
+     "text": "Und das ist richtig so.",
+     "start": 0.1,
+     "end": 1.284
+    },
+    {
+     "text": "Der Pressekodex schützt die Persönlichkeitsrechte,",
+     "start": 1.981,
+     "end": 4.396
+    },
+    {
+     "text": "auch von Tatverdächtigen.",
+     "start": 4.396,
+     "end": 5.754
+    },
+    {
+     "text": "Bis zu einem Urteil gilt die Unschuldsvermutung.",
+     "start": 6.265,
+     "end": 9.121
+    },
+    {
+     "text": "Aber dann muss dieser Schutz für",
+     "start": 9.818,
+     "end": 11.118
+    },
+    {
+     "text": "alle gelten.",
+     "start": 11.118,
+     "end": 12.081
+    }
+   ],
+   "cards": [
+    {
+     "start": 0.1,
+     "end": 10.121,
+     "big": "Pressekodex · Ziffer 8",
+     "label": "Schutz der Persönlichkeit – auch bei Tatverdächtigen",
+     "source": "Quelle: Deutscher Presserat, Pressekodex, Ziffer 8 / Richtlinie 8.1"
+    }
+   ],
+   "start": 37.212
+  },
+  {
+   "id": "s3",
+   "kind": "speech",
+   "look": "leer",
+   "title": "Gleiche Regeln für alle?",
+   "audio": "voice/s3.mp3",
+   "voiceAt": 0.1,
+   "duration": 13.871,
+   "subs": [
+    {
+     "text": "Ist der Verdächtige Afghane,",
+     "start": 0.1,
+     "end": 2.19
+    },
+    {
+     "text": "Syrer oder Iraker,",
+     "start": 2.19,
+     "end": 4.059
+    },
+    {
+     "text": "sehen wir oft etwas anderes.",
+     "start": 4.059,
+     "end": 5.673
+    },
+    {
+     "text": "Die Herkunft steht in der Überschrift.",
+     "start": 6.184,
+     "end": 8.308
+    },
+    {
+     "text": "In sozialen Medien kursieren Name und",
+     "start": 8.819,
+     "end": 10.828
+    },
+    {
+     "text": "Foto, oft schon bei kleineren Delikten.",
+     "start": 10.828,
+     "end": 13.521
+    }
+   ],
+   "cards": [],
+   "start": 49.643
+  },
+  {
+   "id": "s4",
+   "kind": "speech",
+   "look": "zahlen",
+   "title": "Was Studien zeigen",
+   "audio": "voice/s4.mp3",
+   "voiceAt": 0.1,
+   "duration": 22.044,
+   "subs": [
+    {
+     "text": "Eine Auswertung des Medienwissenschaftlers Thomas Hestermann zeigt:",
+     "start": 0.1,
+     "end": 4.222
+    },
+    {
+     "text": "Wenn Fernsehberichte über Gewalttaten die Herkunft",
+     "start": 4.222,
+     "end": 7.252
+    },
+    {
+     "text": "nennen, geht es in rund 95",
+     "start": 7.252,
+     "end": 9.678
+    },
+    {
+     "text": "Prozent der Fälle um Ausländer.",
+     "start": 9.678,
+     "end": 11.524
+    },
+    {
+     "text": "Laut Polizeilicher Kriminalstatistik 2024 waren bei",
+     "start": 12.128,
+     "end": 16.586
+    },
+    {
+     "text": "Gewaltkriminalität aber nur rund 34 Prozent",
+     "start": 16.586,
+     "end": 19.57
+    },
+    {
+     "text": "der Tatverdächtigen keine Deutschen.",
+     "start": 19.57,
+     "end": 21.694
+    }
+   ],
+   "cards": [
+    {
+     "start": 0.1,
+     "end": 12.524,
+     "big": "≈ 95 %",
+     "label": "der TV-Berichte über Gewalttaten, die eine Herkunft nennen, betreffen nichtdeutsche Tatverdächtige",
+     "source": "Quelle: Thomas Hestermann, Auswertung von TV- und Zeitungsberichten (Jan.–Apr. 2025), via Mediendienst Integration / epd"
+    },
+    {
+     "start": 12.128,
+     "end": 22.044000000000004,
+     "big": "34,4 %",
+     "label": "nichtdeutsche Tatverdächtige bei Gewaltkriminalität (2024)",
+     "source": "Quelle: BKA, Polizeiliche Kriminalstatistik 2024 (Gewaltkriminalität), via epd"
+    }
+   ],
+   "start": 63.514
+  },
+  {
+   "id": "s5",
+   "kind": "speech",
+   "look": "leer",
+   "title": "Gleiche Maßstäbe",
+   "audio": "voice/s5.mp3",
+   "voiceAt": 0.1,
+   "duration": 14.568,
+   "subs": [
+    {
+     "text": "So entsteht ein verzerrtes Bild:",
+     "start": 0.1,
+     "end": 1.818
+    },
+    {
+     "text": "Ausländer wirken gefährlicher,",
+     "start": 1.818,
+     "end": 3.467
+    },
+    {
+     "text": "deutsche Täter werden unsichtbar.",
+     "start": 3.467,
+     "end": 5.22
+    },
+    {
+     "text": "Wir fordern keinen Pranger für irgendwen.",
+     "start": 5.545,
+     "end": 7.623
+    },
+    {
+     "text": "Wir fordern gleiche Maßstäbe,",
+     "start": 7.623,
+     "end": 9.249
+    },
+    {
+     "text": "egal welche Herkunft.",
+     "start": 9.249,
+     "end": 10.572
+    },
+    {
+     "text": "Die Doppelmoral der Medien muss beseitigt werden.",
+     "start": 11.083,
+     "end": 14.218
+    }
+   ],
+   "cards": [
+    {
+     "start": 11.083,
+     "end": 14.568,
+     "big": "Gleiche Maßstäbe für alle.",
+     "label": "",
+     "source": ""
+    }
+   ],
+   "start": 85.558
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "duration": 3.0,
+   "subs": [],
+   "cards": [],
+   "start": 100.126
+  }
+ ],
+ "total": 103.126
+}
