@@ -33,7 +33,7 @@ const Subtitles = ({subs}: {subs: any[]}) => {
   const cur = subs.find((s) => t >= s.start && t < s.end);
   if (!cur) return null;
   return (
-    <div style={{position: 'absolute', bottom: 330, width: '100%', display: 'flex', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', bottom: 640, width: '100%', display: 'flex', justifyContent: 'center'}}>
       <div style={{background: 'rgba(8,10,14,0.78)', color: '#fff', fontFamily: FONT, fontSize: 52, fontWeight: 700,
         padding: '14px 28px', borderRadius: 14, maxWidth: 960, textAlign: 'center', lineHeight: 1.25}}>{cur.text}</div>
     </div>
@@ -56,7 +56,7 @@ const Card = ({c}: {c: any}) => {
   const {fps} = useVideoConfig();
   const dur = Math.round((c.end - c.start) * fps);
   return (
-    <div style={{position: 'absolute', left: 70, right: 70, top: 640, opacity: fadeIO(f, dur, 8), fontFamily: FONT}}>
+    <div style={{position: 'absolute', left: 70, right: 70, top: 500, opacity: fadeIO(f, dur, 8), fontFamily: FONT}}>
       <Reveal>
         <div style={{background: 'rgba(12,14,20,0.82)', border: '1px solid rgba(255,255,255,0.14)', borderLeft: `10px solid ${c.quote ? RED : c.proverb ? '#5fbf7f' : GOLD}`,
           borderRadius: 22, padding: '40px 44px'}}>

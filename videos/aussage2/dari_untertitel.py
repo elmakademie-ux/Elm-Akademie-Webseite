@@ -16,7 +16,7 @@ import dari  # noqa: E402
 
 SRC = ROOT / "zu_spaet_omid.mp4"
 DST = ROOT / "zu_spaet_omid_dari.mp4"
-BOTTOM = 1810
+TOP = 1300  # Oberkante; deutsche Untertitel enden bei 1280 (sichere Zone über der App-Leiste)
 
 FA = [
     "«می‌خواهم صریحاً از همهٔ مردم افغانستان معذرت بخواهم …",
@@ -75,7 +75,7 @@ def main():
         p = tmp / f"s{i}.png"
         h = dari.sub_image(text, p)
         inputs += ["-i", str(p)]
-        chain.append(f"[{last}][{i + 1}:v]overlay=0:{min(max(BOTTOM, 1605 + h), 1895) - h}:enable='between(t,{a:.2f},{b:.2f})'[v{i}]")
+        chain.append(f"[{last}][{i + 1}:v]overlay=0:{TOP}:enable='between(t,{a:.2f},{b:.2f})'[v{i}]")
         last = f"v{i}"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(SRC)] + inputs +
                    ["-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "0:a",
