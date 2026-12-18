@@ -38,7 +38,8 @@ SCENES = [
     ("s1", dict(title="Zu spät, Omid.", lines=[
         "Omid Mouazzen entschuldigt sich. Bei allen Menschen aus Afghanistan und Syrien.",
         ("In Afghanistan sagen wir: Nach dem Pupsen still sitzen zu bleiben, ist Dummheit.",
-         dict(card=dict(big="„Nach dem Pupsen still sitzen – das ist Dummheit.“", label="Sprichwort aus Afghanistan (Dari), sinngemäß", source="", proverb=True))),
+         dict(card=dict(big="„Nach dem Pupsen still sitzen – das ist Dummheit.“", label="Deutsche Übersetzung sinngemäß", source="", proverb=True,
+                        fa="بعد از گوز زدن چهار زانو نشستن فایده ندارد."))),
         "Der Schaden ist längst passiert.",
     ])),
     ("s2", dict(title="Was er vorher gesagt hat", lines=[

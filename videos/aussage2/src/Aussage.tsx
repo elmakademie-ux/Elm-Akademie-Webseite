@@ -1,9 +1,15 @@
+import {continueRender, delayRender} from 'remotion';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import timeline from '../public/timeline.json';
 
 const FONT = '"Inter", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif';
 const RED = '#e5484d';
 const GOLD = '#e3c27a';
+const fontHandle = delayRender('Vazirmatn');
+new FontFace('Vazirmatn', `url(${staticFile('fonts/Vazirmatn-Bold.ttf')})`).load()
+  .then((f) => { (document as any).fonts.add(f); continueRender(fontHandle); })
+  .catch(() => continueRender(fontHandle));
+
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const fadeIO = (f: number, dur: number, n = 10) => interpolate(f, [0, n, dur - n, dur], [0, 1, 1, 0], clamp);
@@ -64,6 +70,7 @@ const Card = ({c}: {c: any}) => {
           {c.proverb && <div style={{color: '#5fbf7f', fontSize: 30, fontWeight: 800, letterSpacing: 3, marginBottom: 14}}>SPRICHWORT AUS AFGHANISTAN</div>}
           <div style={{color: c.quote ? '#fff' : GOLD, fontSize: c.big.length > 40 ? 58 : c.big.length > 14 ? 70 : 120, fontWeight: c.quote ? 700 : 900,
             fontStyle: c.quote || c.proverb ? 'italic' : 'normal', lineHeight: 1.15}}>{c.big}</div>
+          {c.fa && <div style={{fontFamily: 'Vazirmatn', direction: 'rtl', color: '#ffe08a', fontSize: 44, lineHeight: 1.5, marginTop: 18}}>{c.fa}</div>}
           {c.label && <div style={{color: '#fff', fontSize: 42, fontWeight: 600, lineHeight: 1.25, marginTop: 18}}>{c.label}</div>}
           {c.source && <div style={{color: 'rgba(255,255,255,0.7)', fontSize: 24, lineHeight: 1.3, marginTop: 22}}>{c.source}</div>}
         </div>
