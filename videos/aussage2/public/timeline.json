@@ -1,0 +1,372 @@
+{
+ "segments": [
+  {
+   "id": "c1",
+   "kind": "clip",
+   "clipFrom": 43.0,
+   "duration": 6.03,
+   "source": "Originalausschnitt · Video von Omid Mouazzen (Social Media)",
+   "subs": [
+    {
+     "start": 0.0,
+     "end": 3.8,
+     "text": "„Ich möchte mich explizit bei allen Menschen aus Afghanistan entschuldigen …"
+    },
+    {
+     "start": 3.8,
+     "end": 6.03,
+     "text": "… und allen Menschen aus Syrien entschuldigen.“"
+    }
+   ],
+   "cards": [],
+   "start": 0.0
+  },
+  {
+   "id": "s1",
+   "kind": "speech",
+   "look": "",
+   "title": "Zu spät, Omid.",
+   "audio": "voice/s1.mp3",
+   "voiceAt": 0.1,
+   "duration": 13.267,
+   "subs": [
+    {
+     "text": "Omid Mouazzen entschuldigt sich.",
+     "start": 0.1,
+     "end": 1.958
+    },
+    {
+     "text": "Bei allen Menschen aus Afghanistan und Syrien.",
+     "start": 1.958,
+     "end": 4.93
+    },
+    {
+     "text": "In Afghanistan sagen wir:",
+     "start": 5.371,
+     "end": 7.217
+    },
+    {
+     "text": "Nach dem Pupsen still sitzen zu",
+     "start": 7.217,
+     "end": 9.086
+    },
+    {
+     "text": "bleiben, ist Dummheit.",
+     "start": 9.086,
+     "end": 10.514
+    },
+    {
+     "text": "Der Schaden ist längst passiert.",
+     "start": 11.211,
+     "end": 12.917
+    }
+   ],
+   "cards": [
+    {
+     "start": 5.371,
+     "end": 11.514,
+     "big": "„Nach dem Pupsen still sitzen – das ist Dummheit.“",
+     "label": "Sprichwort aus Afghanistan (Dari), sinngemäß",
+     "source": "",
+     "proverb": true
+    }
+   ],
+   "start": 6.03
+  },
+  {
+   "id": "s2",
+   "kind": "speech",
+   "look": "",
+   "title": "Was er vorher gesagt hat",
+   "audio": "voice/s2.mp3",
+   "voiceAt": 0.1,
+   "duration": 14.614,
+   "subs": [
+    {
+     "text": "Denn vorher sagte er vor einem",
+     "start": 0.1,
+     "end": 1.574
+    },
+    {
+     "text": "riesigen Publikum:",
+     "start": 1.574,
+     "end": 2.875
+    },
+    {
+     "text": "Mädchen von sechs Syrern vergewaltigt,",
+     "start": 3.2,
+     "end": 5.684
+    },
+    {
+     "text": "Junge von einem Afghanen abgestochen.",
+     "start": 5.684,
+     "end": 7.937
+    },
+    {
+     "text": "Und:",
+     "start": 8.448,
+     "end": 8.958
+    },
+    {
+     "text": "Aber du weißt genau,",
+     "start": 9.4,
+     "end": 10.444
+    },
+    {
+     "text": "wen ich meine.",
+     "start": 10.444,
+     "end": 11.257
+    },
+    {
+     "text": "Jeder Zuschauer weiß,",
+     "start": 11.698,
+     "end": 13.126
+    },
+    {
+     "text": "wen wir meinen.",
+     "start": 13.126,
+     "end": 14.264
+    }
+   ],
+   "cards": [
+    {
+     "start": 3.2,
+     "end": 8.937,
+     "big": "„Mädchen von sechs Syrern vergewaltigt, Junge von dem Afghan abgestochen.“",
+     "label": "Omid Mouazzen",
+     "source": "Omid Mouazzen bei {ungeskriptet} by Ben · youtu.be/d5gOStU_gQ8 · [31:57]",
+     "quote": true
+    },
+    {
+     "start": 8.448,
+     "end": 14.613999999999999,
+     "big": "„Aber du weißt genau, wen ich meine. Jeder Zuschauer weiß, wen wir meinen.“",
+     "label": "Omid Mouazzen",
+     "source": "Omid Mouazzen bei {ungeskriptet} by Ben · youtu.be/d5gOStU_gQ8 · [40:03]",
+     "quote": true
+    }
+   ],
+   "start": 19.297
+  },
+  {
+   "id": "c2",
+   "kind": "clip",
+   "clipFrom": 30.6,
+   "duration": 12.35,
+   "source": "Originalausschnitt · Video von Omid Mouazzen (Social Media)",
+   "subs": [
+    {
+     "start": 0.0,
+     "end": 4.5,
+     "text": "„Ich bin Vater, ich habe drei Töchter, und wenn ich dann gewisse Berichte lese,"
+    },
+    {
+     "start": 4.5,
+     "end": 5.9,
+     "text": "dann triggert mich das extrem."
+    },
+    {
+     "start": 5.9,
+     "end": 9.0,
+     "text": "Dann löst das in mir wirklich eine ganz große Sorge aus …"
+    },
+    {
+     "start": 9.0,
+     "end": 12.35,
+     "text": "[…] Menschen entschuldigen, die sich hierdurch angesprochen fühlen.“"
+    }
+   ],
+   "cards": [],
+   "start": 33.911
+  },
+  {
+   "id": "s3",
+   "kind": "speech",
+   "look": "",
+   "title": "Auch unsere Väter haben Töchter",
+   "audio": "voice/s3.mp3",
+   "voiceAt": 0.1,
+   "duration": 14.753,
+   "subs": [
+    {
+     "text": "Deine Sorge als Vater verstehen wir.",
+     "start": 0.1,
+     "end": 2.538
+    },
+    {
+     "text": "Aber afghanische und syrische Väter haben",
+     "start": 3.142,
+     "end": 5.638
+    },
+    {
+     "text": "auch Töchter.",
+     "start": 5.638,
+     "end": 6.648
+    },
+    {
+     "text": "Und wer sich bei denen entschuldigt,",
+     "start": 6.973,
+     "end": 8.68
+    },
+    {
+     "text": "die sich angesprochen fühlen,",
+     "start": 8.68,
+     "end": 10.584
+    },
+    {
+     "text": "schiebt die Verantwortung auf die Verletzten.",
+     "start": 10.584,
+     "end": 12.975
+    },
+    {
+     "text": "Du hast sie ja gemeint.",
+     "start": 12.975,
+     "end": 14.403
+    }
+   ],
+   "cards": [
+    {
+     "start": 6.973,
+     "end": 14.753,
+     "big": "Nicht „angesprochen fühlen“.",
+     "label": "Gemeint waren sie.",
+     "source": ""
+    }
+   ],
+   "start": 46.261
+  },
+  {
+   "id": "c3",
+   "kind": "clip",
+   "clipFrom": 22.1,
+   "duration": 8.1,
+   "source": "Originalausschnitt · Video von Omid Mouazzen (Social Media)",
+   "subs": [
+    {
+     "start": 0.0,
+     "end": 4.9,
+     "text": "„Ich hätte mehr über Straftäter sprechen müssen,"
+    },
+    {
+     "start": 4.9,
+     "end": 8.1,
+     "text": "jeglicher Herkunft, und weniger über Nationalitäten.“"
+    }
+   ],
+   "cards": [],
+   "start": 61.014
+  },
+  {
+   "id": "s4",
+   "kind": "speech",
+   "look": "",
+   "title": "Worte verletzen",
+   "audio": "voice/s4.mp3",
+   "voiceAt": 0.1,
+   "duration": 10.527,
+   "subs": [
+    {
+     "text": "Genau das haben wir gefordert.",
+     "start": 0.1,
+     "end": 2.085
+    },
+    {
+     "text": "Doch ein kurzes Video heilt nicht,",
+     "start": 2.085,
+     "end": 4.105
+    },
+    {
+     "text": "was vor so vielen Menschen gesagt wurde.",
+     "start": 4.105,
+     "end": 6.021
+    },
+    {
+     "text": "Bei uns heißt es:",
+     "start": 6.404,
+     "end": 7.612
+    },
+    {
+     "text": "Die Wunde, die durch ein Wort",
+     "start": 7.612,
+     "end": 8.866
+    },
+    {
+     "text": "entsteht, heilt nicht.",
+     "start": 8.866,
+     "end": 10.177
+    }
+   ],
+   "cards": [
+    {
+     "start": 6.404,
+     "end": 10.527,
+     "big": "„Die Wunde, die durch ein Wort entsteht, heilt nicht.“",
+     "label": "Sprichwort aus Afghanistan (Dari), sinngemäß",
+     "source": "",
+     "proverb": true
+    }
+   ],
+   "start": 69.114
+  },
+  {
+   "id": "s5",
+   "kind": "speech",
+   "look": "",
+   "title": "Zeig, dass du es ernst meinst",
+   "audio": "voice/s5.mp3",
+   "voiceAt": 0.1,
+   "duration": 10.945,
+   "subs": [
+    {
+     "text": "Wenn deine Entschuldigung ernst gemeint ist,",
+     "start": 0.1,
+     "end": 2.039
+    },
+    {
+     "text": "dann zeig es.",
+     "start": 2.039,
+     "end": 3.107
+    },
+    {
+     "text": "Korrigiere deine Aussagen dort,",
+     "start": 3.49,
+     "end": 5.266
+    },
+    {
+     "text": "wo du sie gemacht hast.",
+     "start": 5.266,
+     "end": 6.567
+    },
+    {
+     "text": "Und sprich in Zukunft über Täter,",
+     "start": 7.078,
+     "end": 9.075
+    },
+    {
+     "text": "nicht über ganze Völker.",
+     "start": 9.075,
+     "end": 10.595
+    }
+   ],
+   "cards": [
+    {
+     "start": 3.49,
+     "end": 7.567,
+     "big": "Gleiche Bühne. Gleiche Reichweite.",
+     "label": "Eine Korrektur gehört dorthin, wo die Aussage gemacht wurde.",
+     "source": ""
+    }
+   ],
+   "start": 79.641
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "duration": 3.2,
+   "subs": [],
+   "cards": [],
+   "start": 90.586
+  }
+ ],
+ "total": 93.786
+}
