@@ -302,9 +302,10 @@
      "start": 6.404,
      "end": 10.527,
      "big": "„Die Wunde, die durch ein Wort entsteht, heilt nicht.“",
-     "label": "Sprichwort aus Afghanistan (Dari), sinngemäß",
+     "label": "Deutsche Übersetzung sinngemäß",
      "source": "",
-     "proverb": true
+     "proverb": true,
+     "fa": "زخم شمشیر خوب می‌شود ولی زخم زبان نه."
     }
    ],
    "start": 69.114

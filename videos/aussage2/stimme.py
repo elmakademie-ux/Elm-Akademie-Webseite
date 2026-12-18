@@ -59,7 +59,8 @@ SCENES = [
     ("s4", dict(title="Worte verletzen", lines=[
         "Genau das haben wir gefordert. Doch ein kurzes Video heilt nicht, was vor so vielen Menschen gesagt wurde.",
         ("Bei uns heißt es: Die Wunde, die durch ein Wort entsteht, heilt nicht.",
-         dict(card=dict(big="„Die Wunde, die durch ein Wort entsteht, heilt nicht.“", label="Sprichwort aus Afghanistan (Dari), sinngemäß", source="", proverb=True))),
+         dict(card=dict(big="„Die Wunde, die durch ein Wort entsteht, heilt nicht.“", label="Deutsche Übersetzung sinngemäß", source="", proverb=True,
+                        fa="زخم شمشیر خوب می‌شود ولی زخم زبان نه."))),
     ])),
     ("s5", dict(title="Zeig, dass du es ernst meinst", lines=[
         "Wenn deine Entschuldigung ernst gemeint ist, dann zeig es.",
