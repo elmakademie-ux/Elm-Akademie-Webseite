@@ -11,5 +11,8 @@ export const RemotionRoot = () => (
     <Composition id="SeilShort" component={SeilShort} fps={30} width={1080} height={1920} durationInFrames={D} />
     <Composition id="SeilShort60" component={SeilShort} fps={30} width={1080} height={1920} durationInFrames={Math.ceil(timeline60.total * 30)}
       defaultProps={{tl: timeline60, musik: 'musik60.wav', sfx: 'sfx60.wav'}} />
+    <Composition id="SeilShortDari" component={SeilShort} fps={30} width={1080} height={1920} durationInFrames={D} defaultProps={{dari: true}} />
+    <Composition id="SeilShort60Dari" component={SeilShort} fps={30} width={1080} height={1920} durationInFrames={Math.ceil(timeline60.total * 30)}
+      defaultProps={{tl: timeline60, musik: 'musik60.wav', sfx: 'sfx60.wav', dari: true}} />
   </>
 );

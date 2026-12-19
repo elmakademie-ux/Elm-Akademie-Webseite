@@ -1,7 +1,8 @@
 // Hochformat-Version (1080×1920) für YouTube Shorts / TikTok / Reels.
 // Gleiche Stimme, Musik und Szenenlogik wie das 16:9-Video, aber eigenes Layout:
 // Figur oben, Infotafeln in der Mitte, Untertitel oberhalb der Shorts-Bedienleiste.
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import DARI from '../public/dari.json';
 import React from 'react';
 import timelineFull from '../public/timeline.json';
 import {Appear, C, FONT, Glow, Kicker, Panel, clamp, ease, keys} from './ui';
@@ -92,7 +93,7 @@ const Herz = ({t, seg}: P) => {
       </svg>
       <Glow x={hx} y={hy} r={200 + 60 * beat} o={0.5 * show} />
       <Shade from={0.52} />
-      <Box top={1000}>
+      <Box top={940}>
         <Appear at={1.2} t={t}><Kicker>Herz &amp; Kreislauf</Kicker></Appear>
         <Appear at={1.6} t={t}>
           <Panel style={{marginTop: 16, padding: '22px 30px'}}>
@@ -145,7 +146,7 @@ const Muskeln = ({t, seg}: P) => {
         return <Glow key={m.key} x={x} y={y} r={150 * zoom} o={o} />;
       })}
       <Shade from={0.54} />
-      <Box top={1010}>
+      <Box top={960}>
         <Appear at={0.6} t={t}><Kicker color={C.red}>Aktive Muskeln</Kicker></Appear>
         <Panel style={{marginTop: 16, padding: '14px 30px'}}>
           {MUSCLES.map((m, i) => (
@@ -197,7 +198,7 @@ const Koordination = ({t, seg}: P) => {
           </Panel>
         </Appear>
       </Box>
-      <Box top={1030}>
+      <Box top={980}>
         <Appear at={0.6} t={t}><Kicker color={C.blue}>Zeitlupe · Füße</Kicker></Appear>
         <Panel style={{marginTop: 16, padding: '14px 30px'}}>
           {items.map(([k, n], i) => (
@@ -378,15 +379,17 @@ const SCENES_V: Record<string, React.FC<P>> = {
 };
 
 // Untertitel höher als üblich (über Titel/Kanalname der Shorts-Oberfläche)
-const SubsV = ({lines, t}: {lines: any[]; t: number}) => {
-  const cur = lines.find((l) => t >= l.s - 0.05 && t < l.e + 0.25);
-  if (!cur) return null;
+// Mit dari: deutsche Zeile + Dari-Übersetzung darunter (etwas höher angesetzt, kleinere Schrift)
+const SubsV = ({lines, t, fa}: {lines: any[]; t: number; fa?: string[]}) => {
+  const ci = lines.findIndex((l) => t >= l.s - 0.05 && t < l.e + 0.25);
+  if (ci < 0) return null;
+  const cur = lines[ci];
   const a = interpolate(t, [cur.s - 0.05, cur.s + 0.15], [0, 1], clamp);
   const words = cur.text.split(' ');
   return (
-    <div style={{position: 'absolute', left: 50, right: 50, top: 1450, display: 'flex', justifyContent: 'center', opacity: a}}>
-      <div style={{background: 'rgba(4,8,22,0.78)', borderRadius: 18, padding: '14px 26px', textAlign: 'center',
-        fontFamily: FONT, fontSize: 50, fontWeight: 800, lineHeight: 1.22, color: C.white}}>
+    <div style={{position: 'absolute', left: 50, right: 50, top: fa ? 1395 : 1450, display: 'flex', justifyContent: 'center', opacity: a}}>
+      <div style={{background: 'rgba(4,8,22,0.8)', borderRadius: 18, padding: fa ? '12px 24px 10px' : '14px 26px', textAlign: 'center',
+        fontFamily: FONT, fontSize: fa ? 44 : 50, fontWeight: 800, lineHeight: 1.22, color: C.white}}>
         {cur.words.map((w: any, i: number) => {
           const on = t >= w.s && t < w.e + 0.08;
           return (
@@ -394,13 +397,16 @@ const SubsV = ({lines, t}: {lines: any[]; t: number}) => {
               textShadow: on ? '0 0 18px rgba(242,193,78,0.55)' : 'none', margin: '0 6px'}}>{words[i] ?? w.w}</span>
           );
         })}
+        {fa && fa[ci] && (
+          <div style={{fontFamily: 'Vazirmatn', direction: 'rtl', fontSize: 42, fontWeight: 700, lineHeight: 1.45, color: '#9fdcff', marginTop: 6}}>{fa[ci]}</div>
+        )}
       </div>
     </div>
   );
 };
 
 const XF = 12;
-const SceneWrapV = ({seg}: {seg: any}) => {
+const SceneWrapV = ({seg, dari}: {seg: any; dari?: boolean}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const dur = Math.round(seg.duration * fps);
@@ -409,13 +415,20 @@ const SceneWrapV = ({seg}: {seg: any}) => {
   return (
     <AbsoluteFill style={{opacity: o}}>
       <S t={f / fps} seg={seg} />
-      <SubsV lines={seg.lines} t={f / fps} />
+      <SubsV lines={seg.lines} t={f / fps} fa={dari ? (DARI as any)[seg.id] : undefined} />
     </AbsoluteFill>
   );
 };
 
-export const SeilShort = ({tl = timelineFull, musik = 'musik.wav', sfx = 'sfx.wav'}: {tl?: any; musik?: string; sfx?: string}) => {
+export const SeilShort = ({tl = timelineFull, musik = 'musik.wav', sfx = 'sfx.wav', dari = false}: {tl?: any; musik?: string; sfx?: string; dari?: boolean}) => {
   const timeline = tl;
+  const [font] = React.useState(() => (dari ? delayRender('Vazirmatn') : null));
+  React.useEffect(() => {
+    if (font === null) return;
+    new FontFace('Vazirmatn', `url(${staticFile('fonts/Vazirmatn-Bold.ttf')})`).load()
+      .then((ff) => { (document as any).fonts.add(ff); continueRender(font); })
+      .catch(() => continueRender(font));
+  }, [font]);
   const {fps, durationInFrames} = useVideoConfig();
   const f = useCurrentFrame();
   const T = f / fps;
@@ -426,7 +439,7 @@ export const SeilShort = ({tl = timelineFull, musik = 'musik.wav', sfx = 'sfx.wa
     <AbsoluteFill style={{background: C.bg}}>
       {timeline.segments.map((s: any) => (
         <Sequence key={s.id} from={Math.round(s.start * fps)} durationInFrames={Math.round(s.duration * fps) + XF}>
-          <SceneWrapV seg={s} />
+          <SceneWrapV seg={s} dari={dari} />
         </Sequence>
       ))}
       <Img src={staticFile('logo.png')} style={{position: 'absolute', top: 120, right: 50, height: 72, borderRadius: 8, opacity: 0.9}} />
