@@ -1,0 +1,418 @@
+{
+ "segments": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "duration": 8.298,
+   "audio": "voice/intro.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Was passiert mit deinem Körper,",
+     "start": 0.1,
+     "end": 1.656
+    },
+    {
+     "text": "wenn du 30 Tage lang",
+     "start": 1.656,
+     "end": 2.898
+    },
+    {
+     "text": "jeden Tag 5 Minuten Seil springst?",
+     "start": 2.898,
+     "end": 4.907
+    },
+    {
+     "text": "Das verändert sich,",
+     "start": 5.51,
+     "end": 6.729
+    },
+    {
+     "text": "Woche für Woche.",
+     "start": 6.729,
+     "end": 7.948
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "id": "w1",
+   "start": 8.298,
+   "duration": 21.115,
+   "audio": "voice/w1.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Woche eins.",
+     "start": 0.1,
+     "end": 0.994
+    },
+    {
+     "text": "Bei jeder Landung wirkt ein",
+     "start": 1.598,
+     "end": 2.852
+    },
+    {
+     "text": "Mehrfaches deines Körpergewichts auf Füße",
+     "start": 2.852,
+     "end": 4.802
+    },
+    {
+     "text": "und Beine.",
+     "start": 4.802,
+     "end": 5.533
+    },
+    {
+     "text": "Spezielle Zellen im Knochen spüren",
+     "start": 5.975,
+     "end": 7.716
+    },
+    {
+     "text": "diese Belastung und melden:",
+     "start": 7.716,
+     "end": 9.446
+    },
+    {
+     "text": "Hier wird mehr Stabilität gebraucht.",
+     "start": 9.887,
+     "end": 11.965
+    },
+    {
+     "text": "Deine Waden fangen jeden Sprung",
+     "start": 12.349,
+     "end": 13.835
+    },
+    {
+     "text": "ab,",
+     "start": 13.835,
+     "end": 13.997
+    },
+    {
+     "text": "leichter Muskelkater ist normal.",
+     "start": 13.997,
+     "end": 16.04
+    },
+    {
+     "text": "Und dein Gehirn lernt den Rhythmus:",
+     "start": 16.04,
+     "end": 18.014
+    },
+    {
+     "text": "Am Ende der Woche stolperst",
+     "start": 18.014,
+     "end": 19.291
+    },
+    {
+     "text": "du kaum noch über das Seil.",
+     "start": 19.291,
+     "end": 20.765
+    }
+   ],
+   "cues": {
+    "last": 2.852,
+    "cells": 5.975,
+    "calf": 12.65,
+    "brain": 16.377
+   }
+  },
+  {
+   "id": "w2",
+   "start": 29.413,
+   "duration": 17.633,
+   "audio": "voice/w2.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Woche zwei.",
+     "start": 0.1,
+     "end": 1.133
+    },
+    {
+     "text": "Waden und Achillessehne werden federnder.",
+     "start": 1.644,
+     "end": 4.349
+    },
+    {
+     "text": "Deine Füße bleiben kürzer am",
+     "start": 5.046,
+     "end": 6.636
+    },
+    {
+     "text": "Boden,",
+     "start": 6.636,
+     "end": 7.252
+    },
+    {
+     "text": "und jeder Sprung kostet weniger Kraft.",
+     "start": 7.693,
+     "end": 9.968
+    },
+    {
+     "text": "Auch Herz und Lunge passen",
+     "start": 10.41,
+     "end": 11.71
+    },
+    {
+     "text": "sich an:",
+     "start": 11.71,
+     "end": 12.267
+    },
+    {
+     "text": "Die 5 Minuten fühlen sich",
+     "start": 12.65,
+     "end": 14.009
+    },
+    {
+     "text": "leichter an,",
+     "start": 14.009,
+     "end": 14.821
+    },
+    {
+     "text": "und du kommst schneller wieder",
+     "start": 15.205,
+     "end": 16.412
+    },
+    {
+     "text": "zu Atem.",
+     "start": 16.412,
+     "end": 17.283
+    }
+   ],
+   "cues": {
+    "contact": 5.336,
+    "heart": 10.63
+   }
+  },
+  {
+   "id": "w3",
+   "start": 47.046,
+   "duration": 16.75,
+   "audio": "voice/w3.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Woche drei.",
+     "start": 0.1,
+     "end": 1.307
+    },
+    {
+     "text": "Jetzt kommt der Trick.",
+     "start": 1.307,
+     "end": 2.434
+    },
+    {
+     "text": "Knochenzellen reagieren am stärksten auf",
+     "start": 2.875,
+     "end": 5.127
+    },
+    {
+     "text": "kurze Belastung.",
+     "start": 5.127,
+     "end": 6.532
+    },
+    {
+     "text": "Nach einigen Dutzend Sprüngen lässt",
+     "start": 6.532,
+     "end": 8.215
+    },
+    {
+     "text": "ihre Reaktion nach,",
+     "start": 8.215,
+     "end": 9.841
+    },
+    {
+     "text": "eine kurze Pause macht sie",
+     "start": 9.841,
+     "end": 11.06
+    },
+    {
+     "text": "wieder empfindlich.",
+     "start": 11.06,
+     "end": 12.105
+    },
+    {
+     "text": "Deshalb sind mehrere kurze Runden",
+     "start": 12.708,
+     "end": 14.938
+    },
+    {
+     "text": "besser als eine lange.",
+     "start": 14.938,
+     "end": 16.4
+    }
+   ],
+   "cues": {
+    "bones": 2.875,
+    "dozen": 7.112,
+    "pause": 10.386,
+    "rounds": 12.708
+   }
+  },
+  {
+   "id": "w4",
+   "start": 63.796,
+   "duration": 12.153,
+   "audio": "voice/w4.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Woche vier.",
+     "start": 0.1,
+     "end": 1.04
+    },
+    {
+     "text": "Du bist leichter auf den",
+     "start": 1.482,
+     "end": 2.457
+    },
+    {
+     "text": "Füßen,",
+     "start": 2.457,
+     "end": 2.863
+    },
+    {
+     "text": "deine Knöchel sind stabiler,",
+     "start": 2.863,
+     "end": 4.291
+    },
+    {
+     "text": "und du bist weniger außer Atem.",
+     "start": 4.291,
+     "end": 6.056
+    },
+    {
+     "text": "Der Umbau der Knochen braucht Zeit.",
+     "start": 6.753,
+     "end": 8.54
+    },
+    {
+     "text": "Bleib dran,",
+     "start": 8.924,
+     "end": 9.794
+    },
+    {
+     "text": "dann werden sie über Monate dichter.",
+     "start": 9.794,
+     "end": 11.803
+    }
+   ],
+   "cues": {
+    "bones": 6.927
+   }
+  },
+  {
+   "id": "tipp",
+   "start": 75.949,
+   "duration": 8.205,
+   "audio": "voice/tipp.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Wichtig:",
+     "start": 0.1,
+     "end": 0.576
+    },
+    {
+     "text": "Spring auf Holzboden oder einer",
+     "start": 0.576,
+     "end": 2.004
+    },
+    {
+     "text": "Gummimatte,",
+     "start": 2.004,
+     "end": 2.782
+    },
+    {
+     "text": "nicht auf Beton.",
+     "start": 2.782,
+     "end": 3.699
+    },
+    {
+     "text": "Und wenn eine Stelle am",
+     "start": 4.303,
+     "end": 5.313
+    },
+    {
+     "text": "Schienbein weh tut:",
+     "start": 5.313,
+     "end": 6.346
+    },
+    {
+     "text": "Pause machen.",
+     "start": 6.857,
+     "end": 7.855
+    }
+   ],
+   "cues": {
+    "floor": 1.029,
+    "pain": 5.313
+   }
+  },
+  {
+   "id": "outro",
+   "start": 84.154,
+   "duration": 5.83,
+   "audio": "voice/outro.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "5 Minuten am Tag.",
+     "start": 0.1,
+     "end": 1.331
+    },
+    {
+     "text": "Stärkere Beine,",
+     "start": 1.331,
+     "end": 2.213
+    },
+    {
+     "text": "mehr Ausdauer und stabilere Knochen.",
+     "start": 2.213,
+     "end": 4.28
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "id": "wort",
+   "start": 89.984,
+   "duration": 6.108,
+   "audio": "voice/wort.mp3",
+   "voiceAt": 0.1,
+   "subs": [
+    {
+     "text": "Neue Wörter:",
+     "start": 0.1,
+     "end": 0.901
+    },
+    {
+     "text": "das Springseil.",
+     "start": 0.901,
+     "end": 1.911
+    },
+    {
+     "text": "die Wade.",
+     "start": 1.911,
+     "end": 2.608
+    },
+    {
+     "text": "die Achillessehne.",
+     "start": 2.608,
+     "end": 3.676
+    },
+    {
+     "text": "der Knochen.",
+     "start": 3.676,
+     "end": 4.558
+    }
+   ],
+   "cues": {
+    "w1": 0.901,
+    "w2": 1.911,
+    "w3": 2.608,
+    "w4": 3.676
+   }
+  }
+ ],
+ "total": 96.092
+}
