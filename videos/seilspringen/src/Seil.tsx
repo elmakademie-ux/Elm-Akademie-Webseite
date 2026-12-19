@@ -170,7 +170,7 @@ const Room = () => (
 
 // ---------- HUD ----------
 const Box = ({children, style = {}}: any) => (
-  <div style={{background: 'rgba(10,16,40,0.72)', border: '1px solid rgba(160,180,255,0.28)', borderRadius: 10, padding: '18px 22px',
+  <div style={{background: 'rgba(10,16,40,0.94)', border: '1px solid rgba(160,180,255,0.28)', borderRadius: 10, padding: '18px 22px',
     fontFamily: MONO, color: '#e9eeff', ...style}}>{children}</div>
 );
 const Lbl = ({children, c = 'rgba(220,228,255,0.7)', s = 20}: any) => <div style={{fontSize: s, letterSpacing: 2, color: c}}>{children}</div>;
