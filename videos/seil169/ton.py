@@ -164,10 +164,12 @@ def sfx(tl):
 
 
 def main():
-    tl = json.loads((PUB / "timeline.json").read_text())
-    write(PUB / "musik.wav", music(tl["total"]))
-    write(PUB / "sfx.wav", sfx(tl))
-    print("musik.wav, sfx.wav geschrieben")
+    import sys
+    v = sys.argv[1] if len(sys.argv) > 1 else ""  # z. B. "60" für die 60-Sekunden-Fassung
+    tl = json.loads((PUB / f"timeline{v}.json").read_text())
+    write(PUB / f"musik{v}.wav", music(tl["total"]))
+    write(PUB / f"sfx{v}.wav", sfx(tl))
+    print(f"musik{v}.wav, sfx{v}.wav geschrieben")
 
 
 if __name__ == "__main__":

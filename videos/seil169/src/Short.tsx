@@ -3,7 +3,7 @@
 // Figur oben, Infotafeln in der Mitte, Untertitel oberhalb der Shorts-Bedienleiste.
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import React from 'react';
-import timeline from '../public/timeline.json';
+import timelineFull from '../public/timeline.json';
 import {Appear, C, FONT, Glow, Kicker, Panel, clamp, ease, keys} from './ui';
 
 const W = 1080, H = 1920;
@@ -414,7 +414,8 @@ const SceneWrapV = ({seg}: {seg: any}) => {
   );
 };
 
-export const SeilShort = () => {
+export const SeilShort = ({tl = timelineFull, musik = 'musik.wav', sfx = 'sfx.wav'}: {tl?: any; musik?: string; sfx?: string}) => {
+  const timeline = tl;
   const {fps, durationInFrames} = useVideoConfig();
   const f = useCurrentFrame();
   const T = f / fps;
@@ -434,8 +435,8 @@ export const SeilShort = () => {
       {timeline.segments.map((s: any) => (
         <Sequence key={`v${s.id}`} from={Math.round((s.start + s.voiceAt) * fps)} layout="none"><Audio src={staticFile(s.audio)} /></Sequence>
       ))}
-      <Audio src={staticFile('musik.wav')} volume={() => music} />
-      <Audio src={staticFile('sfx.wav')} volume={0.8} />
+      <Audio src={staticFile(musik)} volume={() => music} />
+      <Audio src={staticFile(sfx)} volume={0.8} />
     </AbsoluteFill>
   );
 };
