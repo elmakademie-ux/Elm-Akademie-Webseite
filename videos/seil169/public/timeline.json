@@ -1,0 +1,1304 @@
+{
+ "segments": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "duration": 16.845,
+   "audio": "voice/intro.mp3",
+   "voiceAt": 4.0,
+   "voiceEnd": 13.845,
+   "lines": [
+    {
+     "text": "5 Minuten.",
+     "s": 4.0,
+     "e": 5.254,
+     "words": [
+      {
+       "w": "Fünf",
+       "s": 4.0,
+       "e": 4.302
+      },
+      {
+       "w": "Minuten.",
+       "s": 4.348,
+       "e": 4.975
+      }
+     ]
+    },
+    {
+     "text": "Jeden Tag.",
+     "s": 5.254,
+     "e": 6.473,
+     "words": [
+      {
+       "w": "Jeden",
+       "s": 5.254,
+       "e": 5.591
+      },
+      {
+       "w": "Tag.",
+       "s": 5.649,
+       "e": 6.194
+      }
+     ]
+    },
+    {
+     "text": "Ein einfaches Springseil.",
+     "s": 6.473,
+     "e": 8.493,
+     "words": [
+      {
+       "w": "Ein",
+       "s": 6.473,
+       "e": 6.705
+      },
+      {
+       "w": "einfaches",
+       "s": 6.821,
+       "e": 7.286
+      },
+      {
+       "w": "Springseil.",
+       "s": 7.309,
+       "e": 8.11
+      }
+     ]
+    },
+    {
+     "text": "Aber was passiert eigentlich in deinem Körper,",
+     "s": 8.493,
+     "e": 10.583,
+     "words": [
+      {
+       "w": "Aber",
+       "s": 8.493,
+       "e": 8.737
+      },
+      {
+       "w": "was",
+       "s": 8.783,
+       "e": 8.923
+      },
+      {
+       "w": "passiert",
+       "s": 8.992,
+       "e": 9.317
+      },
+      {
+       "w": "eigentlich",
+       "s": 9.375,
+       "e": 9.677
+      },
+      {
+       "w": "in",
+       "s": 9.735,
+       "e": 9.782
+      },
+      {
+       "w": "deinem",
+       "s": 9.828,
+       "e": 10.002
+      },
+      {
+       "w": "Körper,",
+       "s": 10.06,
+       "e": 10.513
+      }
+     ]
+    },
+    {
+     "text": "wenn du diese kleine Trainingseinheit regelmäßig durchführst?",
+     "s": 10.583,
+     "e": 13.845,
+     "words": [
+      {
+       "w": "wenn",
+       "s": 10.583,
+       "e": 10.757
+      },
+      {
+       "w": "du",
+       "s": 10.78,
+       "e": 10.85
+      },
+      {
+       "w": "diese",
+       "s": 10.908,
+       "e": 11.14
+      },
+      {
+       "w": "kleine",
+       "s": 11.187,
+       "e": 11.454
+      },
+      {
+       "w": "Trainingseinheit",
+       "s": 11.5,
+       "e": 12.208
+      },
+      {
+       "w": "regelmäßig",
+       "s": 12.29,
+       "e": 12.858
+      },
+      {
+       "w": "durchführst?",
+       "s": 12.893,
+       "e": 13.845
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "fünf": 4.0,
+    "minuten": 4.348,
+    "jeden": 5.254,
+    "tag": 5.649,
+    "ein": 6.473,
+    "einfaches": 6.821,
+    "springseil": 7.309,
+    "aber": 8.493,
+    "was": 8.783,
+    "passiert": 8.992,
+    "eigentlich": 9.375,
+    "in": 9.735,
+    "deinem": 9.828,
+    "körper": 10.06,
+    "wenn": 10.583,
+    "du": 10.78,
+    "diese": 10.908,
+    "kleine": 11.187,
+    "trainingseinheit": 11.5,
+    "regelmäßig": 12.29,
+    "durchführst": 12.893
+   }
+  },
+  {
+   "id": "herz",
+   "start": 16.845,
+   "duration": 16.159,
+   "audio": "voice/herz.mp3",
+   "voiceAt": 1.5,
+   "voiceEnd": 11.159,
+   "lines": [
+    {
+     "text": "Schon nach kurzer Zeit steigt dein Puls.",
+     "s": 1.5,
+     "e": 3.996,
+     "words": [
+      {
+       "w": "Schon",
+       "s": 1.5,
+       "e": 1.732
+      },
+      {
+       "w": "nach",
+       "s": 1.755,
+       "e": 1.906
+      },
+      {
+       "w": "kurzer",
+       "s": 1.941,
+       "e": 2.313
+      },
+      {
+       "w": "Zeit",
+       "s": 2.382,
+       "e": 2.649
+      },
+      {
+       "w": "steigt",
+       "s": 2.684,
+       "e": 2.986
+      },
+      {
+       "w": "dein",
+       "s": 3.009,
+       "e": 3.137
+      },
+      {
+       "w": "Puls.",
+       "s": 3.195,
+       "e": 3.787
+      }
+     ]
+    },
+    {
+     "text": "Dein Herz-Kreislauf-System wird gefordert.",
+     "s": 3.996,
+     "e": 6.806,
+     "words": [
+      {
+       "w": "Dein",
+       "s": 3.996,
+       "e": 4.194
+      },
+      {
+       "w": "Herz-Kreislauf-System",
+       "s": 4.275,
+       "e": 5.54
+      },
+      {
+       "w": "wird",
+       "s": 5.633,
+       "e": 5.9
+      },
+      {
+       "w": "gefordert.",
+       "s": 5.97,
+       "e": 6.806
+      }
+     ]
+    },
+    {
+     "text": "Bei regelmäßigem Training kann sich deine Ausdauer",
+     "s": 7.247,
+     "e": 10.149,
+     "words": [
+      {
+       "w": "Bei",
+       "s": 7.247,
+       "e": 7.444
+      },
+      {
+       "w": "regelmäßigem",
+       "s": 7.514,
+       "e": 8.211
+      },
+      {
+       "w": "Training",
+       "s": 8.269,
+       "e": 8.71
+      },
+      {
+       "w": "kann",
+       "s": 8.861,
+       "e": 9.058
+      },
+      {
+       "w": "sich",
+       "s": 9.105,
+       "e": 9.255
+      },
+      {
+       "w": "deine",
+       "s": 9.325,
+       "e": 9.522
+      },
+      {
+       "w": "Ausdauer",
+       "s": 9.569,
+       "e": 10.08
+      }
+     ]
+    },
+    {
+     "text": "verbessern.",
+     "s": 10.149,
+     "e": 11.159,
+     "words": [
+      {
+       "w": "verbessern.",
+       "s": 10.149,
+       "e": 11.159
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "schon": 1.5,
+    "nach": 1.755,
+    "kurzer": 1.941,
+    "zeit": 2.382,
+    "steigt": 2.684,
+    "dein": 3.996,
+    "puls": 3.195,
+    "herz-kreislauf-system": 4.275,
+    "wird": 5.633,
+    "gefordert": 5.97,
+    "bei": 7.247,
+    "regelmäßigem": 7.514,
+    "training": 8.269,
+    "kann": 8.861,
+    "sich": 9.105,
+    "deine": 9.325,
+    "ausdauer": 9.569,
+    "verbessern": 10.149
+   }
+  },
+  {
+   "id": "muskeln",
+   "start": 33.004,
+   "duration": 18.878,
+   "audio": "voice/muskeln.mp3",
+   "voiceAt": 1.5,
+   "voiceEnd": 12.878,
+   "lines": [
+    {
+     "text": "Beim Seilspringen arbeiten besonders deine Waden,",
+     "s": 1.5,
+     "e": 4.693,
+     "words": [
+      {
+       "w": "Beim",
+       "s": 1.5,
+       "e": 1.755
+      },
+      {
+       "w": "Seilspringen",
+       "s": 1.825,
+       "e": 2.533
+      },
+      {
+       "w": "arbeiten",
+       "s": 2.649,
+       "e": 3.137
+      },
+      {
+       "w": "besonders",
+       "s": 3.195,
+       "e": 3.694
+      },
+      {
+       "w": "deine",
+       "s": 3.776,
+       "e": 3.996
+      },
+      {
+       "w": "Waden,",
+       "s": 4.043,
+       "e": 4.577
+      }
+     ]
+    },
+    {
+     "text": "Oberschenkel und Gesäßmuskeln.",
+     "s": 4.693,
+     "e": 7.351,
+     "words": [
+      {
+       "w": "Oberschenkel",
+       "s": 4.693,
+       "e": 5.494
+      },
+      {
+       "w": "und",
+       "s": 5.703,
+       "e": 6.016
+      },
+      {
+       "w": "Gesäßmuskeln.",
+       "s": 6.132,
+       "e": 7.351
+      }
+     ]
+    },
+    {
+     "text": "Auch deine Rumpfmuskulatur hilft dabei,",
+     "s": 8.048,
+     "e": 10.451,
+     "words": [
+      {
+       "w": "Auch",
+       "s": 8.048,
+       "e": 8.292
+      },
+      {
+       "w": "deine",
+       "s": 8.361,
+       "e": 8.559
+      },
+      {
+       "w": "Rumpfmuskulatur",
+       "s": 8.594,
+       "e": 9.615
+      },
+      {
+       "w": "hilft",
+       "s": 9.673,
+       "e": 9.894
+      },
+      {
+       "w": "dabei,",
+       "s": 9.917,
+       "e": 10.37
+      }
+     ]
+    },
+    {
+     "text": "deinen Körper stabil zu halten.",
+     "s": 10.451,
+     "e": 12.878,
+     "words": [
+      {
+       "w": "deinen",
+       "s": 10.451,
+       "e": 10.707
+      },
+      {
+       "w": "Körper",
+       "s": 10.776,
+       "e": 11.206
+      },
+      {
+       "w": "stabil",
+       "s": 11.264,
+       "e": 11.74
+      },
+      {
+       "w": "zu",
+       "s": 11.833,
+       "e": 11.949
+      },
+      {
+       "w": "halten.",
+       "s": 12.03,
+       "e": 12.878
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "beim": 1.5,
+    "seilspringen": 1.825,
+    "arbeiten": 2.649,
+    "besonders": 3.195,
+    "deine": 8.361,
+    "waden": 4.043,
+    "oberschenkel": 4.693,
+    "und": 5.703,
+    "gesäßmuskeln": 6.132,
+    "auch": 8.048,
+    "rumpfmuskulatur": 8.594,
+    "hilft": 9.673,
+    "dabei": 9.917,
+    "deinen": 10.451,
+    "körper": 10.776,
+    "stabil": 11.264,
+    "zu": 11.833,
+    "halten": 12.03
+   }
+  },
+  {
+   "id": "koordination",
+   "start": 51.882,
+   "duration": 16.345,
+   "audio": "voice/koordination.mp3",
+   "voiceAt": 1.5,
+   "voiceEnd": 11.345,
+   "lines": [
+    {
+     "text": "Gleichzeitig trainierst du deine Koordination,",
+     "s": 1.5,
+     "e": 4.217,
+     "words": [
+      {
+       "w": "Gleichzeitig",
+       "s": 1.5,
+       "e": 2.301
+      },
+      {
+       "w": "trainierst",
+       "s": 2.348,
+       "e": 2.765
+      },
+      {
+       "w": "du",
+       "s": 2.789,
+       "e": 2.847
+      },
+      {
+       "w": "deine",
+       "s": 2.893,
+       "e": 3.067
+      },
+      {
+       "w": "Koordination,",
+       "s": 3.114,
+       "e": 4.066
+      }
+     ]
+    },
+    {
+     "text": "dein Gleichgewicht und dein Rhythmusgefühl.",
+     "s": 4.217,
+     "e": 7.05,
+     "words": [
+      {
+       "w": "dein",
+       "s": 4.217,
+       "e": 4.379
+      },
+      {
+       "w": "Gleichgewicht",
+       "s": 4.414,
+       "e": 5.122
+      },
+      {
+       "w": "und",
+       "s": 5.238,
+       "e": 5.459
+      },
+      {
+       "w": "dein",
+       "s": 5.575,
+       "e": 5.726
+      },
+      {
+       "w": "Rhythmusgefühl.",
+       "s": 5.784,
+       "e": 6.771
+      }
+     ]
+    },
+    {
+     "text": "Mit regelmäßiger Übung werden deine Bewegungen zunehmend",
+     "s": 7.05,
+     "e": 10.475,
+     "words": [
+      {
+       "w": "Mit",
+       "s": 7.05,
+       "e": 7.235
+      },
+      {
+       "w": "regelmäßiger",
+       "s": 7.317,
+       "e": 8.013
+      },
+      {
+       "w": "Übung",
+       "s": 8.083,
+       "e": 8.454
+      },
+      {
+       "w": "werden",
+       "s": 8.582,
+       "e": 8.907
+      },
+      {
+       "w": "deine",
+       "s": 8.954,
+       "e": 9.151
+      },
+      {
+       "w": "Bewegungen",
+       "s": 9.197,
+       "e": 9.813
+      },
+      {
+       "w": "zunehmend",
+       "s": 9.894,
+       "e": 10.428
+      }
+     ]
+    },
+    {
+     "text": "sicherer.",
+     "s": 10.475,
+     "e": 11.345,
+     "words": [
+      {
+       "w": "sicherer.",
+       "s": 10.475,
+       "e": 11.345
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "gleichzeitig": 1.5,
+    "trainierst": 2.348,
+    "du": 2.789,
+    "deine": 8.954,
+    "koordination": 3.114,
+    "dein": 5.575,
+    "gleichgewicht": 4.414,
+    "und": 5.238,
+    "rhythmusgefühl": 5.784,
+    "mit": 7.05,
+    "regelmäßiger": 7.317,
+    "übung": 8.083,
+    "werden": 8.582,
+    "bewegungen": 9.197,
+    "zunehmend": 9.894,
+    "sicherer": 10.475
+   }
+  },
+  {
+   "id": "wochen",
+   "start": 68.227,
+   "duration": 19.938,
+   "audio": "voice/wochen.mp3",
+   "voiceAt": 1.0,
+   "voiceEnd": 10.938,
+   "lines": [
+    {
+     "text": "Wenn du regelmäßig trainierst,",
+     "s": 1.0,
+     "e": 2.741,
+     "words": [
+      {
+       "w": "Wenn",
+       "s": 1.0,
+       "e": 1.209
+      },
+      {
+       "w": "du",
+       "s": 1.244,
+       "e": 1.313
+      },
+      {
+       "w": "regelmäßig",
+       "s": 1.383,
+       "e": 1.964
+      },
+      {
+       "w": "trainierst,",
+       "s": 1.998,
+       "e": 2.672
+      }
+     ]
+    },
+    {
+     "text": "kann dein Körper sich Schritt für Schritt",
+     "s": 2.741,
+     "e": 4.715,
+     "words": [
+      {
+       "w": "kann",
+       "s": 2.741,
+       "e": 2.927
+      },
+      {
+       "w": "dein",
+       "s": 2.962,
+       "e": 3.101
+      },
+      {
+       "w": "Körper",
+       "s": 3.171,
+       "e": 3.531
+      },
+      {
+       "w": "sich",
+       "s": 3.577,
+       "e": 3.74
+      },
+      {
+       "w": "Schritt",
+       "s": 3.763,
+       "e": 4.03
+      },
+      {
+       "w": "für",
+       "s": 4.1,
+       "e": 4.262
+      },
+      {
+       "w": "Schritt",
+       "s": 4.286,
+       "e": 4.622
+      }
+     ]
+    },
+    {
+     "text": "an die Belastung anpassen.",
+     "s": 4.715,
+     "e": 6.375,
+     "words": [
+      {
+       "w": "an",
+       "s": 4.715,
+       "e": 4.855
+      },
+      {
+       "w": "die",
+       "s": 4.901,
+       "e": 4.982
+      },
+      {
+       "w": "Belastung",
+       "s": 5.029,
+       "e": 5.54
+      },
+      {
+       "w": "anpassen.",
+       "s": 5.609,
+       "e": 6.375
+      }
+     ]
+    },
+    {
+     "text": "Wie schnell du Fortschritte bemerkst,",
+     "s": 6.979,
+     "e": 8.814,
+     "words": [
+      {
+       "w": "Wie",
+       "s": 6.979,
+       "e": 7.153
+      },
+      {
+       "w": "schnell",
+       "s": 7.2,
+       "e": 7.467
+      },
+      {
+       "w": "du",
+       "s": 7.513,
+       "e": 7.594
+      },
+      {
+       "w": "Fortschritte",
+       "s": 7.664,
+       "e": 8.152
+      },
+      {
+       "w": "bemerkst,",
+       "s": 8.198,
+       "e": 8.767
+      }
+     ]
+    },
+    {
+     "text": "ist individuell unterschiedlich.",
+     "s": 8.814,
+     "e": 10.938,
+     "words": [
+      {
+       "w": "ist",
+       "s": 8.814,
+       "e": 9.022
+      },
+      {
+       "w": "individuell",
+       "s": 9.081,
+       "e": 9.707
+      },
+      {
+       "w": "unterschiedlich.",
+       "s": 9.789,
+       "e": 10.938
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "wenn": 1.0,
+    "du": 7.513,
+    "regelmäßig": 1.383,
+    "trainierst": 1.998,
+    "kann": 2.741,
+    "dein": 2.962,
+    "körper": 3.171,
+    "sich": 3.577,
+    "schritt": 4.286,
+    "für": 4.1,
+    "an": 4.715,
+    "die": 4.901,
+    "belastung": 5.029,
+    "anpassen": 5.609,
+    "wie": 6.979,
+    "schnell": 7.2,
+    "fortschritte": 7.664,
+    "bemerkst": 8.198,
+    "ist": 8.814,
+    "individuell": 9.081,
+    "unterschiedlich": 9.789
+   }
+  },
+  {
+   "id": "abnehmen",
+   "start": 88.165,
+   "duration": 20.864,
+   "audio": "voice/abnehmen.mp3",
+   "voiceAt": 1.0,
+   "voiceEnd": 13.864,
+   "lines": [
+    {
+     "text": "Seilspringen verbraucht Energie.",
+     "s": 1.0,
+     "e": 3.38,
+     "words": [
+      {
+       "w": "Seilspringen",
+       "s": 1.0,
+       "e": 1.789
+      },
+      {
+       "w": "verbraucht",
+       "s": 1.906,
+       "e": 2.498
+      },
+      {
+       "w": "Energie.",
+       "s": 2.591,
+       "e": 3.38
+      }
+     ]
+    },
+    {
+     "text": "Aber 5 Minuten allein garantieren keinen Gewichtsverlust.",
+     "s": 3.821,
+     "e": 7.653,
+     "words": [
+      {
+       "w": "Aber",
+       "s": 3.821,
+       "e": 4.1
+      },
+      {
+       "w": "fünf",
+       "s": 4.17,
+       "e": 4.413
+      },
+      {
+       "w": "Minuten",
+       "s": 4.471,
+       "e": 4.866
+      },
+      {
+       "w": "allein",
+       "s": 4.924,
+       "e": 5.342
+      },
+      {
+       "w": "garantieren",
+       "s": 5.516,
+       "e": 6.166
+      },
+      {
+       "w": "keinen",
+       "s": 6.248,
+       "e": 6.55
+      },
+      {
+       "w": "Gewichtsverlust.",
+       "s": 6.596,
+       "e": 7.653
+      }
+     ]
+    },
+    {
+     "text": "Entscheidend ist deine gesamte Energiebilanz und wie",
+     "s": 8.094,
+     "e": 11.437,
+     "words": [
+      {
+       "w": "Entscheidend",
+       "s": 8.094,
+       "e": 8.802
+      },
+      {
+       "w": "ist",
+       "s": 8.918,
+       "e": 9.15
+      },
+      {
+       "w": "deine",
+       "s": 9.266,
+       "e": 9.464
+      },
+      {
+       "w": "gesamte",
+       "s": 9.522,
+       "e": 9.975
+      },
+      {
+       "w": "Energiebilanz",
+       "s": 10.033,
+       "e": 10.868
+      },
+      {
+       "w": "und",
+       "s": 11.043,
+       "e": 11.217
+      },
+      {
+       "w": "wie",
+       "s": 11.275,
+       "e": 11.379
+      }
+     ]
+    },
+    {
+     "text": "aktiv du dich insgesamt bewegst.",
+     "s": 11.437,
+     "e": 13.864,
+     "words": [
+      {
+       "w": "aktiv",
+       "s": 11.437,
+       "e": 11.879
+      },
+      {
+       "w": "du",
+       "s": 11.948,
+       "e": 12.029
+      },
+      {
+       "w": "dich",
+       "s": 12.088,
+       "e": 12.227
+      },
+      {
+       "w": "insgesamt",
+       "s": 12.285,
+       "e": 12.877
+      },
+      {
+       "w": "bewegst.",
+       "s": 12.935,
+       "e": 13.864
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "seilspringen": 1.0,
+    "verbraucht": 1.906,
+    "energie": 2.591,
+    "aber": 3.821,
+    "fünf": 4.17,
+    "minuten": 4.471,
+    "allein": 4.924,
+    "garantieren": 5.516,
+    "keinen": 6.248,
+    "gewichtsverlust": 6.596,
+    "entscheidend": 8.094,
+    "ist": 8.918,
+    "deine": 9.266,
+    "gesamte": 9.522,
+    "energiebilanz": 10.033,
+    "und": 11.043,
+    "wie": 11.275,
+    "aktiv": 11.437,
+    "du": 11.948,
+    "dich": 12.088,
+    "insgesamt": 12.285,
+    "bewegst": 12.935
+   }
+  },
+  {
+   "id": "routine",
+   "start": 109.029,
+   "duration": 21.313,
+   "audio": "voice/routine.mp3",
+   "voiceAt": 1.0,
+   "voiceEnd": 9.313,
+   "lines": [
+    {
+     "text": "Wenn du Anfänger bist,",
+     "s": 1.0,
+     "e": 2.3,
+     "words": [
+      {
+       "w": "Wenn",
+       "s": 1.0,
+       "e": 1.221
+      },
+      {
+       "w": "du",
+       "s": 1.255,
+       "e": 1.348
+      },
+      {
+       "w": "Anfänger",
+       "s": 1.43,
+       "e": 1.813
+      },
+      {
+       "w": "bist,",
+       "s": 1.859,
+       "e": 2.242
+      }
+     ]
+    },
+    {
+     "text": "beginne langsam.",
+     "s": 2.3,
+     "e": 3.577,
+     "words": [
+      {
+       "w": "beginne",
+       "s": 2.3,
+       "e": 2.66
+      },
+      {
+       "w": "langsam.",
+       "s": 2.707,
+       "e": 3.368
+      }
+     ]
+    },
+    {
+     "text": "Du kannst diese einfache 5-Minuten-Routine ausprobieren und",
+     "s": 3.577,
+     "e": 6.991,
+     "words": [
+      {
+       "w": "Du",
+       "s": 3.577,
+       "e": 3.705
+      },
+      {
+       "w": "kannst",
+       "s": 3.763,
+       "e": 4.019
+      },
+      {
+       "w": "diese",
+       "s": 4.042,
+       "e": 4.274
+      },
+      {
+       "w": "einfache",
+       "s": 4.332,
+       "e": 4.785
+      },
+      {
+       "w": "Fünf-Minuten-Routine",
+       "s": 4.843,
+       "e": 5.876
+      },
+      {
+       "w": "ausprobieren",
+       "s": 5.934,
+       "e": 6.631
+      },
+      {
+       "w": "und",
+       "s": 6.747,
+       "e": 6.898
+      }
+     ]
+    },
+    {
+     "text": "deine Belastung schrittweise steigern.",
+     "s": 6.991,
+     "e": 9.313,
+     "words": [
+      {
+       "w": "deine",
+       "s": 6.991,
+       "e": 7.165
+      },
+      {
+       "w": "Belastung",
+       "s": 7.211,
+       "e": 7.722
+      },
+      {
+       "w": "schrittweise",
+       "s": 7.78,
+       "e": 8.361
+      },
+      {
+       "w": "steigern.",
+       "s": 8.396,
+       "e": 9.313
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "wenn": 1.0,
+    "du": 3.577,
+    "anfänger": 1.43,
+    "bist": 1.859,
+    "beginne": 2.3,
+    "langsam": 2.707,
+    "kannst": 3.763,
+    "diese": 4.042,
+    "einfache": 4.332,
+    "fünf-minuten-routine": 4.843,
+    "ausprobieren": 5.934,
+    "und": 6.747,
+    "deine": 6.991,
+    "belastung": 7.211,
+    "schrittweise": 7.78,
+    "steigern": 8.396
+   }
+  },
+  {
+   "id": "ende",
+   "start": 130.342,
+   "duration": 20.577,
+   "audio": "voice/ende.mp3",
+   "voiceAt": 1.5,
+   "voiceEnd": 11.577,
+   "lines": [
+    {
+     "text": "Du brauchst kein kompliziertes Fitnessprogramm,",
+     "s": 1.5,
+     "e": 4.101,
+     "words": [
+      {
+       "w": "Du",
+       "s": 1.5,
+       "e": 1.674
+      },
+      {
+       "w": "brauchst",
+       "s": 1.721,
+       "e": 2.057
+      },
+      {
+       "w": "kein",
+       "s": 2.127,
+       "e": 2.313
+      },
+      {
+       "w": "kompliziertes",
+       "s": 2.382,
+       "e": 3.056
+      },
+      {
+       "w": "Fitnessprogramm,",
+       "s": 3.114,
+       "e": 4.043
+      }
+     ]
+    },
+    {
+     "text": "um aktiver zu werden.",
+     "s": 4.101,
+     "e": 5.529,
+     "words": [
+      {
+       "w": "um",
+       "s": 4.101,
+       "e": 4.24
+      },
+      {
+       "w": "aktiver",
+       "s": 4.298,
+       "e": 4.728
+      },
+      {
+       "w": "zu",
+       "s": 4.786,
+       "e": 4.879
+      },
+      {
+       "w": "werden.",
+       "s": 4.937,
+       "e": 5.529
+      }
+     ]
+    },
+    {
+     "text": "Manchmal beginnt es mit nur 5 Minuten.",
+     "s": 5.97,
+     "e": 8.733,
+     "words": [
+      {
+       "w": "Manchmal",
+       "s": 5.97,
+       "e": 6.411
+      },
+      {
+       "w": "beginnt",
+       "s": 6.457,
+       "e": 6.783
+      },
+      {
+       "w": "es",
+       "s": 6.841,
+       "e": 6.922
+      },
+      {
+       "w": "mit",
+       "s": 7.003,
+       "e": 7.131
+      },
+      {
+       "w": "nur",
+       "s": 7.189,
+       "e": 7.305
+      },
+      {
+       "w": "fünf",
+       "s": 7.34,
+       "e": 7.584
+      },
+      {
+       "w": "Minuten.",
+       "s": 7.642,
+       "e": 8.35
+      }
+     ]
+    },
+    {
+     "text": "Bleib dran und höre auf deinen Körper.",
+     "s": 8.733,
+     "e": 11.577,
+     "words": [
+      {
+       "w": "Bleib",
+       "s": 8.733,
+       "e": 9.012
+      },
+      {
+       "w": "dran",
+       "s": 9.07,
+       "e": 9.406
+      },
+      {
+       "w": "und",
+       "s": 9.522,
+       "e": 9.72
+      },
+      {
+       "w": "höre",
+       "s": 9.778,
+       "e": 10.126
+      },
+      {
+       "w": "auf",
+       "s": 10.173,
+       "e": 10.3
+      },
+      {
+       "w": "deinen",
+       "s": 10.37,
+       "e": 10.625
+      },
+      {
+       "w": "Körper.",
+       "s": 10.683,
+       "e": 11.577
+      }
+     ]
+    }
+   ],
+   "cue": {
+    "du": 1.5,
+    "brauchst": 1.721,
+    "kein": 2.127,
+    "kompliziertes": 2.382,
+    "fitnessprogramm": 3.114,
+    "um": 4.101,
+    "aktiver": 4.298,
+    "zu": 4.786,
+    "werden": 4.937,
+    "manchmal": 5.97,
+    "beginnt": 6.457,
+    "es": 6.841,
+    "mit": 7.003,
+    "nur": 7.189,
+    "fünf": 7.34,
+    "minuten": 7.642,
+    "bleib": 8.733,
+    "dran": 9.07,
+    "und": 9.522,
+    "höre": 9.778,
+    "auf": 10.173,
+    "deinen": 10.37,
+    "körper": 10.683
+   }
+  }
+ ],
+ "total": 150.919
+}
