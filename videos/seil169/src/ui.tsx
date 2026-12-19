@@ -77,7 +77,7 @@ export const Subtitles = ({lines, t}: {lines: any[]; t: number}) => {
           const said = t >= w.s;
           return (
             <span key={i} style={{color: on ? C.gold : said ? C.white : 'rgba(238,243,255,0.55)',
-              display: 'inline-block', transform: on ? 'scale(1.06)' : 'none', margin: '0 7px'}}>
+              display: 'inline-block', textShadow: on ? '0 0 18px rgba(242,193,78,0.55)' : 'none', margin: '0 7px'}}>
               {i === 0 ? cur.text.split(' ')[0] : cur.text.split(' ')[i] ?? w.w}
             </span>
           );

@@ -391,7 +391,7 @@ const SubsV = ({lines, t}: {lines: any[]; t: number}) => {
           const on = t >= w.s && t < w.e + 0.08;
           return (
             <span key={i} style={{color: on ? C.gold : t >= w.s ? C.white : 'rgba(238,243,255,0.55)', display: 'inline-block',
-              transform: on ? 'scale(1.06)' : 'none', margin: '0 6px'}}>{words[i] ?? w.w}</span>
+              textShadow: on ? '0 0 18px rgba(242,193,78,0.55)' : 'none', margin: '0 6px'}}>{words[i] ?? w.w}</span>
           );
         })}
       </div>
