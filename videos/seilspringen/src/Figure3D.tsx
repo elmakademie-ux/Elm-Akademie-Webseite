@@ -42,15 +42,15 @@ function lathe(len: number, prof: number[], seg = 28) {
 }
 
 const useGeo = () => useMemo(() => ({
-  thigh: lathe(L1 + 22, [40, 58, 62, 58, 50, 40, 30]),
-  quad: lathe(L1 * 0.8, [22, 34, 36, 30, 18]),
-  calf: lathe(L2 * 0.7, [28, 44, 48, 38, 22]),
-  shin: lathe(L2 + 6, [22, 20, 17, 14, 12, 12]),
-  torsoLow: lathe(150, [74, 66, 60, 64, 70].reverse()),
-  chest: lathe(170, [62, 80, 86, 84, 74].reverse()),
-  upperArm: lathe(156, [30, 30, 32, 27, 20]),
-  forearm: lathe(140, [24, 27, 22, 16, 12]),
-  neck: lathe(54, [24, 24, 26]),
+  thigh: lathe(L1 + 22, [36, 50, 52, 48, 40, 32, 24]),
+  quad: lathe(L1 * 0.8, [18, 28, 30, 24, 14]),
+  calf: lathe(L2 * 0.7, [22, 36, 38, 28, 16]),
+  shin: lathe(L2 + 6, [18, 16, 14, 12, 10, 10]),
+  torsoLow: lathe(150, [62, 56, 50, 54, 60].reverse()),
+  chest: lathe(170, [52, 66, 72, 70, 60].reverse()),
+  upperArm: lathe(156, [24, 24, 25, 21, 16]),
+  forearm: lathe(140, [19, 21, 17, 13, 10]),
+  neck: lathe(54, [19, 19, 22]),
   bone: lathe(1, [1, 0.8, 0.8, 0.8, 1]),
   sphere: new THREE.SphereGeometry(1, 40, 28),
 }), []);
@@ -76,7 +76,8 @@ const Leg = ({k, z, g, m, calfGlow, shinGlow, legGlow}: any) => {
       <Limb geo={g.quad} mat={thighMat} pos={[16, -20, 0]} scale={[0.8, 1, 0.75]} />
       <group position={[0, -L1, 0]} rotation={[0, 0, rad(-2 * k)]}>
         {/* Knie */}
-        <mesh geometry={g.sphere} material={m.bone} position={[10, 0, 0]} scale={[17, 19, 17]} />
+        <mesh geometry={g.sphere} material={m.bone} position={[8, 0, 0]} scale={[14, 16, 14]} />
+        <mesh geometry={g.bone} material={m.bone} position={[-14, -40, 0]} scale={[4, L2 * 0.75, 4]} />
         {/* Unterschenkel */}
         {m.xray && <mesh geometry={g.bone} material={m.bone} position={[2, 0, 0]} scale={[7, L2, 7]} />}
         <Limb geo={g.shin} mat={shinGlow > 0.01 ? glowMat(m.muscle, shinGlow) : m.muscle} pos={[4, -4, 0]} scale={[0.85, 1, 0.85]} />
@@ -96,7 +97,7 @@ const Leg = ({k, z, g, m, calfGlow, shinGlow, legGlow}: any) => {
 
 const Arm = ({z, phi, g, m}: any) => (
   <group position={[0, 0, z]} rotation={[0, 0, rad(-12)]}>
-    <mesh geometry={g.sphere} material={m.muscle} position={[0, 2, 0]} scale={[30, 32, 30]} />
+    <mesh geometry={g.sphere} material={m.muscle} position={[0, 0, 0]} scale={[24, 26, 24]} />
     {m.xray && <mesh geometry={g.bone} material={m.bone} scale={[7, 150, 7]} />}
     <Limb geo={g.upperArm} mat={m.muscle} pos={[0, -6, 0]} />
     <group position={[0, -150, 0]} rotation={[0, 0, rad(74)]}>
@@ -169,17 +170,17 @@ export const Figure3D = ({t, knee, period, xray, focus}: {t: number; knee: numbe
           <Leg k={k} z={-44} g={g} m={m} calfGlow={glow(focus.calf)} shinGlow={glow(focus.shin)} legGlow={glow(focus.legs)} />
           {/* Becken, Gesäß */}
           <mesh geometry={g.sphere} material={m.bone} position={[0, 8, 0]} scale={[34, 22, 54]} />
-          <mesh geometry={g.sphere} material={m.muscle} position={[-24, 4, 24]} scale={[40, 46, 34]} />
-          <mesh geometry={g.sphere} material={m.muscle} position={[-24, 4, -24]} scale={[40, 46, 34]} />
+          <mesh geometry={g.sphere} material={m.muscle} position={[-18, 0, 20]} scale={[34, 40, 28]} />
+          <mesh geometry={g.sphere} material={m.muscle} position={[-18, 0, -20]} scale={[34, 40, 28]} />
           {/* Rumpf */}
           <group rotation={[0, 0, rad(-lean)]}>
             <mesh geometry={g.torsoLow} material={m.muscle} position={[0, 150, 0]} scale={[0.72, 1, 1.05]} />
             <mesh geometry={g.chest} material={m.muscle} position={[4, 320, 0]} scale={[0.72, 1, 1.12]} />
-            <mesh geometry={g.sphere} material={m.muscle} position={[36, 245, 24]} scale={[22, 34, 30]} />
-            <mesh geometry={g.sphere} material={m.muscle} position={[36, 245, -24]} scale={[22, 34, 30]} />
+            <mesh geometry={g.sphere} material={m.muscle} position={[30, 250, 20]} scale={[16, 28, 24]} />
+            <mesh geometry={g.sphere} material={m.muscle} position={[30, 250, -20]} scale={[16, 28, 24]} />
             {/* Bauchmuskeln */}
             {[0, 1, 2].map((i) => [-1, 1].map((s) => (
-              <mesh key={`${i}${s}`} geometry={g.sphere} material={m.muscle} position={[46, 70 + i * 42, s * 15]} scale={[12, 18, 14]} />
+              <mesh key={`${i}${s}`} geometry={g.sphere} material={m.muscle} position={[38, 70 + i * 40, s * 12]} scale={[8, 15, 10]} />
             )))}
             {/* Wirbelsäule und Rippen */}
             {xray && Array.from({length: 14}, (_, i) => (
@@ -193,10 +194,10 @@ export const Figure3D = ({t, knee, period, xray, focus}: {t: number; knee: numbe
             {/* Hals, Kopf */}
             <mesh geometry={g.neck} material={m.muscle} position={[8, 352, 0]} rotation={[0, 0, Math.PI]} />
             <group position={[18, 412, 0]}>
-              <mesh geometry={g.sphere} material={m.bone} scale={[52, 58, 46]} />
+              <mesh geometry={g.sphere} material={m.bone} scale={[46, 52, 40]} />
               <mesh geometry={g.sphere} material={m.bone} position={[22, -40, 0]} scale={[28, 22, 32]} />
-              <mesh geometry={g.sphere} position={[38, 2, 18]} scale={[11, 12, 9]}><meshStandardMaterial color="#1a1d26" /></mesh>
-              <mesh geometry={g.sphere} position={[38, 2, -18]} scale={[11, 12, 9]}><meshStandardMaterial color="#1a1d26" /></mesh>
+              <mesh geometry={g.sphere} position={[32, 2, 15]} scale={[12, 13, 10]}><meshStandardMaterial color="#1a1d26" /></mesh>
+              <mesh geometry={g.sphere} position={[32, 2, -15]} scale={[12, 13, 10]}><meshStandardMaterial color="#1a1d26" /></mesh>
               <mesh geometry={g.sphere} position={[47, -14, 0]} scale={[6, 7, 6]}><meshStandardMaterial color="#1a1d26" /></mesh>
             </group>
             <group position={[0, 300, 0]} rotation={[0, 0, rad(lean)]}>
