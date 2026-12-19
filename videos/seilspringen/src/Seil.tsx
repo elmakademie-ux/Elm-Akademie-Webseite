@@ -1,5 +1,6 @@
 import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import timeline from '../public/timeline.json';
+import {Figure3D, kneeScreen, pose as pose3} from './Figure3D';
 
 const FONT = '"Inter", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif';
 const MONO = '"DejaVu Sans Mono", "Courier New", monospace';
@@ -309,14 +310,15 @@ export const Seil = () => {
     <AbsoluteFill style={{background: '#0a1028'}}>
       <Room />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff5a5f" /><stop offset="100%" stopColor="#b3121f" />
-          </linearGradient>
-          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
-        </defs>
-        <Figure t={T} st={st} focus={focus} />
+        <ellipse cx={560} cy={FLOOR + 14} rx={170 - pose3(T, st.knee, st.period).air * 0.9} ry={20} fill="rgba(0,0,0,0.5)" />
       </svg>
+      <AbsoluteFill><Figure3D t={T} knee={st.knee} period={st.period} xray={!!st.xray} focus={focus} /></AbsoluteFill>
+      {(() => { const [x, y, k] = kneeScreen(T, st.knee, st.period); return (
+        <div style={{position: 'absolute', left: x + 70, top: y - 26, fontFamily: FONT}}>
+          <div style={{fontSize: 46, fontWeight: 800, color: '#fff', textShadow: '0 2px 10px rgba(0,0,0,0.7)'}}>{Math.round(k)}°</div>
+          <div style={{fontFamily: MONO, fontSize: 18, color: 'rgba(255,255,255,0.7)', letterSpacing: 1}}>KNIEBEUGUNG</div>
+          <div style={{width: 60, height: 2, background: 'rgba(255,255,255,0.6)', marginTop: 4}} />
+        </div>); })()}
       {/* HUD oben */}
       <div style={{position: 'absolute', left: 60, top: 330, display: 'flex', gap: 14, alignItems: 'stretch'}}>
         <Box style={{padding: '8px 16px', textAlign: 'center'}}><Lbl s={16}>TAG</Lbl><div style={{fontSize: 44, fontFamily: FONT, fontWeight: 800}}>{day}</div></Box>
