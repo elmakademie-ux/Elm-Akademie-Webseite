@@ -1,0 +1,58 @@
+[
+ {
+  "i": 0,
+  "at": 1.15,
+  "text": "Eine Schlange fraß immer wieder die Jungen des Frosches.",
+  "dur": 2.65,
+  "end": 3.8,
+  "latest": 4.0
+ },
+ {
+  "i": 1,
+  "at": 4.1,
+  "text": "Ein Krebs riet ihm zu einer List.",
+  "dur": 2.09,
+  "end": 6.19,
+  "latest": 6.4
+ },
+ {
+  "i": 2,
+  "at": 6.5,
+  "text": "Er legte eine Fischspur.",
+  "dur": 1.53,
+  "end": 8.03,
+  "latest": 8.1
+ },
+ {
+  "i": 3,
+  "at": 8.2,
+  "text": "Der Mungo folgte ihr …",
+  "dur": 1.58,
+  "end": 9.78,
+  "latest": 9.9
+ },
+ {
+  "i": 4,
+  "at": 10.2,
+  "text": "und tötete die Schlange.",
+  "dur": 1.62,
+  "end": 11.82,
+  "latest": 11.9
+ },
+ {
+  "i": 5,
+  "at": 12.0,
+  "text": "Doch dann fraß er auch die Frösche.",
+  "dur": 2.0,
+  "end": 14.0,
+  "latest": 14.1
+ },
+ {
+  "i": 6,
+  "at": 14.3,
+  "text": "Wer mit List schadet, schadet am Ende sich selbst.",
+  "dur": 3.25,
+  "end": 17.55,
+  "latest": 99
+ }
+]
