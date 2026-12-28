@@ -1,0 +1,41 @@
+<!-- Subject: Neues Passwort wählen -->
+<div
+  style="
+    background: #f7f5fc;
+    padding: 32px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #20202a;
+  ">
+  <div
+    style="
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 32px;
+    ">
+    <p style="margin: 0 0 24px; font-size: 16px; font-weight: bold; color: #7c39e8">ELM Akademie</p>
+    <h1 style="margin: 0 0 16px; font-size: 24px; line-height: 32px">Neues Passwort wählen</h1>
+    <p style="margin: 0 0 24px; font-size: 16px; line-height: 25px">
+      Hallo, du möchtest ein neues Passwort für dein Konto bei der ELM Akademie. Öffne den Link und
+      wähle ein neues Passwort.
+    </p>
+    <a
+      href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery"
+      style="
+        display: inline-block;
+        background: #7c39e8;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 14px 24px;
+        border-radius: 14px;
+      "
+      >Neues Passwort wählen</a
+    >
+    <p style="margin: 24px 0 0; font-size: 14px; line-height: 21px; color: #625f73">
+      Du hast das nicht angefordert? Dann ignoriere diese E-Mail. Dein Passwort bleibt gleich.
+    </p>
+  </div>
+</div>
