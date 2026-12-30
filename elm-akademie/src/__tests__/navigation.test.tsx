@@ -25,7 +25,7 @@ test('the dashboard shows no invented progress', async () => {
 
 test.each([
   ['Lernen', '/lernen', t.lernen.title],
-  ['AI Lehrer', '/ai-lehrer', t.aiLehrer.pendingTitle],
+  ['AI Lehrer', '/ai-lehrer', t.aiLehrer.title],
   ['Prüfungen', '/pruefungen', t.pruefungen.pendingTitle],
   ['Profil', '/profil', t.profil.title],
 ])('%s opens %s', async (label, path, title) => {
