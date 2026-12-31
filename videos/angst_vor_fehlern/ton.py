@@ -174,4 +174,5 @@ def main():
     for s in shots: print(f"{s['a']:6.2f}-{s['b']:6.2f} {s['bild']:15s}", " / ".join(klartext(plan[i]["text"]) for i in s["zeilen"]))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,37 @@
+{
+  "_hilfe": "text: wird gesprochen UND gezeigt. | = neue Zeile, || = neue Texttafel, *rot*, _gold_. pause = Stille danach in Sekunden. bild = Einstellung in szenen.js",
+  "stimmen": {
+    "N": {"name": "Erzähler", "id": "PrI7Ao5YWhQJ6bOfhWu1", "stability": 0.45, "style": 0.25, "speed": 0.93},
+    "S": {"name": "Lernende", "id": "XrExE9yKIg1WjnnlVkGX", "stability": 0.4, "style": 0.3, "speed": 0.92},
+    "K": {"name": "Kollegin und Kassiererin", "id": "YSsw6Xh8H4vnTOiBI2n5", "stability": 0.5, "style": 0.2, "speed": 0.95},
+    "B": {"name": "Busfahrer", "id": "cjVigY5qzO86Huf0OWal", "stability": 0.45, "style": 0.3, "speed": 0.95}
+  },
+  "zeilen": [
+    {"wer": "N", "bild": "wecker", "text": "Halb sieben.||Der Wecker|*klingelt.*", "pause": 0.4},
+    {"wer": "S", "bild": "schlafen", "text": "Nur noch|_fünf_ Minuten…", "pause": 0.5},
+    {"wer": "N", "bild": "zeitraffer", "text": "Aus fünf Minuten|werden *zwanzig.*", "pause": 0.4},
+    {"wer": "S", "bild": "aufstehen", "text": "Oh nein!||Ich _stehe_|schnell _auf._", "pause": 0.8},
+    {"wer": "S", "bild": "bad", "text": "Ich _dusche_||und _putze_ mir|die _Zähne._", "pause": 0.8},
+    {"wer": "S", "bild": "anziehen", "text": "Ich _ziehe_|mich _an._", "pause": 0.9},
+    {"wer": "S", "bild": "fruehstueck", "text": "Ich _frühstücke_||und _trinke_|einen Kaffee.", "pause": 0.8},
+    {"wer": "N", "bild": "busuhr", "text": "Und der *Bus?*", "pause": 0.4},
+    {"wer": "S", "bild": "rennen", "text": "Der Bus!||Er _fährt_|gleich *ab!*", "pause": 0.5},
+    {"wer": "B", "bild": "einsteigen", "text": "Guten Morgen!||_Steigen_ Sie _ein!_", "pause": 0.3},
+    {"wer": "S", "bild": "einsteigen", "text": "Vielen Dank!", "pause": 0.5},
+    {"wer": "S", "bild": "arbeit", "text": "Um acht Uhr||_fange_ ich mit|der Arbeit _an._", "pause": 0.9},
+    {"wer": "K", "bild": "mittag", "text": "_Mahlzeit!_", "pause": 0.35},
+    {"wer": "S", "bild": "mittag", "text": "Mahl… *was?*", "pause": 0.35},
+    {"wer": "N", "bild": "mittag", "text": "So grüßen viele|am _Mittag._", "pause": 0.5},
+    {"wer": "S", "bild": "feierabend", "text": "Um fünf Uhr|habe ich|_Feierabend._", "pause": 0.9},
+    {"wer": "S", "bild": "einkaufen", "text": "Ich _kaufe_|noch _ein._", "pause": 0.9},
+    {"wer": "K", "bild": "kasse", "text": "Brauchen Sie|den _Bon?_", "pause": 0.3},
+    {"wer": "S", "bild": "kasse", "text": "Nein, danke.", "pause": 0.5},
+    {"wer": "S", "bild": "kochen", "text": "Zu Hause|_koche_ ich.", "pause": 0.9},
+    {"wer": "S", "bild": "telefon", "text": "Dann _rufe_ ich|meine Mutter _an._", "pause": 1.0},
+    {"wer": "S", "bild": "ins_bett", "text": "Um zehn Uhr|gehe ich|_ins Bett._", "pause": 1.1},
+    {"wer": "S", "bild": "kein_deutsch", "text": "Heute habe ich|*kein* Deutsch|gelernt.", "pause": 0.8},
+    {"wer": "N", "bild": "sterne", "text": "Doch.||Den ganzen _Tag._", "pause": 2.4},
+    {"wer": "N", "bild": "schluss", "text": "Dein Alltag||ist dein bester|_Lehrer._", "pause": 0.6},
+    {"wer": "S", "bild": "schluss", "text": "Gute _Nacht._", "pause": 4.2}
+  ]
+}

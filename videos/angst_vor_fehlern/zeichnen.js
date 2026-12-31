@@ -123,7 +123,7 @@ function figur(o) {
   const s = o.s || 1, yaw = o.yaw || 0, f = [Math.sin(yaw), 0, Math.cos(yaw)], r = [Math.cos(yaw), 0, -Math.sin(yaw)], y0 = o.y || 0;
   const hue = [o.x, y0 + o.huefte, o.z], lehn = o.lehn ?? .05, col = o.col || WEISS;
   const hals = v3.add(v3.add(hue, [0, .52 * s * Math.cos(lehn), 0]), f, .52 * s * Math.sin(lehn));
-  const kp = v3.add(v3.add(v3.add(hals, [0, .235 * s, 0]), f, (.03 + (o.kopf?.[1] || 0)) * s), r, (o.kopf?.[0] || 0) * s);
+  const kp = v3.add(v3.add(v3.add(hals, [0, (o.kh ?? .235) * s, 0]), f, (.03 + (o.kopf?.[1] || 0)) * s), r, (o.kopf?.[0] || 0) * s);
   const kr = .155 * s * (o.kr || 1);
   const schl = v3.add(hals, r, -.12 * s), schr = v3.add(hals, r, .12 * s), hl = v3.add(hue, r, -.08 * s), hr = v3.add(hue, r, .08 * s);
   const standL = o.lf || v3.add([o.x, y0, o.z], r, -.1 * s), standR = o.rf || v3.add([o.x, y0, o.z], r, .1 * s);
@@ -142,7 +142,8 @@ function figur(o) {
     tube([[vz(A[1 - vorn]), .075]], innen);
     tube([...B.map(b => [vz(b), .09]), [vz(rumpf), .2], [[P(schl), P(schr)], .1]], innen);
     tube([[vz(A[vorn]), .075]], '#2a2015');
-    const k = P(kp), R = kr * K.fov / k[2], fr = v3.dot(f, K.r), hin = v3.dot(f, K.f);
+    const k = P(kp), R = kr * K.fov / k[2], fr = o.fr ?? v3.dot(f, K.r), hin = v3.dot(f, K.f);
+    if (o.kopfrot) { g.translate(k[0], k[1]); g.rotate(o.kopfrot); g.translate(-k[0], -k[1]); }
     const haarK = (x, y, rr) => { g.beginPath(); g.arc(k[0] + x * R, k[1] + y * R, rr * R, 0, 7); g.fillStyle = '#1b150e'; g.fill(); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); };
     if (o.haar === 'dutt') haarK(-fr * .75, -.98, .42);
     if (o.haar === 'zopf') { g.beginPath(); g.moveTo(k[0] - fr * R * .8, k[1] - R * .5); const sx = Math.abs(fr) > .3 ? -Math.sign(fr) : .8;
@@ -154,7 +155,7 @@ function figur(o) {
     if (o.haar && hin < .5) { g.beginPath(); g.moveTo(k[0] - R * .93, k[1] - R * .36); g.quadraticCurveTo(k[0] + fr * R * .9, k[1] - R * .95, k[0] + R * .93, k[1] - R * .36); g.stroke(); }
     if (o.haar === 'kind') { g.beginPath(); g.moveTo(k[0], k[1] - R); g.quadraticCurveTo(k[0] + R * .1, k[1] - R * 1.5, k[0] + R * .5, k[1] - R * 1.35); g.stroke(); }
     if (hin < .45 && o.mund !== null) { // schlichte Mimik: Augen + Mund
-      const ex = k[0] + fr * R * .42, hv = clamp(1 - Math.abs(fr) * .55, .4, 1); g.fillStyle = col; const zu = (T * .37 + o.x) % 1 < .035;
+      const ex = k[0] + fr * R * .42, hv = clamp(1 - Math.abs(fr) * .55, .4, 1); g.fillStyle = col; const zu = o.zu || (T * .37 + o.x) % 1 < .035;
       for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(ex + sg * R * .3 * hv, k[1] - R * .02 + (o.blick || 0) * R, R * .062, zu ? R * .015 : R * .085, 0, 0, 7); g.fill(); }
       const m = o.mund ?? 0, my = k[1] + R * .42 + (o.blick || 0) * R, mw = R * .24 * hv, sp = o.spricht || 0;
       g.beginPath(); if (sp > .05) { g.ellipse(ex, my, mw * .75, R * (.03 + .13 * sp), 0, 0, 7); g.fill(); }
