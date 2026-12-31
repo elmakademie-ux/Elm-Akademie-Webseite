@@ -37,15 +37,15 @@ for i, z in enumerate(plan):
 for p, q in zip(shots, shots[1:] + [{"a": ges}]): p["b"] = q["a"]
 S = {s["bild"]: s for s in shots}
 def wort(bild, w): return next(q["a"] for i in S[bild]["zeilen"] for q in plan[i]["woerter"] if q["w"].strip(".,!?…:") == w)
-M = {"putzen": round(wort("bad", "und") - .08, 3), "auf": wort("aufstehen", "stehe"), "an": wort("anziehen", "an"), "kaffee": wort("fruehstueck", "trinke"),
-     "was": wort("mittag", "was"), "doch": wort("sterne", "Doch"), "nacht": wort("schluss", "Nacht"), "gute": wort("schluss", "Gute")}
-M["verben"] = [round(M["doch"] + .75 + k * .27, 3) for k in range(10)]
+M = {"waschen": round(wort("bad", "und") - .08, 3), "auf": wort("aufstehen", "steht"), "an": wort("anziehen", "an"), "trinkt": wort("fruehstueck", "trinkt"),
+     "ring": wort("nacht", "klingelt"), "doch": wort("sterne", "Doch"), "nacht": wort("schluss", "Nacht"), "gute": wort("schluss", "Gute")}
+M["verben"] = [round(M["doch"] + .75 + k * .19, 3) for k in range(15)]
 (CACHE / "zeitplan.json").write_text(json.dumps({"dauer": ges, "zeilen": plan, "shots": shots, "marken": M}, ensure_ascii=False, indent=1), "utf8")
 
 N = int(ges * SR); stimme, musik, fx = np.zeros(N), np.zeros(N), np.zeros(N)
 for z, (x, _) in zip(plan, rs): dazu(stimme, x, z["t0"])
 akk = [[41, 53, 57, 60, 64], [38, 50, 57, 60, 65], [34, 46, 53, 58, 62], [36, 48, 55, 58, 64]]
-abend = S["ins_bett"]["a"]; tt = k = 0
+abend = S["ausruhen"]["a"]; tt = k = 0
 while tt < ges:
     ruhig = tt < S["aufstehen"]["a"] - 1 or tt > abend - 1.5; a = akk[k % 4]
     dazu(musik, b.flaeche(a, 5.2), tt, .6 if ruhig else .38)
@@ -61,9 +61,12 @@ dazu(fx, klingeln(.75), .05, .13); w = wort("wecker", "klingelt"); dazu(fx, klin
 z = S["zeitraffer"]; q = z["a"] + .2
 while q < z["b"] - .2: dazu(fx, b.tick(), q, .14); q += .11
 dazu(fx, b.stein(), M["auf"] + .3, .4)
-dazu(fx, rauschen(M["putzen"] - S["bad"]["a"], 5000), S["bad"]["a"], .16)
-q = M["putzen"] + .1
-while q < S["bad"]["b"] - .2: dazu(fx, rauschen(.42, 7000)[4000:10000] * np.hanning(6000), q, .14); q += .19
+dazu(fx, rauschen(M["waschen"] - S["bad"]["a"], 5000), S["bad"]["a"], .16)
+dazu(fx, rauschen(S["bad"]["b"] - M["waschen"], 1800), M["waschen"], .1)
+q = S["putzen"]["a"] + .1
+while q < plan[S["putzen"]["zeilen"][1]]["t0"] - .3: dazu(fx, rauschen(.55, 5000) * np.hanning(int(.55 * SR)), q, .16); q += .62
+dazu(fx, b.schlag(), plan[S["putzen"]["zeilen"][1]]["t0"], .7)
+dazu(fx, klingeln(1.3), M["ring"] + .5, .07)
 pling(fx, M["an"] + .1); dazu(fx, b.schlag(), S["busuhr"]["a"] + .15, .8)
 q = S["busuhr"]["a"]
 while q < S["rennen"]["a"]: dazu(fx, b.tick(), q, .22); q += .25
@@ -75,7 +78,7 @@ while q < S["arbeit"]["b"] - .2: dazu(fx, b.tick()[:1500], q, .07); q += float(r
 for q in (0, .55): dazu(fx, ton(1250, .16, 4), S["kasse"]["a"] + .1 + q, .12)
 dazu(fx, rauschen(S["kochen"]["b"] - S["kochen"]["a"], 3000), S["kochen"]["a"], .07)
 for q in range(2): dazu(fx, ton(440, .5, 3) + ton(480, .5, 3), S["telefon"]["a"] + .15 + q * .7, .06)
-for i, q in enumerate(M["verben"]): dazu(fx, b.klavier((77, 79, 81, 84, 86, 89, 91, 93, 96, 101)[i], 3), q, .11)
+for i, q in enumerate(M["verben"]): dazu(fx, b.klavier((72, 74, 77, 79, 81, 84, 86, 89, 91, 93, 96, 98, 101, 103, 108)[i], 3), q, .11)
 dazu(fx, b.tick(), M["nacht"] + .75, .4)
 
 h = np.clip(np.convolve(np.abs(stimme), np.ones(9000) / 9000, "same") / .05, 0, 1)

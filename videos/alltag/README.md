@@ -1,8 +1,8 @@
 # Mein Alltag – vom Aufstehen bis ins Bett (ELM Akademie)
 
-Story-Video (ca. 62 s, 1080 × 1920, 30 fps) im Stil von `../angst_vor_fehlern`:
-leuchtende 3D-Strichzeichnungen, vier Stimmen, Text Wort für Wort, Uhrzeit mit Sonnen-/Mondbogen oben.
-Schwerpunkt: Alltagsverben, viele davon trennbar (aufstehen, anziehen, einsteigen, anfangen, einkaufen, anrufen).
+Story-Video (ca. 79 s, 1080 × 1920, 30 fps) im Stil von `../angst_vor_fehlern`:
+leuchtende 3D-Strichzeichnungen, fünf Stimmen, Text Wort für Wort, Uhrzeit mit Sonnen-/Mondbogen oben.
+Schwerpunkt: 15 Alltagsverben – aufstehen, duschen, sich waschen, sich anziehen, frühstücken, trinken, arbeiten, essen, einkaufen, kochen, putzen, telefonieren, lernen, sich ausruhen, schlafen. Die Sätze wechseln zwischen sie, ich, wir, du und Fragen.
 
 - `inhalt.json` – Sätze, Stimmen, Pausen ← hier bearbeiten
 - `szenen.js` – die Einstellungen; Uhrzeiten oben in `ZEIT` (Minuten seit Mitternacht)
