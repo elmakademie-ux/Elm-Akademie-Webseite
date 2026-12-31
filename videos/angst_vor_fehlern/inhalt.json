@@ -1,0 +1,37 @@
+{
+  "_hilfe": "text: wird gesprochen UND gezeigt. | = neue Zeile, || = neue Texttafel, *rot*, _gold_. pause = Stille danach in Sekunden. bild = Einstellung in szenen.js",
+  "stimmen": {
+    "N": {"name": "Erzähler", "id": "PrI7Ao5YWhQJ6bOfhWu1", "stability": 0.45, "style": 0.25, "speed": 0.93},
+    "S": {"name": "Lernende", "id": "XrExE9yKIg1WjnnlVkGX", "stability": 0.4, "style": 0.3, "speed": 0.94},
+    "K": {"name": "Kollegin", "id": "YSsw6Xh8H4vnTOiBI2n5", "stability": 0.5, "style": 0.2, "speed": 1.0}
+  },
+  "zeilen": [
+    {"wer": "N", "bild": "raum_weit", "text": "*Schweigen.*", "pause": 0.35},
+    {"wer": "N", "bild": "mauer_waechst", "text": "Du baust gerade|eine *Mauer.*", "pause": 0.35},
+    {"wer": "S", "bild": "sie_nah", "text": "Eine Mauer?||Ich sage doch|gar *nichts.*", "pause": 0.3},
+    {"wer": "N", "bild": "mauer_front", "text": "Genau daraus|ist sie *gebaut.*", "pause": 1.1},
+    {"wer": "S", "bild": "sie_nah2", "text": "Aber mein Deutsch|ist nicht *gut genug.*", "pause": 0.35},
+    {"wer": "N", "bild": "sie_nah2", "text": "Für *wen?*", "pause": 0.7},
+    {"wer": "K", "bild": "einladung", "text": "Kommst du|am _Samstag_ mit?", "pause": 0.45},
+    {"wer": "N", "bild": "kopf", "text": "Sie fragt dich.||Und in deinem Kopf|beginnt die *Prüfung.*", "pause": 0.3},
+    {"wer": "S", "bild": "kopf", "text": "Mit der…|mit dem…|mit *den…*", "pause": 0.35},
+    {"wer": "N", "bild": "uhr", "text": "Du suchst den|_perfekten_ Satz.||Fünf Sekunden.||*Zehn* Sekunden.", "pause": 0.5},
+    {"wer": "K", "bild": "sie_geht", "text": "Schon gut.||Vielleicht ein|anderes Mal.", "pause": 0.5},
+    {"wer": "N", "bild": "allein", "text": "Sie denkt:|Du willst *nicht.*||Dabei|_wolltest_ du.", "pause": 0.8},
+    {"wer": "S", "bild": "allein", "text": "Und wenn alle|*lachen?*", "pause": 0.4},
+    {"wer": "N", "bild": "kind", "text": "Schau hin.||Ein Kind|lernt _laufen._||Es *fällt.*||Und niemand sagt:|Dann lass es lieber.||Es steht|_wieder auf._||Jedes Mal.", "pause": 0.6},
+    {"wer": "N", "bild": "stein", "text": "Jeder Fehler|ist ein _Stein._", "pause": 0.35},
+    {"wer": "N", "bild": "bruecke", "text": "Du entscheidest,|was du daraus baust.||Eine *Mauer.*||Oder eine|_Brücke._", "pause": 2.9},
+    {"wer": "S", "bild": "heft", "text": "Und wie|fange ich _an?_", "pause": 0.3},
+    {"wer": "N", "bild": "heft", "text": "Mit _drei Sätzen._", "pause": 0.35},
+    {"wer": "S", "bild": "heft", "gross": false, "text": "Ich lerne noch Deutsch.", "pause": 0.4},
+    {"wer": "S", "bild": "heft", "gross": false, "text": "Können Sie das bitte wiederholen?", "pause": 0.4},
+    {"wer": "S", "bild": "heft", "gross": false, "text": "Wie heißt das auf Deutsch?", "pause": 0.6},
+    {"wer": "S", "bild": "naechster_tag", "text": "Entschuldigung!||Ich habe gestern|nicht *verstehen.*", "pause": 0.45},
+    {"wer": "K", "bild": "korrektur", "text": "Ah, nicht|_verstanden!_||Kein Problem.", "pause": 0.3},
+    {"wer": "S", "bild": "korrektur2", "text": "Ich möchte|am Samstag|_mitkommen._", "pause": 0.35},
+    {"wer": "K", "bild": "korrektur2", "text": "Super!||Ich freue _mich._", "pause": 0.6},
+    {"wer": "N", "bild": "tisch_ende", "text": "Ein *Fehler.*||Und eine|_Freundin._", "pause": 0.8},
+    {"wer": "N", "bild": "schluss", "text": "Sprich.||Auch mit|_Fehlern._", "pause": 4.0}
+  ]
+}
