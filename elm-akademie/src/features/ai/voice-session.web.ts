@@ -36,7 +36,7 @@ async function openMicrophone(): Promise<MediaStream> {
     if (name === 'NotFoundError' || name === 'OverconstrainedError') {
       throw new VoiceError('no-microphone', 'Es wurde kein Mikrofon gefunden.');
     }
-    throw new VoiceError('no-microphone', 'Das Mikrofon konnte nicht geöffnet werden.');
+    throw new VoiceError('microphone-unavailable', 'Das Mikrofon konnte nicht geöffnet werden.');
   }
 }
 

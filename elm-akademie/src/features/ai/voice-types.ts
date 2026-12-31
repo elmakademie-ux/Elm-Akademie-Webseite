@@ -3,7 +3,12 @@ import type { Speed } from './types';
 export type VoiceState = 'idle' | 'connecting' | 'listening' | 'speaking' | 'error';
 
 export type VoiceErrorKind =
-  'permission-denied' | 'no-microphone' | 'unsupported' | 'connection' | 'session';
+  | 'permission-denied'
+  | 'no-microphone'
+  | 'microphone-unavailable'
+  | 'unsupported'
+  | 'connection'
+  | 'session';
 
 export class VoiceError extends Error {
   constructor(

@@ -10,11 +10,12 @@ Create a project at [supabase.com](https://supabase.com). Choose a region in the
 
 Use **one** of these ways, not both.
 
-**In the browser:** open the SQL Editor and run the three files from `supabase/migrations` one after the other, in the order of their numbers:
+**In the browser:** open the SQL Editor and run the four files from `supabase/migrations` one after the other, in the order of their numbers:
 
 1. `20261228000100_profiles.sql`
 2. `20261228000200_learner_preferences.sql`
 3. `20261228000300_learner_functions.sql`
+4. `20261230000100_ai_teacher.sql` (AI teacher memory, see AI_TEACHER.md)
 
 **With the command line:**
 
@@ -25,7 +26,7 @@ npx supabase link
 npx supabase db push
 ```
 
-Then run `supabase/tests/access_rules.sql` in the SQL Editor. The last line must say `All access rule checks passed`. The script undoes its own test data.
+Then run `supabase/tests/access_rules.sql` in the SQL Editor. The last line must say `All access rule checks passed`. Then run `supabase/tests/ai_access_rules.sql` the same way; it must say `All AI access rule checks passed`. The script undoes its own test data.
 
 ## 3. Set up sign-in
 

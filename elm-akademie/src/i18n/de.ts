@@ -225,6 +225,8 @@ export const de = {
         'permission-denied':
           'Das Mikrofon ist blockiert. Erlaube den Zugriff in den Einstellungen deines Browsers und versuche es noch einmal.',
         'no-microphone': 'Es wurde kein Mikrofon gefunden.',
+        'microphone-unavailable':
+          'Das Mikrofon konnte nicht geöffnet werden. Wird es von einer anderen App benutzt?',
         unsupported: 'Sprachgespräche sind auf diesem Gerät noch nicht möglich.',
         connection: 'Die Verbindung wurde unterbrochen. Versuche es noch einmal.',
         session: 'Die Sprachsitzung konnte nicht gestartet werden. Versuche es noch einmal.',

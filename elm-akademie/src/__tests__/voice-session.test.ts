@@ -122,6 +122,13 @@ describe('voice permissions and support', () => {
     await expect(startVoiceSession(options())).rejects.toMatchObject({ kind: 'no-microphone' });
   });
 
+  it('explains a microphone that cannot be opened (busy or unsupported)', async () => {
+    mic().mockRejectedValue(Object.assign(new Error('busy'), { name: 'NotReadableError' }));
+    await expect(startVoiceSession(options())).rejects.toMatchObject({
+      kind: 'microphone-unavailable',
+    });
+  });
+
   it('is not available in the phone app, and says so', async () => {
     expect(nativeSupport()).toMatchObject({ supported: false });
     await expect(startNative(options())).rejects.toBeInstanceOf(VoiceError);
