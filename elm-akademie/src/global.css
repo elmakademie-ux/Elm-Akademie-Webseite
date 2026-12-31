@@ -1,0 +1,15 @@
+html {
+  background-color: #f7f5fc;
+}
+
+:focus-visible {
+  outline: 3px solid #7c39e8;
+  outline-offset: 2px;
+}
+
+/* The input's border already changes colour on focus. */
+input:focus-visible,
+textarea:focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+}
